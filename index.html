@@ -4,6 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mon dashboard</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="favicon-64.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#dfddd6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Dashboard">
+<script>try{if(localStorage.getItem('dash:pin')){var sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;if(localStorage.getItem('dash:pinm')==='all'||sa)document.documentElement.classList.add('lk')}}catch(e){}</script>
+<style>html.lk body>*:not(#lock){visibility:hidden!important}#lock{display:none}html.lk #lock{display:flex}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&family=Amatic+SC:wght@700&family=Playfair+Display:ital,wght@0,800;0,900;1,400&display=swap" rel="stylesheet">
 <style>
@@ -492,9 +502,23 @@ body.focus #aifab{display:none}
 #aicard.locked .chips,#aicard.locked .chat,#aicard.locked .row{display:none}
 .lockm{display:none}#aicard.locked .lockm{display:block}
 @media (prefers-reduced-motion:reduce){#aifab{animation:none}}
+
+/* verrouillage */
+#lock{position:fixed;inset:0;z-index:9999;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:calc(24px + env(safe-area-inset-top,0px)) 24px calc(24px + env(safe-area-inset-bottom,0px));background:radial-gradient(120% 80% at 50% 0%,color-mix(in srgb,var(--ac) 22%,var(--bg)),var(--bg));color:var(--tx);text-align:center;user-select:none;-webkit-user-select:none}
+#lock .av{width:88px;height:88px;font-size:34px;cursor:default}#lock .av::after{display:none}
+#lock h2{margin:0;font:600 18px Sora,Inter,sans-serif;letter-spacing:-.01em;color:var(--tx);text-transform:none}
+#lkm{min-height:18px;font-size:13px;color:var(--mu)}#lkm.err{color:#e5484d}
+.lkd{display:flex;gap:14px;height:16px}.lkd i{width:14px;height:14px;border-radius:50%;border:2px solid var(--mu);transition:background .15s,border-color .15s,transform .15s}.lkd i.f{background:var(--ac);border-color:var(--ac);transform:scale(1.1)}
+.lkd.shake{animation:shk .45s}@keyframes shk{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+.lkp{display:grid;grid-template-columns:repeat(3,72px);gap:14px}
+html .lkp button,[data-style] .lkp button{width:72px;height:72px;border-radius:50%!important;padding:0!important;font:500 26px Sora,Inter,sans-serif!important;letter-spacing:0!important;text-transform:none!important;background:color-mix(in srgb,var(--panel) 80%,transparent)!important;border:1px solid var(--bd)!important;color:var(--tx)!important;box-shadow:none!important}
+html .lkp button.lkx,[data-style] .lkp button.lkx{background:none!important;border:0!important;font-size:20px!important}
+html #lkf,[data-style] #lkf{background:none!important;border:0!important;color:var(--mu)!important;font-size:12px!important;text-transform:none!important;letter-spacing:0!important;text-decoration:underline;padding:4px!important;box-shadow:none!important}
+.pinr{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.pinr input{max-width:150px}
+@media (prefers-reduced-motion:reduce){.lkd.shake{animation:none}}
 </style>
-</head>
 <body>
+<div id="lock" role="dialog" aria-modal="true" aria-label="Dashboard verrouillé"><div class="av" id="lkav"></div><h2 id="lkt">Entre ton code</h2><div class="lkd" id="lkd"></div><div id="lkm"></div><div class="lkp" id="lkp"></div><button id="lkf">Code oublié ?</button></div>
 <canvas id="gl" aria-hidden="true"></canvas>
 <div id="land" role="dialog" aria-label="Accueil"><div class="lc"><div id="ic"><div class="isw"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--ac)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--ac) 50%,#000)"/></linearGradient></defs><rect x="4" y="4" width="112" height="112" rx="28" fill="url(#lg)"/><rect x="24" y="24" width="32" height="32" rx="9" fill="#fff" opacity=".95"/><rect x="64" y="24" width="32" height="20" rx="7" fill="#fff" opacity=".6"/><rect x="24" y="64" width="32" height="32" rx="9" fill="#fff" opacity=".6"/><rect x="64" y="52" width="32" height="44" rx="9" fill="#fff" opacity=".95"/></svg></div></div><div class="av" id="landav" style="display:none"></div><div class="lt">Mon dashboard</div><p id="ls"></p><button class="pri" id="enter">Entrer →</button></div></div>
 <div class="wrap shell">
@@ -578,6 +602,8 @@ body.focus #aifab{display:none}
   <div class="czg"><label>Horloge 1<select id="czk0"></select></label><label>Horloge 2<select id="czk1"></select></label><label>Horloge 3<select id="czk2"></select></label></div>
   <label class="czw">Pensées du jour (une par ligne, vide = par défaut)<textarea id="czq"></textarea></label>
   <label class="nl"><input type="checkbox" id="czl"> Afficher la page d’entrée au lancement</label>
+  <div class="czh3">Code d’accès</div><div class="pinr"><input id="pinn" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" placeholder="4 à 6 chiffres" aria-label="Nouveau code"><button class="pri" id="pins">Définir</button><button id="pinx">Retirer</button><select id="pinm" aria-label="Quand demander le code"><option value="app">Depuis l’écran d’accueil</option><option value="all">Toujours</option></select></div><div class="hint" id="pinst"></div>
+  <div class="czh3">Écran d’accueil</div><div class="pinr"><button id="inst" style="display:none">Installer l’appli</button></div><div class="hint" id="insth"></div>
   <div class="czh3">Assistant hors claude.ai</div>
   <div class="czg"><label>Adresse de la fonction serveur<input id="cza" placeholder="https://….workers.dev"></label><label>Mot de passe (reste sur cet appareil)<input id="czs" type="password" autocomplete="off"></label><label>Clé API Claude (reste sur cet appareil, rien que pour toi)<input id="czk" type="password" autocomplete="off" placeholder="sk-ant-…"></label></div><div class="hint">Avec ta clé, l’assistant Claude marche sur ton site hébergé, mais seulement sur les appareils où tu l’as saisie. Elle n’est ni synchronisée ni enregistrée dans le code : un visiteur ne voit pas l’assistant.</div>
   <div class="czh3">Cartes affichées</div><div id="czh" class="czl"></div>
@@ -1395,6 +1421,38 @@ $('czk').value=akey();$('czk').onchange=e=>{const v=e.target.value.trim();try{if
 $('aifab').onclick=()=>{showTab('accueil');const c=$('aicard');c.classList.remove('th','hid');c.scrollIntoView({behavior:'smooth',block:'center'});c.classList.remove('hl2');void c.offsetWidth;c.classList.add('hl2');setTimeout(()=>{try{$('ai').focus({preventScroll:true})}catch(e){}},450)};
 document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'&&aiOK()){e.preventDefault();$('aifab').click()}});
 rAv();setTimeout(rAv,1500);
+/* appli écran d’accueil + code d’accès */
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+const SA=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const LS={g:k=>{try{return localStorage.getItem(k)}catch(e){return null}},s:(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
+async function hpin(p){const salt=LS.g('dash:pins')||'';const d=new TextEncoder().encode(salt+'|'+p);if(window.crypto&&crypto.subtle){const h=await crypto.subtle.digest('SHA-256',d);return [...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,'0')).join('')}let h=5381;for(const c of d)h=((h<<5)+h+c)|0;return 'f'+h}
+const needLock=()=>!!LS.g('dash:pin')&&(LS.g('dash:pinm')==='all'||SA());
+let lkIn='';
+function lkRender(){const n=+(LS.g('dash:pinl')||4);$('lkd').innerHTML=Array.from({length:n},(_,i)=>`<i class="${i<lkIn.length?'f':''}"></i>`).join('')}
+function lkShow(){lkIn='';const a=$('lkav'),p=S.pf||{};a.innerHTML=p.avatar?`<img src="${esc(p.avatar)}" alt="">`:esc(((p.name||'').trim()[0]||'☺').toUpperCase());$('lkt').textContent=(p.name?'Bonjour '+p.name+' · ':'')+'Entre ton code';$('lkm').textContent='';$('lkm').className='';lkRender();document.documentElement.classList.add('lk')}
+function lkHide(){document.documentElement.classList.remove('lk');lkIn=''}
+async function lkKey(k){
+  const until=+(LS.g('dash:pinw')||0);if(Date.now()<until){$('lkm').className='err';$('lkm').textContent='Trop d’essais. Réessaie dans '+Math.ceil((until-Date.now())/1000)+' s.';return}
+  if(k==='del'){lkIn=lkIn.slice(0,-1);lkRender();return}
+  const n=+(LS.g('dash:pinl')||4);if(lkIn.length>=n)return;lkIn+=k;lkRender();try{if(navigator.vibrate)navigator.vibrate(6)}catch(e){}
+  if(lkIn.length===n){const ok=(await hpin(lkIn))===LS.g('dash:pin');if(ok){LS.s('dash:pinf',null);setTimeout(lkHide,120)}else{const f=+(LS.g('dash:pinf')||0)+1;LS.s('dash:pinf',f);if(f>=5){LS.s('dash:pinw',Date.now()+30000*Math.pow(2,Math.min(f-5,5)))}const d=$('lkd');d.classList.remove('shake');void d.offsetWidth;d.classList.add('shake');$('lkm').className='err';$('lkm').textContent='Code incorrect';try{if(navigator.vibrate)navigator.vibrate([40,40,40])}catch(e){}setTimeout(()=>{lkIn='';lkRender()},350)}}
+}
+$('lkp').innerHTML=['1','2','3','4','5','6','7','8','9','','0','del'].map(k=>k===''?'<span></span>':`<button data-lk="${k}" class="${k==='del'?'lkx':''}" aria-label="${k==='del'?'Effacer':k}">${k==='del'?'⌫':k}</button>`).join('');
+$('lkp').onclick=e=>{const b=e.target.closest('[data-lk]');if(b)lkKey(b.dataset.lk)};
+document.addEventListener('keydown',e=>{if(!document.documentElement.classList.contains('lk'))return;e.stopImmediatePropagation();e.preventDefault();if(/^[0-9]$/.test(e.key))lkKey(e.key);else if(e.key==='Backspace')lkKey('del')},true);
+$('lkf').onclick=()=>{if(!confirm('Sans le code, la seule solution est d’effacer les données de cet appareil (tâches, notes, photo, clé…) puis de retirer le code. Les données synchronisées dans Claude reviendront là-bas. Continuer ?'))return;try{Object.keys(localStorage).filter(k=>k.startsWith('dash:')).forEach(k=>localStorage.removeItem(k))}catch(e){}location.reload()};
+if(needLock())lkShow();else lkHide();
+let hidAt=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)hidAt=Date.now();else if(hidAt&&Date.now()-hidAt>60000&&needLock())lkShow()});
+/* réglages du code */
+function rPin(){const on=!!LS.g('dash:pin');$('pinx').style.display=on?'':'none';$('pinm').value=LS.g('dash:pinm')||'app';$('pins').textContent=on?'Changer':'Définir';$('pinst').textContent=on?('Code actif'+(LS.g('dash:pinm')==='all'?' à chaque ouverture du site.':' quand tu ouvres le Dashboard depuis l’écran d’accueil.')+' Il est demandé de nouveau après 1 min en arrière-plan. Il reste sur cet appareil.'):'Aucun code. Choisis 4 à 6 chiffres pour verrouiller le Dashboard sur cet appareil.'}
+$('pins').onclick=async()=>{const v=$('pinn').value.trim();if(!/^\d{4,6}$/.test(v)){toast('Code d’accès','Choisis 4 à 6 chiffres.');return}if(LS.g('dash:pin')){const c=prompt('Code actuel ?');if(c==null)return;if((await hpin(c))!==LS.g('dash:pin')){toast('Code d’accès','Code actuel incorrect.');return}}LS.s('dash:pins',uid()+uid());LS.s('dash:pin',await hpin(v));LS.s('dash:pinl',String(v.length));LS.s('dash:pinf',null);LS.s('dash:pinw',null);if(!LS.g('dash:pinm'))LS.s('dash:pinm','app');$('pinn').value='';rPin();toast('Code d’accès','Ton code est enregistré sur cet appareil.')};
+$('pinx').onclick=async()=>{const c=prompt('Code actuel ?');if(c==null)return;if((await hpin(c))!==LS.g('dash:pin')){toast('Code d’accès','Code incorrect.');return}['dash:pin','dash:pins','dash:pinl','dash:pinf','dash:pinw'].forEach(k=>LS.s(k,null));rPin();toast('Code d’accès','Code retiré.')};
+$('pinm').onchange=e=>{LS.s('dash:pinm',e.target.value);rPin()};
+rPin();
+/* installation */
+let bip=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e;$('inst').style.display=''});
+$('inst').onclick=async()=>{if(!bip)return;bip.prompt();try{await bip.userChoice}catch(e){}bip=null;$('inst').style.display='none'};
+$('insth').textContent=SA()?'Tu utilises l’appli installée sur l’écran d’accueil.':/iPhone|iPad|iPod/.test(navigator.userAgent)?'Sur iPhone : dans Safari, touche Partager puis « Sur l’écran d’accueil ».':'Sur Android : menu ⋮ du navigateur puis « Ajouter à l’écran d’accueil » (ou le bouton ci-dessus).';
 </script>
 </body>
 </html>
