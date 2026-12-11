@@ -1,0 +1,9 @@
+{
+  "name": "dashboard-push",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "fast-xml-parser": "4.5.0",
+    "web-push": "3.6.7"
+  }
+}

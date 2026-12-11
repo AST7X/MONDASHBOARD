@@ -511,6 +511,7 @@ body.focus #aifab{display:none}
 .mfi img{width:64px;height:40px;object-fit:cover;border-radius:8px;flex:none;background:var(--bd)}
 .mfi div{flex:1;min-width:0}.mfi b{display:block;font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.mfi span{font-size:11.5px;color:var(--mu)}
 .mfi.nw b::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ac);margin-right:6px;vertical-align:middle}
+.pso{margin:6px 0 4px;padding-left:20px;display:flex;flex-direction:column;gap:8px}.pso li{padding-left:2px}.pso button:disabled{opacity:.45}.psl{color:var(--ac);font-weight:600}
 /* verrouillage */
 #lock{position:fixed;inset:0;z-index:9999;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:calc(24px + env(safe-area-inset-top,0px)) 24px calc(24px + env(safe-area-inset-bottom,0px));background:radial-gradient(120% 80% at 50% 0%,color-mix(in srgb,var(--ac) 22%,var(--bg)),var(--bg));color:var(--tx);text-align:center;user-select:none;-webkit-user-select:none}
 #lock .av{width:88px;height:88px;font-size:34px;cursor:default}#lock .av::after{display:none}
@@ -619,7 +620,9 @@ html #lkf,[data-style] #lkf{background:none!important;border:0!important;color:v
 
  <section class="card" id="rcard" data-tab="outils"><h2>Réglages</h2><div class="rg"><div id="sw"></div><select id="bg" aria-label="Fond 3D"><option value="0">Formes</option><option value="1">Vagues</option><option value="2">Galaxie</option><option value="3">Grille</option></select><button id="ik">Style</button><button id="fc">◎ Focus</button><button id="theme" aria-label="Changer de thème">◐ Thème</button></div></section>
 
- <section class="card" id="nfcard" data-tab="outils"><h2>Notifications</h2><div class="ntr"><button class="pri" id="nfon">Activer</button><button id="nftest">Tester</button></div><label class="nl"><input type="checkbox" id="nfp"> Fin du Pomodoro</label><label class="nl"><input type="checkbox" id="nfh"> Habitudes à cocher <input type="time" id="nfht"></label><label class="nl"><input type="checkbox" id="nfm"> Programme du jour <input type="time" id="nfmt"></label><label class="nl"><input type="checkbox" id="nfd"> Échéances de projets</label><label class="nl"><input type="checkbox" id="nfmd"> Nouvelles publications de mes médias</label><label class="nl"><input type="checkbox" id="nfmm"> Résumé des médias le matin</label><div class="hint" id="nfst"></div><div class="hint">Les rappels s’affichent tant que la page est ouverte (onglet ou appli installée). Pour un rappel même page fermée, demande-moi dans le chat : je le crée dans l’app Rappels de ton téléphone.</div></section>
+ <section class="card" id="nfcard" data-tab="outils"><h2>Notifications</h2><div class="ntr"><button class="pri" id="nfon">Activer</button><button id="nftest">Tester</button></div><label class="nl"><input type="checkbox" id="nfp"> Fin du Pomodoro</label><label class="nl"><input type="checkbox" id="nfh"> Habitudes à cocher <input type="time" id="nfht"></label><label class="nl"><input type="checkbox" id="nfm"> Programme du jour <input type="time" id="nfmt"></label><label class="nl"><input type="checkbox" id="nfd"> Échéances de projets</label><label class="nl"><input type="checkbox" id="nfmd"> Nouvelles publications de mes médias</label><label class="nl"><input type="checkbox" id="nfmm"> Résumé des médias le matin</label>
+<div class="czh3" style="margin-top:12px">Même appli fermée (comme Snapchat)</div>
+<ol class="pso"><li><button class="pri" id="psa">Activer sur cet appareil</button></li><li><button id="psc" disabled>Copier mon code</button> <button id="psn" disabled>Copier le nom</button></li><li><a class="psl" id="psg" href="https://github.com/AST7X/MONDASHBOARD/settings/secrets/actions/new" target="_blank" rel="noopener">Ouvrir GitHub et coller le code</a></li></ol><div class="hint" id="psst"></div><div class="hint" id="nfst"></div><div class="hint">Les rappels s’affichent tant que la page est ouverte (onglet ou appli installée). Pour un rappel même page fermée, demande-moi dans le chat : je le crée dans l’app Rappels de ton téléphone.</div></section>
 
  <section class="card" id="dcard" data-tab="perso"><h2>Données</h2><div class="row"><button id="ex">Exporter</button><button id="im">Importer</button></div><input type="file" id="imf" accept=".json,application/json" hidden><div class="hint" id="syn">☁ Synchronisation…</div><div class="hint" id="dm"></div></section>
 
@@ -1521,6 +1524,32 @@ async function pullSW(){try{const c=await caches.open('dash-data'),r=await c.mat
 setTimeout(async()=>{await pullSW();checkMedia()},4000);setInterval(()=>checkMedia(),20*60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){pullSW();checkMedia()}});
 rMF();
+/* notifications envoyées par GitHub, même appli fermée */
+const b64u=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const ub64=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');s+='='.repeat((4-s.length%4)%4);return Uint8Array.from(atob(s),c=>c.charCodeAt(0))};
+async function vapid(){let v=LS.g('dash:vapid');if(v)return JSON.parse(v);const k=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},true,['sign','verify']);const pub=b64u(await crypto.subtle.exportKey('raw',k.publicKey)),priv=(await crypto.subtle.exportKey('jwk',k.privateKey)).d;v={pub,priv};LS.s('dash:vapid',JSON.stringify(v));return v}
+function psCfg(){const v=JSON.parse(LS.g('dash:vapid')||'null'),sub=JSON.parse(LS.g('dash:psub')||'null');if(!v||!sub)return null;const n=S.nt||{};return {v:1,vapid:v,subs:[sub],tz:Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC',m:n.m||'08:00',h:n.h||'21:00',mt:n.mt?1:0,hab:n.hab?1:0,md:n.md===0?0:1,feeds:ensMedia().filter(m=>m.f&&m.nt!==0).map(m=>({n:m.n,f:m.f}))}}
+const psSig=c=>c?JSON.stringify([c.subs,c.feeds,c.m,c.h,c.mt,c.hab,c.md,c.tz]):'';
+function rPs(){const c=psCfg(),on=!!c;$('psc').disabled=$('psn').disabled=!on;$('psa').textContent=on?'Réactiver':'Activer sur cet appareil';
+  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent);let t;
+  if(!('PushManager' in window)||!('serviceWorker' in navigator))t=ios&&!SA()?'Sur iPhone : ajoute d’abord le Dashboard à l’écran d’accueil (Partager › Sur l’écran d’accueil), puis ouvre-le depuis l’icône et reviens ici.':'Cet appareil ou ce navigateur ne permet pas les notifications appli fermée.';
+  else if(!on)t='Étape 1 : autorise les notifications. Puis copie ton code et colle-le dans GitHub sous le nom DASH_PUSH.';
+  else if(LS.g('dash:psig')!==psSig(c))t='⚠️ Code pas encore copié ou plus à jour (médias ou horaires changés) : recopie-le et remplace le secret DASH_PUSH sur GitHub.';
+  else t='✅ Code copié. Une fois collé dans GitHub, tu recevras les notifications même appli fermée (toutes les 30 min environ).';
+  $('psst').textContent=t}
+$('psa').onclick=async()=>{try{
+  if(!('PushManager' in window))throw new Error('np');
+  const perm=await Notification.requestPermission();if(perm!=='granted'){toast('Notifications','Autorise les notifications dans les réglages du téléphone.');return}
+  S.nt.on=1;save();rNf();
+  const reg=await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready;const v=await vapid();
+  let sub=await reg.pushManager.getSubscription();if(sub){const k=sub.options&&sub.options.applicationServerKey;if(k&&b64u(k)!==v.pub){await sub.unsubscribe();sub=null}}
+  if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:ub64(v.pub)});
+  LS.s('dash:psub',JSON.stringify(sub.toJSON()));rPs();toast('Étape 1 faite','Copie maintenant ton code.');
+}catch(e){toast('Notifications',e&&e.message==='np'?'Pas disponible ici : ouvre le Dashboard depuis l’écran d’accueil.':'Activation impossible : '+(e&&e.message||e))}};
+const copyT=async t=>{try{await navigator.clipboard.writeText(t);return true}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(x){}a.remove();return ok}};
+$('psc').onclick=async()=>{const c=psCfg();if(!c)return;const ok=await copyT(JSON.stringify(c));if(ok){LS.s('dash:psig',psSig(c));rPs();toast('Code copié','Colle-le sur GitHub dans « Secret », avec le nom DASH_PUSH.')}else toast('Copie impossible','Réessaie.')};
+$('psn').onclick=async()=>{if(await copyT('DASH_PUSH'))toast('Nom copié','Colle-le dans « Name » sur GitHub.')};
+rPs();setInterval(rPs,60000);
 </script>
 </body>
 </html>

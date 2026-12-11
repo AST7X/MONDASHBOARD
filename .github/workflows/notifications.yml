@@ -1,0 +1,45 @@
+name: Notifications
+
+# Envoie les notifications du Dashboard même quand l'appli est fermée.
+# Toutes les 30 minutes (GitHub peut prendre du retard) + à la demande.
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: notifications
+  cancel-in-progress: false
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Mémoire des envois
+        uses: actions/cache/restore@v4
+        with:
+          path: .push-state
+          key: push-state-${{ github.run_id }}
+          restore-keys: push-state-
+      - name: Installer
+        working-directory: push
+        run: npm ci --no-audit --no-fund --omit=dev
+      - name: Envoyer
+        run: node push/send.mjs
+        env:
+          DASH_PUSH: ${{ secrets.DASH_PUSH }}
+          MANUAL: ${{ github.event_name == 'workflow_dispatch' }}
+      - name: Garder la mémoire
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .push-state
+          key: push-state-${{ github.run_id }}
