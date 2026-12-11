@@ -657,7 +657,7 @@ html #lkf,[data-style] #lkf{background:none!important;border:0!important;color:v
   <div class="czh3">Code d’accès</div><div class="pinr"><input id="pinn" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" placeholder="4 à 6 chiffres" aria-label="Nouveau code"><button class="pri" id="pins">Définir</button><button id="pinx">Retirer</button><select id="pinm" aria-label="Quand demander le code"><option value="app">Depuis l’écran d’accueil</option><option value="all">Toujours</option></select></div><div class="hint" id="pinst"></div>
   <div class="czh3">Écran d’accueil</div><div class="pinr"><button id="inst" style="display:none">Installer l’appli</button></div><div class="hint" id="insth"></div>
   <div class="czh3">Assistant hors claude.ai</div>
-  <div class="czg"><label>Adresse de la fonction serveur<input id="cza" placeholder="https://….workers.dev"></label><label>Mot de passe (reste sur cet appareil)<input id="czs" type="password" autocomplete="off"></label><label>Clé API Claude (reste sur cet appareil, rien que pour toi)<input id="czk" type="password" autocomplete="off" placeholder="sk-ant-…"></label></div><div class="hint">Avec ta clé, l’assistant Claude marche sur ton site hébergé, mais seulement sur les appareils où tu l’as saisie. Elle n’est ni synchronisée ni enregistrée dans le code : un visiteur ne voit pas l’assistant.</div>
+  <div class="czg"><label>Adresse de la fonction serveur<input id="cza" placeholder="https://….workers.dev"></label><label>Mot de passe (reste sur cet appareil)<input id="czs" type="password" autocomplete="off"></label><label>ID client Google (pour Gmail)<input id="czg" placeholder="….apps.googleusercontent.com" autocomplete="off"></label><label>Clé API Claude (reste sur cet appareil, rien que pour toi)<input id="czk" type="password" autocomplete="off" placeholder="sk-ant-…"></label></div><div class="row" style="margin-top:8px;flex-wrap:wrap"><button class="pri" data-gconn>Connecter Gmail</button><span class="hint" id="gmst" style="margin:0"></span></div><div class="hint">Avec ta clé, l’assistant Claude marche sur ton site hébergé, mais seulement sur les appareils où tu l’as saisie. Elle n’est ni synchronisée ni enregistrée dans le code : un visiteur ne voit pas l’assistant.</div>
   <div class="czh3">Cartes affichées</div><div id="czh" class="czl"></div>
   <button id="czr">Tout réinitialiser</button><div class="hint">Tout est enregistré automatiquement dans le site et se synchronise entre tes appareils, sauf le mot de passe. Les mails viennent du compte Gmail relié à Claude : l’e-mail sert à ouvrir les bons liens.</div></section>
 
@@ -976,17 +976,36 @@ $('ik').onclick=()=>setSty(STY[(STY.indexOf(S.sty)+1)%STY.length]);setSty(STY.in
 addEventListener('pointermove',e=>{if(!['ink','alta'].includes(document.documentElement.dataset.style)||e.pointerType==='touch'||calm)return;const h=$('hello').style;h.setProperty('--rx',(.5-e.clientY/innerHeight)*26+'deg');h.setProperty('--ry',(e.clientX/innerWidth-.5)*40+'deg')});
 
 /* mails */
-const mailErr={server_not_connected:'Connecte Gmail dans claude.ai (Connecteurs), puis recharge la page.',needs_reauth:'La connexion Gmail a expiré : reconnecte-la dans claude.ai.',approval_required:'Autorise l’accès à Gmail quand claude.ai te le demande, puis clique sur Actualiser.',blocked_by_policy:'Gmail est bloqué par ton organisation.'};
+/* Gmail : connecteur de Claude, ou compte Google en direct sur le site hébergé */
+function gTok(){try{const t=JSON.parse(localStorage.getItem('dash:gtok')||'null');return t&&t.exp>Date.now()+60000?t.v:''}catch(e){return ''}}
+let gisP=null;const loadGis=()=>gisP||(gisP=new Promise((ok,ko)=>{const sc=document.createElement('script');sc.src='https://accounts.google.com/gsi/client';sc.async=true;sc.onload=ok;sc.onerror=()=>{gisP=null;ko(new Error('Google injoignable'))};document.head.appendChild(sc)}));
+async function gConnect(){
+  const cid=((S.pf&&S.pf.gcid)||'').trim();if(!cid){showTab('outils');setTimeout(()=>{const e=$('czg');if(e){e.scrollIntoView({behavior:'smooth',block:'center'});e.focus()}},300);toast('Gmail','Colle d’abord ton ID client Google dans Personnalisation.');return}
+  await loadGis();
+  await new Promise((ok,ko)=>{const tc=google.accounts.oauth2.initTokenClient({client_id:cid,scope:'https://www.googleapis.com/auth/gmail.readonly',callback:r=>{if(r.error){ko(new Error(r.error));return}try{localStorage.setItem('dash:gtok',JSON.stringify({v:r.access_token,exp:Date.now()+(+r.expires_in||3600)*1000}))}catch(e){}ok()},error_callback:e=>ko(new Error(e&&e.type||'annulé'))});tc.requestAccessToken({prompt:localStorage.getItem('dash:gok')?'':'consent'})});
+  localStorage.setItem('dash:gok','1');toast('Gmail connecté','Tes mails s’affichent maintenant.');loadMail();if(mmDone)loadMM();rGm();
+}
+async function gmailSearch(q,n){
+  if(window.claude&&window.claude.use){try{const m=await window.claude.use('mcp');if(m){const r=await m.callTool('Gmail','search_threads',{query:q,pageSize:n,view:'THREAD_VIEW_SUMMARY'});let p=r.payload;if(typeof p==='string'){try{p=JSON.parse(p)}catch(e){p=null}}return (p&&p.threads)||[]}}catch(e){if(!gTok())throw e}}
+  const tk=gTok();if(!tk)throw{code:localStorage.getItem('dash:gok')?'gexp':'gauth'};
+  const H={headers:{Authorization:'Bearer '+tk}},B='https://gmail.googleapis.com/gmail/v1/users/me/messages';
+  const r=await fetch(B+'?maxResults='+n+'&q='+encodeURIComponent(q),H);
+  if(r.status===401){localStorage.removeItem('dash:gtok');throw{code:'gexp'}}if(r.status===403)throw{code:'gapi'};if(!r.ok)throw{code:'gerr'};
+  const ids=((await r.json()).messages||[]);
+  const ms=await Promise.all(ids.map(x=>fetch(B+'/'+x.id+'?format=metadata&metadataHeaders=From&metadataHeaders=Subject',H).then(r=>r.ok?r.json():null).catch(()=>null)));
+  return ms.filter(Boolean).map(m=>{const hd=k=>((m.payload&&m.payload.headers)||[]).find(x=>x.name.toLowerCase()===k);return {id:m.threadId||m.id,unread:(m.labelIds||[]).includes('UNREAD'),messages:[{sender:(hd('from')||{}).value||'',subject:(hd('subject')||{}).value||''}]}});
+}
+function mailErrH(e){const c=e&&e.code;if(c==='gauth'||c==='gexp')return `<div class="empty">${c==='gexp'?'La connexion Gmail a expiré (elle dure 1 h).':'Connecte ton Gmail pour voir tes mails ici.'}</div><button class="pri" data-gconn style="margin-top:6px">${c==='gexp'?'Reconnecter Gmail':'Connecter Gmail'}</button>`;return `<div class="empty">${mailErr[c]||'Impossible de charger les mails pour l’instant.'}</div>`}
+document.addEventListener('click',e=>{if(e.target.closest('[data-gconn]'))gConnect().catch(x=>toast('Gmail','Connexion impossible : '+x.message))});
+function rGm(){const e=$('gmst');if(!e)return;e.textContent=(window.claude&&window.claude.use)?'Dans Claude, les mails passent par le connecteur Gmail de Claude.':gTok()?'✅ Gmail connecté sur cet appareil.':LS.g('dash:gok')?'Connexion expirée : touche « Connecter Gmail ».':'Pas encore connecté.'}
+const mailErr={gapi:'Accès refusé par Google : vérifie que l’API Gmail est activée dans ton projet Google Cloud.',gerr:'Gmail ne répond pas, réessaie.',server_not_connected:'Connecte Gmail dans claude.ai (Connecteurs), puis recharge la page.',needs_reauth:'La connexion Gmail a expiré : reconnecte-la dans claude.ai.',approval_required:'Autorise l’accès à Gmail quand claude.ai te le demande, puis clique sur Actualiser.',blocked_by_policy:'Gmail est bloqué par ton organisation.'};
 let mq=0;
 async function loadMail(){
   const box=$('mails');box.innerHTML='<div class="empty">Chargement…</div>';
   try{
-    const m=await window.claude.use('mcp');if(!m)throw{code:'na'};
-    const r=await m.callTool('Gmail','search_threads',{query:mbase()+(mq?' is:unread':''),pageSize:7,view:'THREAD_VIEW_SUMMARY'});
-    let p=r.payload;if(typeof p==='string'){try{p=JSON.parse(p)}catch(e){p=null}}
-    const th=(p&&p.threads)||[];
+    const th=await gmailSearch(mbase()+(mq?' is:unread':''),7);
     box.innerHTML=th.length?'<ul>'+th.map(t=>{const x=(t.messages||[])[0]||{};const s=String(x.sender||'');const nm=s.replace(/<.*>/,'').replace(/"/g,'').trim()||s;return `<li class="it mail"><a href="${esc(mailUrl(t.id))}" target="_blank" rel="noopener noreferrer"><b>${esc(nm)}</b><span>${esc(x.subject||'(sans objet)')}</span></a></li>`}).join('')+'</ul>':'<div class="empty">'+(mq?'Aucun mail non lu.':'Boîte de réception vide.')+'</div>';
-  }catch(e){box.innerHTML=`<div class="empty">${mailErr[e&&e.code]||'Impossible de charger les mails pour l’instant.'}</div>`}
+  }catch(e){box.innerHTML=mailErrH(e)}
 }
 [0,1].forEach(i=>{$('mf'+i).onclick=()=>{mq=i;$('mf0').classList.toggle('on',!i);$('mf1').classList.toggle('on',!!i);loadMail()}});
 $('mr').onclick=loadMail;loadMail();
@@ -1009,7 +1028,7 @@ function mkTools(){return [
  {name:'add_countdown',description:'Ajoute un compte à rebours vers une date AAAA-MM-JJ.',inputSchema:sch({text:{type:'string'},date:{type:'string'}},['text','date']),execute:a=>{if(!DRE.test(String(a.date)))throw new Error('date invalide');S.cd.push({id:uid(),t:String(a.text),d:a.date});save();rCD();return 'ok'}},
  {name:'add_subtasks',description:'Ajoute des sous-tâches à un projet existant. project : titre exact (ou id) du projet. items : liste de sous-tâches courtes et concrètes.',inputSchema:sch({project:{type:'string'},items:{type:'array',items:{type:'string'}}},['project','items']),execute:a=>{const q=String(a.project).trim().toLowerCase();let p=fp(String(a.project));if(!p)for(const k in S.proj){p=S.proj[k].find(x=>x.t.trim().toLowerCase()===q)||S.proj[k].find(x=>x.t.toLowerCase().includes(q));if(p)break}if(!p)throw new Error('projet introuvable');const it=(a.items||[]).map(String).filter(Boolean).slice(0,20);p.subs=(p.subs||[]).concat(it.map(t=>({id:uid(),t,x:0})));save();rK();return it.length+' sous-tâches ajoutées à '+p.t}},
  {name:'add_habit',description:'Ajoute une habitude à suivre chaque jour.',inputSchema:sch({name:{type:'string'}},['name']),execute:a=>{S.hab.push({id:uid(),n:String(a.name),d:{}});save();rH();return 'ok'}},
- {name:'read_mails',description:'Renvoie les 7 derniers mails de la boîte de réception (expéditeur et objet seulement). unread_only pour les non lus.',inputSchema:sch({unread_only:{type:'boolean'}}),execute:async a=>{const m=await window.claude.use('mcp');if(!m)throw new Error('Gmail indisponible');const r=await m.callTool('Gmail','search_threads',{query:mbase()+(a.unread_only?' is:unread':''),pageSize:7,view:'THREAD_VIEW_SUMMARY'});let p=r.payload;if(typeof p==='string'){try{p=JSON.parse(p)}catch(e){p=null}}return ((p&&p.threads)||[]).map(t=>{const x=(t.messages||[])[0]||{};return {de:x.sender,objet:x.subject}})}}
+ {name:'read_mails',description:'Renvoie les 7 derniers mails de la boîte de réception (expéditeur et objet seulement). unread_only pour les non lus.',inputSchema:sch({unread_only:{type:'boolean'}}),execute:async a=>{const th=await gmailSearch(mbase()+(a.unread_only?' is:unread':''),7);return (th||[]).map(t=>{const x=(t.messages||[])[0]||{};return {de:x.sender,objet:x.subject}})}}
 ]}
 async function ask(q){
   q=q.trim();if(busy||!q)return;busy=1;$('ai').value='';addM('u',q);const el=addM('a','…');
@@ -1174,12 +1193,9 @@ function mailLi(t){const x=(t.messages||[])[0]||{},s=String(x.sender||''),nm=s.r
 async function loadMM(){
   mmDone=true;const box=$('mmails');box.innerHTML='<div class="empty">Chargement…</div>';
   try{
-    const m=await window.claude.use('mcp');if(!m)throw{code:'na'};
-    const r=await m.callTool('Gmail','search_threads',{query:S.mmq||MQ0,pageSize:8,view:'THREAD_VIEW_SUMMARY'});
-    let p=r.payload;if(typeof p==='string'){try{p=JSON.parse(p)}catch(e){p=null}}
-    const th=(p&&p.threads)||[];
+    const th=await gmailSearch(S.mmq||MQ0,8);
     box.innerHTML=th.length?'<ul>'+th.map(mailLi).join('')+'</ul>':'<div class="empty">Aucun mail de média récent. Adapte le filtre ci-dessus à tes newsletters.</div>';
-  }catch(e){box.innerHTML=`<div class="empty">${mailErr[e&&e.code]||'Impossible de charger les mails pour l’instant.'}</div>`}
+  }catch(e){box.innerHTML=mailErrH(e)}
 }
 $('mmq').onchange=e=>{S.mmq=e.target.value.trim()||MQ0;save();loadMM()};$('mmr').onclick=loadMM;
 
@@ -1663,6 +1679,8 @@ $('psh').addEventListener('change',e=>{const f=e.target.dataset.sf,p=fp(shId);if
 $('psh').addEventListener('input',e=>{const f=e.target.dataset.sf,p=fp(shId);if(f==='note'&&p){p.note=e.target.value;clearTimeout(window._nt);window._nt=setTimeout(()=>{save();rK()},600)}});
 $('pfo').onclick=e=>{if(e.target.closest('[data-pfoff]')){S.pfocus='';save();rP()}};
 rK();rP();
+/* réglage Gmail */
+$('czg').value=(S.pf&&S.pf.gcid)||'';$('czg').onchange=e=>{S.pf.gcid=e.target.value.trim();save();rGm()};rGm();
 </script>
 </body>
 </html>
