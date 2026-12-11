@@ -1,8 +1,29 @@
 /* Appli hors connexion : la page est prise sur le réseau si possible, sinon dans le cache. */
-const C='dash-v1',FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./favicon-64.png'];
+const C='dash-v2',FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./favicon-64.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('dash-v')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
   const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
   e.respondWith(fetch(r).then(res=>{if(res.ok){const cp=res.clone();caches.open(C).then(c=>c.put(r,cp))}return res}).catch(()=>caches.match(r,{ignoreSearch:true}).then(m=>m||caches.match('./index.html'))));
 });
+
+/* Android (appli installée) : vérifie les médias de temps en temps, même appli fermée */
+async function rd(u){const r=await fetch(u);if(!r.ok)throw 0;return r}
+async function feed(f){
+  const j=await (await rd('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(f))).json();
+  if(j.status!=='ok')throw 0;
+  return (j.items||[]).slice(0,15).map(x=>({k:x.guid||x.link,t:x.title,l:x.link,d:Date.parse(String(x.pubDate).replace(' ','T')+'Z')||0,i:x.thumbnail||''}));
+}
+async function checkMedia(){
+  const c=await caches.open('dash-data'),r=await c.match('./__media.json');if(!r)return;
+  const cfg=await r.json();if(!cfg.on||!cfg.feeds||!cfg.feeds.length)return;
+  const prev=await c.match('./__new.json'),out=prev?(await prev.json()).items||[]:[];const fresh=[];
+  for(const m of cfg.feeds){try{const items=await feed(m.f),seen=new Set(m.seen);const nw=items.filter(x=>!seen.has(x.k));nw.forEach(x=>{fresh.push([m,x]);out.push([m.id,x])});m.seen=items.map(x=>x.k).concat(m.seen).slice(0,40)}catch(e){}}
+  await c.put('./__media.json',new Response(JSON.stringify(cfg),{headers:{'content-type':'application/json'}}));
+  await c.put('./__new.json',new Response(JSON.stringify({items:out.slice(-40)}),{headers:{'content-type':'application/json'}}));
+  if(!fresh.length)return;
+  const one=fresh.length===1;
+  await self.registration.showNotification(one?'Nouvelle publication · '+fresh[0][0].n:fresh.length+' nouvelles publications',{body:one?fresh[0][1].t:[...new Set(fresh.map(x=>x[0].n))].slice(0,4).join(', '),icon:'icon-192.png',badge:'favicon-64.png',tag:'dash-media',data:{url:'./#medias'}});
+}
+self.addEventListener('periodicsync',e=>{if(e.tag==='dash-media')e.waitUntil(checkMedia())});
+self.addEventListener('notificationclick',e=>{e.notification.close();e.waitUntil(self.clients.matchAll({type:'window'}).then(cs=>{for(const c of cs){if('focus' in c){c.navigate&&c.navigate(e.notification.data&&e.notification.data.url||'./');return c.focus()}}return self.clients.openWindow(e.notification.data&&e.notification.data.url||'./')}))});

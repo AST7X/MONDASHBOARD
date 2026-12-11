@@ -503,6 +503,14 @@ body.focus #aifab{display:none}
 .lockm{display:none}#aicard.locked .lockm{display:block}
 @media (prefers-reduced-motion:reduce){#aifab{animation:none}}
 
+/* nouvelles publications des médias */
+.mc .mb{flex:none;opacity:.45;font-size:15px;padding:2px 4px}.mc .mb.on{opacity:1}.mc .mb.ld{animation:ring 1s ease infinite}
+.mc{position:relative}.mc .mn{position:absolute;top:-6px;right:-4px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#e5484d;color:#fff;font:600 10px/18px Inter,sans-serif;text-align:center}
+.mfl{display:flex;flex-direction:column;gap:6px;margin:6px 0 10px}
+.mfi{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:12px;background:var(--panel2);color:var(--tx);text-decoration:none;animation:nin .4s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--j,0)*40ms)}
+.mfi img{width:64px;height:40px;object-fit:cover;border-radius:8px;flex:none;background:var(--bd)}
+.mfi div{flex:1;min-width:0}.mfi b{display:block;font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.mfi span{font-size:11.5px;color:var(--mu)}
+.mfi.nw b::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ac);margin-right:6px;vertical-align:middle}
 /* verrouillage */
 #lock{position:fixed;inset:0;z-index:9999;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:calc(24px + env(safe-area-inset-top,0px)) 24px calc(24px + env(safe-area-inset-bottom,0px));background:radial-gradient(120% 80% at 50% 0%,color-mix(in srgb,var(--ac) 22%,var(--bg)),var(--bg));color:var(--tx);text-align:center;user-select:none;-webkit-user-select:none}
 #lock .av{width:88px;height:88px;font-size:34px;cursor:default}#lock .av::after{display:none}
@@ -592,7 +600,7 @@ html #lkf,[data-style] #lkf{background:none!important;border:0!important;color:v
 
  <section class="card full" id="mcard" data-tab="medias"><h2>Actus tech du jour</h2><div class="mtop" id="mtop"></div><div class="mrow"><input id="mq" placeholder="Rechercher dans l’actu…"><button class="pri" id="mqb">Chercher</button></div><div class="hint">Ouvre les actualités des dernières 24 h dans un nouvel onglet. La page ne peut pas afficher les titres elle-même.</div></section>
 
- <section class="card full" id="mscard" data-tab="medias"><h2>Mes médias</h2><div class="msrc" id="msrc"></div><div class="mrow"><input id="mn" placeholder="Nom"><input id="mu" placeholder="https://…"><button class="pri" id="mad" aria-label="Ajouter">+</button></div></section>
+ <section class="card full" id="mscard" data-tab="medias"><h2>Mes médias</h2><div class="hint" style="margin-top:0">Touche 🔔 sur un média pour être prévenu quand il publie.</div><div class="msrc" id="msrc"></div><div class="nsec" style="display:flex;justify-content:space-between;align-items:center">Dernières publications<button id="mfck" style="font-size:11px;padding:4px 10px">Vérifier</button></div><div class="mfl" id="mfeed"></div><div class="mrow"><input id="mn" placeholder="Nom"><input id="mu" placeholder="https://…"><button class="pri" id="mad" aria-label="Ajouter">+</button></div></section>
 
  <section class="card full" id="mmcard" data-tab="medias"><h2>Newsletters et médias reçus par mail</h2><div class="mrow" style="margin:0 0 8px"><input id="mmq" aria-label="Filtre Gmail"><button id="mmr">Actualiser</button></div><div id="mmails"></div><div class="hint">Filtre Gmail modifiable. Seuls l’expéditeur et l’objet sont affichés.</div></section>
 
@@ -611,7 +619,7 @@ html #lkf,[data-style] #lkf{background:none!important;border:0!important;color:v
 
  <section class="card" id="rcard" data-tab="outils"><h2>Réglages</h2><div class="rg"><div id="sw"></div><select id="bg" aria-label="Fond 3D"><option value="0">Formes</option><option value="1">Vagues</option><option value="2">Galaxie</option><option value="3">Grille</option></select><button id="ik">Style</button><button id="fc">◎ Focus</button><button id="theme" aria-label="Changer de thème">◐ Thème</button></div></section>
 
- <section class="card" id="nfcard" data-tab="outils"><h2>Notifications</h2><div class="ntr"><button class="pri" id="nfon">Activer</button><button id="nftest">Tester</button></div><label class="nl"><input type="checkbox" id="nfp"> Fin du Pomodoro</label><label class="nl"><input type="checkbox" id="nfh"> Habitudes à cocher <input type="time" id="nfht"></label><label class="nl"><input type="checkbox" id="nfm"> Programme du jour <input type="time" id="nfmt"></label><label class="nl"><input type="checkbox" id="nfd"> Échéances de projets</label><div class="hint" id="nfst"></div><div class="hint">Les rappels s’affichent tant que la page est ouverte (onglet ou appli installée). Pour un rappel même page fermée, demande-moi dans le chat : je le crée dans l’app Rappels de ton téléphone.</div></section>
+ <section class="card" id="nfcard" data-tab="outils"><h2>Notifications</h2><div class="ntr"><button class="pri" id="nfon">Activer</button><button id="nftest">Tester</button></div><label class="nl"><input type="checkbox" id="nfp"> Fin du Pomodoro</label><label class="nl"><input type="checkbox" id="nfh"> Habitudes à cocher <input type="time" id="nfht"></label><label class="nl"><input type="checkbox" id="nfm"> Programme du jour <input type="time" id="nfmt"></label><label class="nl"><input type="checkbox" id="nfd"> Échéances de projets</label><label class="nl"><input type="checkbox" id="nfmd"> Nouvelles publications de mes médias</label><label class="nl"><input type="checkbox" id="nfmm"> Résumé des médias le matin</label><div class="hint" id="nfst"></div><div class="hint">Les rappels s’affichent tant que la page est ouverte (onglet ou appli installée). Pour un rappel même page fermée, demande-moi dans le chat : je le crée dans l’app Rappels de ton téléphone.</div></section>
 
  <section class="card" id="dcard" data-tab="perso"><h2>Données</h2><div class="row"><button id="ex">Exporter</button><button id="im">Importer</button></div><input type="file" id="imf" accept=".json,application/json" hidden><div class="hint" id="syn">☁ Synchronisation…</div><div class="hint" id="dm"></div></section>
 
@@ -1082,13 +1090,13 @@ const TOP=[['Tech','technologie'],['IA','intelligence artificielle'],['Cyberséc
 const media=()=>S.media||MEDIA0.map(([n,u])=>({id:n,n,u}));
 function rMed(){
   $('mtop').innerHTML=TOP.map(([l,q])=>`<button data-q="${esc(q)}">${l}</button>`).join('');
-  $('msrc').innerHTML=media().map(m=>{let h=m.u;try{h=new URL(m.u).hostname.replace(/^www\./,'')}catch(e){}return `<div class="mc"><a href="${esc(m.u)}" target="_blank" rel="noopener noreferrer"><b>${esc(m.n)}</b><span>${esc(h)}</span></a><button class="ic" data-mx="${esc(m.id)}" aria-label="Supprimer">×</button></div>`}).join('');
+  $('msrc').innerHTML=media().map(m=>{let h=m.u;try{h=new URL(m.u).hostname.replace(/^www\./,'')}catch(e){}const nn=(S.mnew||[]).filter(x=>x.m===m.id&&!x.r).length;return `<div class="mc">${nn?`<i class="mn">${nn>9?'9+':nn}</i>`:''}<a href="${esc(m.u)}" target="_blank" rel="noopener noreferrer"><b>${esc(m.n)}</b><span>${esc(h)}</span></a><button class="ic mb${m.f&&m.nt!==0?' on':''}" data-mb="${esc(m.id)}" aria-label="${m.f&&m.nt!==0?'Ne plus être prévenu':'Être prévenu des publications'}">${m.f&&m.nt!==0?'🔔':'🔕'}</button><button class="ic" data-mx="${esc(m.id)}" aria-label="Supprimer">×</button></div>`}).join('');if(window.rMF)rMF();
   if(document.activeElement!==$('mmq'))$('mmq').value=S.mmq||MQ0;
 }
 const gnews=q=>window.open('https://news.google.com/search?q='+encodeURIComponent(q+' when:1d')+'&hl=fr&gl=FR&ceid=FR:fr','_blank','noopener');
 $('mtop').onclick=e=>{const q=e.target.dataset.q;if(q)gnews(q)};
 $('mqb').onclick=()=>{const v=$('mq').value.trim();if(v)gnews(v)};$('mq').onkeydown=e=>{if(e.key==='Enter')$('mqb').click()};
-$('msrc').onclick=e=>{const x=e.target.dataset.mx;if(!x)return;S.media=media().filter(m=>m.id!==x);save();rMed()};
+$('msrc').onclick=e=>{const bb=e.target.closest('[data-mb]');if(bb){mBell(bb.dataset.mb,bb);return}const x=e.target.dataset.mx;if(!x)return;S.media=media().filter(m=>m.id!==x);save();rMed()};
 const addMd=()=>{const n=$('mn').value.trim();let u=$('mu').value.trim();if(!u)return;if(!/^https?:\/\//i.test(u))u='https://'+u;try{new URL(u)}catch(e){return}S.media=media().concat([{id:uid(),n:n||new URL(u).hostname.replace(/^www\./,''),u}]);$('mn').value=$('mu').value='';save();rMed()};
 $('mad').onclick=addMd;
 let mmDone=false;
@@ -1198,7 +1206,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('.sbox'))$('gsr').inn
 /* notifications (pendant que la page est ouverte) */
 function toast(t,b){const d=document.createElement('div');d.className='toast';d.innerHTML=`<b>${esc(t)}</b><span>${esc(b||'')}</span>`;$('toasts').appendChild(d);requestAnimationFrame(()=>d.classList.add('in'));setTimeout(()=>{d.classList.remove('in');setTimeout(()=>d.remove(),400)},7000)}
 function beepN(){try{const a=new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.frequency.value=880;g.gain.value=.06;o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+.22)}catch(e){}}
-function notify(t,b,tag,ico){addNh(t,b,ico||NICO[tag]||'🔔');toast(t,b);beepN();try{if(window.Notification&&Notification.permission==='granted')new Notification(t,{body:b,tag:tag||t})}catch(e){}try{if(navigator.vibrate)navigator.vibrate(180)}catch(e){}}
+function notify(t,b,tag,ico){addNh(t,b,ico||NICO[tag]||'🔔');toast(t,b);beepN();try{if(window.Notification&&Notification.permission==='granted'){const o={body:b,tag:tag||t,icon:'icon-192.png',badge:'favicon-64.png'};if(navigator.serviceWorker&&navigator.serviceWorker.controller)navigator.serviceWorker.ready.then(r=>r.showNotification(t,o)).catch(()=>{try{new Notification(t,o)}catch(e){}});else new Notification(t,o)}}catch(e){}try{if(navigator.vibrate)navigator.vibrate(180)}catch(e){}}
 function ntf(kind){const n=S.nt||{};if(kind==='pomo'&&n.on&&n.pomo)notify('Pomodoro terminé','Prends une courte pause.','pomo')}
 function rNf(){
   const n=S.nt||{},perm=window.Notification?Notification.permission:'indisponible';
@@ -1213,7 +1221,7 @@ async function enableN(){
 }
 $('nfon').onclick=enableN;
 /* centre de notifications */
-const NICO={pomo:'⏱',m:'☀️',h:'✅',d:'📌'};
+const NICO={pomo:'⏱',m:'☀️',h:'✅',d:'📌',md:'📺',mm:'🗞'};
 function addNh(t,b,ico){if(!S.nh)S.nh=[];S.nh.unshift({id:uid(),t,b:b||'',i:ico,ts:Date.now(),r:0});S.nh=S.nh.slice(0,50);save();rNh();const bl=$('bell'),bd=$('bdg');bl.classList.remove('ring');bd.classList.remove('pop');void bl.offsetWidth;bl.classList.add('ring');bd.classList.add('pop');const f=$('nhl').querySelector('.ni2');if(f)f.classList.add('new')}
 function ago(ts){const m=Math.round((Date.now()-ts)/6e4);if(m<1)return 'à l’instant';if(m<60)return 'il y a '+m+' min';const h=Math.round(m/60);if(h<24)return 'il y a '+h+' h';return new Date(ts).toLocaleDateString('fr-FR',{day:'numeric',month:'short'})+' · '+new Date(ts).toTimeString().slice(0,5)}
 function nhHtml(max){const a=(S.nh||[]).slice(0,max);return a.length?a.map((x,j)=>`<div class="ni2${x.r?'':' un'}" style="--j:${j}"><div class="nic">${esc(x.i||'🔔')}</div><div class="nb"><b>${esc(x.t)}</b>${x.b?`<span>${esc(x.b)}</span>`:''}<em>${ago(x.ts)}</em></div><button class="ic" data-nhd="${x.id}" aria-label="Supprimer">×</button></div>`).join(''):'<div class="empty" style="padding:12px">Aucune notification pour l’instant.</div>'}
@@ -1221,6 +1229,7 @@ function liveN(){const key=today(),o=[];
   const dueP=COLS.flatMap(([k])=>k==='done'?[]:S.proj[k]).filter(p=>p.due&&p.due<=key);
   if(dueP.length)o.push(['📌',dueP.length+' projet'+(dueP.length>1?'s':'')+' à échéance',dueP.slice(0,2).map(p=>p.t).join(', '),'projets']);
   const ev=S.ev[key]||[];if(ev.length)o.push(['📅',ev.length+' événement'+(ev.length>1?'s':'')+' aujourd’hui',ev.slice(0,2).map(e=>e.t).join(', '),'perso']);
+  const mn=(S.mnew||[]).filter(x=>!x.r);if(mn.length)o.push(['📺',mn.length+' nouveauté'+(mn.length>1?'s':'')+' dans tes médias',[...new Set(mn.map(x=>x.mn))].slice(0,2).join(', '),'medias']);
   const op=S.todos.filter(t=>!t.x).length;if(op)o.push(['☑️',op+' tâche'+(op>1?'s':'')+' à faire','','accueil']);
   const left=S.hab.filter(h=>!h.d[key]);if(left.length)o.push(['✅',left.length+' habitude'+(left.length>1?'s':'')+' à cocher',left.slice(0,2).map(h=>h.n).join(', '),'focus']);
   const cd=(S.cd||[]).filter(c=>c.d>=key).sort((a,b)=>a.d<b.d?-1:1)[0];if(cd){const n=Math.round((new Date(cd.d)-new Date(key))/864e5);if(n<=7)o.push(['⏳',esc(cd.t),n?'dans '+n+' jour'+(n>1?'s':''):'aujourd’hui','focus'])}
@@ -1245,7 +1254,7 @@ function chkN(){
   const n=S.nt||{};if(!n.on)return;const hm=new Date().toTimeString().slice(0,5),key=today();
   const once=(id,fn)=>{const k='dash:n:'+id+':'+key;try{if(localStorage.getItem(k))return;localStorage.setItem(k,'1')}catch(e){return}fn()};
   const dueP=COLS.flatMap(([k])=>k==='done'?[]:S.proj[k]).filter(p=>p.due&&p.due<=key);
-  if(n.mt&&hm>=(n.m||'08:00')&&hm<'12:00')once('m',()=>{const ev=(S.ev[key]||[]).map(e=>e.t),op=S.todos.filter(t=>!t.x).length,a=[];if(ev.length)a.push(ev.length+' événement'+(ev.length>1?'s':'')+' : '+ev.slice(0,2).join(', '));a.push(op+' tâche'+(op>1?'s':'')+' à faire');if(dueP.length)a.push(dueP.length+' projet'+(dueP.length>1?'s':'')+' à échéance');notify('Programme du jour',a.join(' · '),'m')});
+  if(n.mt&&hm>=(n.m||'08:00')&&hm<'12:00')once('m',()=>{const ev=(S.ev[key]||[]).map(e=>e.t),op=S.todos.filter(t=>!t.x).length,a=[];if(ev.length)a.push(ev.length+' événement'+(ev.length>1?'s':'')+' : '+ev.slice(0,2).join(', '));a.push(op+' tâche'+(op>1?'s':'')+' à faire');if(dueP.length)a.push(dueP.length+' projet'+(dueP.length>1?'s':'')+' à échéance');const mn=(S.mnew||[]).filter(x=>!x.r).length;if(mn)a.push(mn+' nouveauté'+(mn>1?'s':'')+' dans tes médias');notify('Programme du jour',a.join(' · '),'m')});
   if(n.hab&&hm>=(n.h||'21:00')){const left=S.hab.filter(h=>!h.d[key]);if(left.length)once('h',()=>notify('Habitudes du jour',left.length+' à cocher : '+left.slice(0,3).map(h=>h.n).join(', '),'h'))}
   if(n.due&&dueP.length&&hm>='09:00')once('d',()=>notify('Échéances',dueP.slice(0,3).map(p=>p.t).join(', ')+(dueP.length>3?'…':''),'d'));
 }
@@ -1453,6 +1462,65 @@ rPin();
 let bip=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e;$('inst').style.display=''});
 $('inst').onclick=async()=>{if(!bip)return;bip.prompt();try{await bip.userChoice}catch(e){}bip=null;$('inst').style.display='none'};
 $('insth').textContent=SA()?'Tu utilises l’appli installée sur l’écran d’accueil.':/iPhone|iPad|iPod/.test(navigator.userAgent)?'Sur iPhone : dans Safari, touche Partager puis « Sur l’écran d’accueil ».':'Sur Android : menu ⋮ du navigateur puis « Ajouter à l’écran d’accueil » (ou le bouton ci-dessus).';
+/* médias : nouvelles publications */
+const FEEDS={'numerama.com':'https://www.numerama.com/feed/','korben.info':'https://korben.info/feed','frandroid.com':'https://www.frandroid.com/feed','news.ycombinator.com':'https://news.ycombinator.com/rss','techcrunch.com':'https://techcrunch.com/feed/','theverge.com':'https://www.theverge.com/rss/index.xml','arstechnica.com':'https://feeds.arstechnica.com/arstechnica/index'};
+const AO=u=>'https://api.allorigins.win/raw?url='+encodeURIComponent(u);
+const hostOf=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return ''}};
+async function getText(u,ms){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms||12000);try{const r=await fetch(u,{signal:c.signal});if(!r.ok)throw new Error(r.status);return await r.text()}finally{clearTimeout(t)}}
+function parseFeed(xml){const d=new DOMParser().parseFromString(xml,'text/xml');const it=[...d.querySelectorAll('item,entry')].slice(0,15);if(!it.length)throw new Error('vide');const tx=(e,s)=>{const x=e.getElementsByTagName(s)[0];return x?x.textContent.trim():''};
+  return it.map(e=>{let l=tx(e,'link');const le=[...e.getElementsByTagName('link')].find(x=>x.getAttribute('href')&&(!x.getAttribute('rel')||x.getAttribute('rel')==='alternate'));if(le)l=le.getAttribute('href');const th=e.getElementsByTagName('media:thumbnail')[0]||e.getElementsByTagName('media:content')[0];const ds=tx(e,'pubDate')||tx(e,'published')||tx(e,'updated');
+    return {k:tx(e,'guid')||tx(e,'id')||l,t:tx(e,'title'),l,d:ds?Date.parse(ds)||0:0,i:th?th.getAttribute('url')||'':''}})}
+async function fetchFeed(f){
+  try{const j=JSON.parse(await getText('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(f)));if(j.status==='ok'&&j.items)return j.items.slice(0,15).map(x=>({k:x.guid||x.link,t:x.title,l:x.link,d:Date.parse(String(x.pubDate).replace(' ','T')+'Z')||0,i:x.thumbnail||''}))}catch(e){}
+  return parseFeed(await getText(AO(f)));
+}
+async function findFeed(m){
+  const h=hostOf(m.u);if(FEEDS[h])return FEEDS[h];
+  let u=m.u;
+  if(/youtube\.com|youtu\.be/.test(h)){
+    let ch=(u.match(/\/channel\/(UC[\w-]{20,})/)||[])[1];
+    if(!ch&&!/\/@|\/c\/|\/user\//.test(u)){const v=prompt('Pour '+m.n+' : colle le lien de la chaîne YouTube (sur la chaîne : Partager › Copier le lien, ex. youtube.com/@nom).');if(!v)return '';u=/^https?:/.test(v.trim())?v.trim():'https://'+v.trim();ch=(u.match(/\/channel\/(UC[\w-]{20,})/)||[])[1];if(!ch){m.u=u}}
+    if(!ch){const html=await getText(AO(u),15000);ch=(html.match(/"(?:externalId|channelId|browseId)":"(UC[\w-]{20,})"/)||html.match(/channel\/(UC[\w-]{20,})/)||[])[1]}
+    return ch?'https://www.youtube.com/feeds/videos.xml?channel_id='+ch:'';
+  }
+  try{const html=await getText(AO(u),15000),dd=new DOMParser().parseFromString(html,'text/html');const ln=dd.querySelector('link[type="application/rss+xml"],link[type="application/atom+xml"]');if(ln&&ln.getAttribute('href'))return new URL(ln.getAttribute('href'),u).href}catch(e){}
+  for(const sfx of ['/feed','/rss','/feed.xml','/rss.xml']){try{const f=u.replace(/\/$/,'')+sfx;parseFeed(await getText(AO(f)));return f}catch(e){}}
+  return '';
+}
+function ensMedia(){if(!S.media)S.media=media();return S.media}
+async function mBell(id,btn){
+  const m=ensMedia().find(x=>x.id===id);if(!m)return;
+  if(m.f){m.nt=m.nt===0?1:0;save();rMed();toast(m.n,m.nt?'Je te préviens quand il publie.':'Plus de notification pour ce média.');return}
+  btn.classList.add('ld');
+  try{const f=await findFeed(m);if(!f){toast(m.n,'Je n’ai pas trouvé son flux de publications.');btn.classList.remove('ld');return}const items=await fetchFeed(f);m.f=f;m.nt=1;S.mseen=S.mseen||{};S.mseen[m.id]=items.map(x=>x.k).slice(0,40);addMF(m,items.slice(0,3),true);save();rMed();toast(m.n,'C’est noté : tu seras prévenu de ses nouvelles publications.');if(!S.nt.on)enableN()}
+  catch(e){btn.classList.remove('ld');toast(m.n,'Impossible de lire ses publications pour le moment.')}
+}
+function addMF(m,items,quiet){S.mnew=S.mnew||[];const have=new Set(S.mnew.map(x=>x.k));items.forEach(x=>{const key=m.id+'|'+x.k;if(!have.has(key))S.mnew.push({k:key,m:m.id,mn:m.n,t:x.t,l:x.l,d:x.d||Date.now(),i:x.i||'',r:quiet?1:0})});S.mnew.sort((a,b)=>b.d-a.d);S.mnew=S.mnew.slice(0,40)}
+function rMF(){const a=(S.mnew||[]).slice(0,12);const el=$('mfeed');if(!el)return;el.innerHTML=a.length?a.map((x,j)=>`<a class="mfi${x.r?'':' nw'}" style="--j:${j}" href="${esc(x.l)}" target="_blank" rel="noopener noreferrer" data-mfk="${esc(x.k)}">${x.i?`<img src="${esc(x.i)}" alt="" loading="lazy">`:''}<div><b>${esc(x.t)}</b><span>${esc(x.mn)} · ${ago(x.d)}</span></div></a>`).join(''):'<div class="empty">Active 🔔 sur tes médias pour voir ici leurs dernières publications.</div>'}
+$('mfeed').addEventListener('click',e=>{const a=e.target.closest('[data-mfk]');if(!a)return;const x=(S.mnew||[]).find(y=>y.k===a.dataset.mfk);if(x&&!x.r){x.r=1;save();setTimeout(()=>{rMed();rNh()},300)}});
+let mChecking=false;
+async function checkMedia(force){
+  if(mChecking)return;const now=Date.now();if(!force&&now-(+LS.g('dash:mck')||0)<20*60000)return;mChecking=true;LS.s('dash:mck',now);
+  const list=ensMedia().filter(m=>m.f&&m.nt!==0);S.mseen=S.mseen||{};const fresh=[];
+  await Promise.all(list.map(async m=>{try{const items=await fetchFeed(m.f),seen=new Set(S.mseen[m.id]||[]);const nw=S.mseen[m.id]?items.filter(x=>!seen.has(x.k)):[];S.mseen[m.id]=[...new Set(items.map(x=>x.k).concat(S.mseen[m.id]||[]))].slice(0,40);if(nw.length){addMF(m,nw,false);nw.forEach(x=>fresh.push([m,x]))}}catch(e){}}));
+  mChecking=false;save();rMed();rNh();syncSW();
+  const n=S.nt||{};if(!fresh.length||n.md===0)return;
+  if(fresh.length<=3)fresh.forEach(([m,x])=>notify((/youtube/.test(m.f)?'Nouvelle vidéo · ':'Nouvel article · ')+m.n,x.t,'md'));
+  else notify(fresh.length+' nouvelles publications',[...new Set(fresh.map(([m])=>m.n))].slice(0,4).join(', '),'md');
+}
+$('mfck').onclick=async()=>{const b=$('mfck');b.textContent='…';await checkMedia(true);b.textContent='Vérifier';if(!ensMedia().some(m=>m.f))toast('Médias','Active d’abord 🔔 sur un média.')};
+/* résumé du matin */
+setInterval(()=>{const n=S.nt||{};if(!n.on||n.mm===0)return;const hm=new Date().toTimeString().slice(0,5);if(hm<(n.m||'08:00')||hm>='12:00')return;const k='dash:n:mm:'+today();if(LS.g(k))return;const un=(S.mnew||[]).filter(x=>!x.r);if(!un.length&&!ensMedia().some(m=>m.f))return;LS.s(k,'1');notify('Tes médias ce matin',un.length?un.length+' nouveauté'+(un.length>1?'s':'')+' : '+[...new Set(un.map(x=>x.mn))].slice(0,4).join(', '):'Rien de neuf depuis hier.','mm')},30000);
+/* réglages */
+const nfx=()=>{$('nfmd').checked=(S.nt||{}).md!==0;$('nfmm').checked=(S.nt||{}).mm!==0};nfx();
+$('nfmd').onchange=e=>{S.nt.md=e.target.checked?1:0;save()};$('nfmm').onchange=e=>{S.nt.mm=e.target.checked?1:0;save()};
+/* vérification en arrière-plan (Android, appli installée) */
+async function syncSW(){try{if(!('caches' in window))return;const c=await caches.open('dash-data');await c.put('./__media.json',new Response(JSON.stringify({on:!!(S.nt&&S.nt.on)&&(S.nt.md!==0),feeds:ensMedia().filter(m=>m.f&&m.nt!==0).map(m=>({id:m.id,n:m.n,f:m.f,seen:(S.mseen||{})[m.id]||[]}))}),{headers:{'content-type':'application/json'}}))}catch(e){}}
+async function pullSW(){try{const c=await caches.open('dash-data'),r=await c.match('./__new.json');if(!r)return;const j=await r.json();await c.delete('./__new.json');let ch=0;(j.items||[]).forEach(([id,x])=>{const m=ensMedia().find(y=>y.id===id);if(!m)return;addMF(m,[x],false);S.mseen=S.mseen||{};S.mseen[id]=[x.k].concat(S.mseen[id]||[]).slice(0,40);ch=1});if(ch){save();rMed();rNh()}}catch(e){}}
+(async()=>{try{const reg=await navigator.serviceWorker.ready;if(reg.periodicSync){const st=await navigator.permissions.query({name:'periodic-background-sync'});if(st.state==='granted')await reg.periodicSync.register('dash-media',{minInterval:3*3600*1000})}}catch(e){}})();
+setTimeout(async()=>{await pullSW();checkMedia()},4000);setInterval(()=>checkMedia(),20*60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){pullSW();checkMedia()}});
+rMF();
 </script>
 </body>
 </html>
