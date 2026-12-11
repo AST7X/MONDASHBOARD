@@ -466,11 +466,37 @@ li.it{transition:background .2s,transform .2s}
 .stt b.cnt{animation:cnt .5s cubic-bezier(.3,1.6,.5,1)}
 @keyframes cnt{from{transform:scale(.7);opacity:.3}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){.card.sw,.pt.sw,#bell.ring .ni,#bdg.pop,#npn.open .ni2,.nlive button,input[type=checkbox]:checked,.stt b.cnt{animation:none!important}.card.rv{opacity:1;transform:none}#npn,#bnav,#npbk{transition:none!important}}
+
+/* photo de profil */
+html .av,html button.av,[data-style] button.av{padding:0!important;background:linear-gradient(135deg,var(--ac),color-mix(in srgb,var(--ac) 45%,#000))!important;border:3px solid var(--panel)!important;border-radius:50%!important;text-transform:none!important;letter-spacing:0!important;color:#fff!important;font-family:Sora,Inter,sans-serif!important}
+.sbp .av{border-width:2px!important}#landav{border-width:4px!important}
+.av{width:54px;height:54px;flex:none;padding:0;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:linear-gradient(135deg,var(--ac),color-mix(in srgb,var(--ac) 45%,#000));color:#fff;font:700 20px Sora,Inter,sans-serif;border:3px solid var(--panel);box-shadow:0 0 0 2px color-mix(in srgb,var(--ac) 55%,transparent),0 10px 24px -10px rgba(0,0,0,.45);cursor:pointer;position:relative}
+.av img{width:100%;height:100%;object-fit:cover;display:block}
+.av::after{content:'📷';position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.45);font-size:18px;opacity:0;transition:opacity .2s}
+.av:hover::after{opacity:1}
+.hl{display:flex;align-items:center;gap:14px}
+@media (max-width:640px){.av{width:46px;height:46px;font-size:17px}}
+.sbp{display:flex;align-items:center;gap:10px;margin-top:10px;padding:10px 8px 2px;border-top:1px solid var(--bd)}
+.sbp .av{width:36px;height:36px;font-size:14px;border-width:2px}
+.sbp b{display:block;font-size:13px}.sbp span{font-size:11.5px;color:var(--mu)}
+#landav{width:120px;height:120px;font-size:44px;margin:0 auto;border-width:4px}
+.czav{display:flex;align-items:center;gap:12px;margin:4px 0 12px}.czav .av{width:64px;height:64px}
+/* bouton Claude flottant */
+#aifab{position:fixed;z-index:45;right:16px;bottom:calc(18px + env(safe-area-inset-bottom,0px));width:56px;height:56px;border-radius:50%;padding:0;border:0;background:linear-gradient(135deg,var(--ac),#c084fc);color:#fff;font-size:24px;box-shadow:0 14px 30px -10px var(--ac);display:none;place-items:center;animation:fab 3s ease-in-out infinite}
+#aifab.on{display:grid}
+@keyframes fab{0%,100%{box-shadow:0 14px 30px -10px var(--ac)}50%{box-shadow:0 14px 34px -6px var(--ac),0 0 0 8px color-mix(in srgb,var(--ac) 18%,transparent)}}
+@media (max-width:899px){#aifab{bottom:calc(96px + env(safe-area-inset-bottom,0px));right:14px;width:50px;height:50px}}
+body.focus #aifab{display:none}
+#aicard.hl2{animation:hl2 1.4s ease}
+@keyframes hl2{0%,100%{box-shadow:none}30%{box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 55%,transparent)}}
+#aicard.locked .chips,#aicard.locked .chat,#aicard.locked .row{display:none}
+.lockm{display:none}#aicard.locked .lockm{display:block}
+@media (prefers-reduced-motion:reduce){#aifab{animation:none}}
 </style>
 </head>
 <body>
 <canvas id="gl" aria-hidden="true"></canvas>
-<div id="land" role="dialog" aria-label="Accueil"><div class="lc"><div id="ic"><div class="isw"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--ac)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--ac) 50%,#000)"/></linearGradient></defs><rect x="4" y="4" width="112" height="112" rx="28" fill="url(#lg)"/><rect x="24" y="24" width="32" height="32" rx="9" fill="#fff" opacity=".95"/><rect x="64" y="24" width="32" height="20" rx="7" fill="#fff" opacity=".6"/><rect x="24" y="64" width="32" height="32" rx="9" fill="#fff" opacity=".6"/><rect x="64" y="52" width="32" height="44" rx="9" fill="#fff" opacity=".95"/></svg></div></div><div class="lt">Mon dashboard</div><p id="ls"></p><button class="pri" id="enter">Entrer →</button></div></div>
+<div id="land" role="dialog" aria-label="Accueil"><div class="lc"><div id="ic"><div class="isw"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--ac)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--ac) 50%,#000)"/></linearGradient></defs><rect x="4" y="4" width="112" height="112" rx="28" fill="url(#lg)"/><rect x="24" y="24" width="32" height="32" rx="9" fill="#fff" opacity=".95"/><rect x="64" y="24" width="32" height="20" rx="7" fill="#fff" opacity=".6"/><rect x="24" y="64" width="32" height="32" rx="9" fill="#fff" opacity=".6"/><rect x="64" y="52" width="32" height="44" rx="9" fill="#fff" opacity=".95"/></svg></div></div><div class="av" id="landav" style="display:none"></div><div class="lt">Mon dashboard</div><p id="ls"></p><button class="pri" id="enter">Entrer →</button></div></div>
 <div class="wrap shell">
 <aside id="side" aria-label="Navigation">
  <div class="logo"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--ac)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--ac) 50%,#000)"/></linearGradient></defs><rect x="4" y="4" width="112" height="112" rx="28" fill="url(#lg2)"/><rect x="24" y="24" width="32" height="32" rx="9" fill="#fff" opacity=".95"/><rect x="64" y="24" width="32" height="20" rx="7" fill="#fff" opacity=".6"/><rect x="24" y="64" width="32" height="32" rx="9" fill="#fff" opacity=".6"/><rect x="64" y="52" width="32" height="44" rx="9" fill="#fff" opacity=".95"/></svg><span id="lgt">Dashboard</span></div>
@@ -480,10 +506,11 @@ li.it{transition:background .2s,transform .2s}
  <button class="nv" id="sb-n"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17v-6a6 6 0 1 1 12 0v6l1.5 2h-15z"/><path d="M10 21h4"/></svg><span>Notifications</span></button>
  <button class="nv" id="sb-f"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Mode zen</span></button>
  <button class="nv" id="sb-s"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17M3.5 12h17"/></svg><span>Changer de style</span></button>
+ <div class="sbp"><button class="av" id="av2" aria-label="Changer la photo de profil"></button><div><b id="sbpn">Mon profil</b><span>Photo et réglages</span></div></div>
 </aside>
 <main class="main">
 <header>
- <div><h1 id="hello">Bonjour</h1><div class="sub" id="date"></div><div class="sub" id="quote" style="text-transform:none;font-style:italic"></div></div>
+ <div class="hl"><button class="av" id="av" aria-label="Changer la photo de profil"></button><div><h1 id="hello">Bonjour</h1><div class="sub" id="date"></div><div class="sub" id="quote" style="text-transform:none;font-style:italic"></div></div></div><input type="file" id="avf" accept="image/*" hidden>
  <div class="top"><div class="sbox"><input id="gs" type="search" placeholder="Rechercher…" autocomplete="off" aria-label="Rechercher"><div id="gsr"></div></div><button class="ibtn" id="bell" aria-label="Notifications"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17v-6a6 6 0 1 1 12 0v6l1.5 2h-15z"/><path d="M10 21h4"/></svg><i id="bdg"></i></button><div id="npbk"></div><div id="npn" role="dialog" aria-label="Centre de notifications"><div class="nph"><b>Notifications</b><div class="row"><button id="npr">Tout lu</button><button id="npx">Effacer</button></div></div><div class="nlist" id="npl"></div></div></div>
 </header>
 <div class="phead"><div><div class="pt" id="pt"></div><p id="psub"></p></div><div class="pact"><button class="pri" id="pnb">+ Nouveau projet</button><button id="pim">Importer</button></div></div>
@@ -492,7 +519,7 @@ li.it{transition:background .2s,transform .2s}
  <section class="card full nb" id="stats" data-tab="accueil"><div class="st" id="stg"></div></section>
 
  <section id="aicard" data-tab="accueil" class="card full ai"><div class="aih"><span class="spark">✦</span><div><h2>Assistant Claude</h2><div class="sub" style="text-transform:none;letter-spacing:0;font-size:13px">Résume tes notes, priorise tes tâches ou fais avancer tes projets.</div></div></div>
-  <div class="chips" id="chips"></div><div class="chat" id="chat"></div>
+  <div class="lockm hint" style="margin:4px 0 0">L’assistant est réservé au propriétaire. Ajoute ta clé API Claude dans Outils › Personnalisation pour l’activer sur cet appareil.</div><div class="chips" id="chips"></div><div class="chat" id="chat"></div>
   <div class="row"><input id="ai" placeholder="Pose ta question à Claude…"><button class="mic" data-mic="ai" aria-label="Dicter">🎙</button><button class="pri" id="as">Envoyer ✦</button></div></section>
 
  <section id="lkcard" data-tab="outils" class="card"><h2>Liens favoris</h2><ul id="links"></ul>
@@ -546,12 +573,13 @@ li.it{transition:background .2s,transform .2s}
  <section class="card full" id="mmcard" data-tab="medias"><h2>Newsletters et médias reçus par mail</h2><div class="mrow" style="margin:0 0 8px"><input id="mmq" aria-label="Filtre Gmail"><button id="mmr">Actualiser</button></div><div id="mmails"></div><div class="hint">Filtre Gmail modifiable. Seuls l’expéditeur et l’objet sont affichés.</div></section>
 
  <section class="card full" id="czcard" data-tab="outils"><h2>Personnalisation</h2>
+  <div class="czav"><button class="av" id="av3" aria-label="Changer la photo de profil"></button><div class="row" style="flex-wrap:wrap"><button id="avc">Choisir une photo</button><button id="avx">Retirer</button></div></div>
   <div class="czg"><label>Prénom<input id="czn" placeholder="Ton prénom"></label><label>Titre du site<input id="czt" placeholder="Mon dashboard"></label><label>E-mail Gmail (liens des mails)<input id="cze" type="email" placeholder="toi@gmail.com" autocomplete="email"></label><label>Ville météo<input id="czc" placeholder="Bamako"></label><label>Filtre des mails (recherche Gmail)<input id="czm" placeholder="in:inbox"></label></div>
   <div class="czg"><label>Horloge 1<select id="czk0"></select></label><label>Horloge 2<select id="czk1"></select></label><label>Horloge 3<select id="czk2"></select></label></div>
   <label class="czw">Pensées du jour (une par ligne, vide = par défaut)<textarea id="czq"></textarea></label>
   <label class="nl"><input type="checkbox" id="czl"> Afficher la page d’entrée au lancement</label>
   <div class="czh3">Assistant hors claude.ai</div>
-  <div class="czg"><label>Adresse de la fonction serveur<input id="cza" placeholder="https://….workers.dev"></label><label>Mot de passe (reste sur cet appareil)<input id="czs" type="password" autocomplete="off"></label></div>
+  <div class="czg"><label>Adresse de la fonction serveur<input id="cza" placeholder="https://….workers.dev"></label><label>Mot de passe (reste sur cet appareil)<input id="czs" type="password" autocomplete="off"></label><label>Clé API Claude (reste sur cet appareil, rien que pour toi)<input id="czk" type="password" autocomplete="off" placeholder="sk-ant-…"></label></div><div class="hint">Avec ta clé, l’assistant Claude marche sur ton site hébergé, mais seulement sur les appareils où tu l’as saisie. Elle n’est ni synchronisée ni enregistrée dans le code : un visiteur ne voit pas l’assistant.</div>
   <div class="czh3">Cartes affichées</div><div id="czh" class="czl"></div>
   <button id="czr">Tout réinitialiser</button><div class="hint">Tout est enregistré automatiquement dans le site et se synchronise entre tes appareils, sauf le mot de passe. Les mails viennent du compte Gmail relié à Claude : l’e-mail sert à ouvrir les bons liens.</div></section>
 
@@ -574,7 +602,7 @@ li.it{transition:background .2s,transform .2s}
 </div>
 <nav id="bnav" aria-label="Sections"><button class="nv" data-go="accueil"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span>Accueil</span></button><button class="nv" data-go="projets"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/></svg><span>Projets</span></button><button class="nv" data-go="focus"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 1.5M9.5 2.5h5"/></svg><span>Focus</span></button><button class="nv" data-go="analyse"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg><span>Analyse</span></button><button class="nv" data-go="medias"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3.5"/><path d="m10.5 9.5 4 2.5-4 2.5z"/></svg><span>Médias</span></button><button class="nv" data-go="outils"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/></svg><span>Outils</span></button><button class="nv" data-go="perso"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg><span>Perso</span></button></nav>
 
-<div class="ptr" id="ptr" aria-hidden="true">↻</div>
+<button id="aifab" aria-label="Ouvrir l’assistant Claude">✦</button><div class="ptr" id="ptr" aria-hidden="true">↻</div>
 <div id="toasts" aria-live="polite"></div>
 <div id="dq" aria-live="polite"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -1204,11 +1232,17 @@ async function askProxy(q,el){
   const tl=mkTools(),tools=tl.map(t=>({name:t.name,description:t.description,input_schema:t.inputSchema})),msgs=H.concat([{role:'user',content:ctxStr()+'\n\nMessage : '+q}]);let text='';
   const key=()=>{try{return localStorage.getItem('dash:secret')||''}catch(e){return ''}};
   for(let i=0;i<6;i++){
-    const r=await fetch((S.pf&&S.pf.api)||PROXY,{method:'POST',headers:{'content-type':'application/json','x-dash-key':key()},body:JSON.stringify({messages:msgs,tools})}).catch(()=>null);
+    const ak=akey(),direct=ak&&!((S.pf&&S.pf.api)||window.DASH_API);
+    const r=direct?await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':ak,'anthropic-version':'2026-10-21','anthropic-beta':'server-side-fallback-2026-07-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-opus-5-5',max_tokens:16000,fallbacks:'default',system:'Tu es l’assistant personnel intégré au dashboard de son propriétaire. Réponds en français, de façon concise et pratique. Utilise les outils pour ajouter des éléments quand on te le demande.',messages:msgs,tools})}).catch(()=>null)
+      :await fetch((S.pf&&S.pf.api)||PROXY,{method:'POST',headers:{'content-type':'application/json','x-dash-key':key()},body:JSON.stringify({messages:msgs,tools})}).catch(()=>null);
+    if(direct&&!r)throw perr('Impossible de joindre Claude : vérifie ta connexion.');
+    if(direct&&(r.status===401||r.status===403))throw perr('Clé API refusée : vérifie-la dans Outils › Personnalisation.');
+    if(direct&&r.status===429)throw perr('Trop de demandes, réessaie dans un instant.');
     if(!r)throw perr('Assistant injoignable : vérifie la fonction serveur.');
     if(r.status===401){const k=window.prompt('Clé d’accès de l’assistant ?');if(!k)throw perr('Clé d’accès requise.');try{localStorage.setItem('dash:secret',k)}catch(e){}i--;continue}
     if(r.status===404)throw perr('Assistant non configuré : renseigne son adresse dans Outils › Personnalisation.');
     const d=await r.json().catch(()=>({}));if(!r.ok)throw perr((d.error&&d.error.message)||'Erreur de l’assistant.');
+    if(d.stop_reason==='refusal')return text||'Je ne peux pas répondre à cette demande.';
     const c=d.content||[],t=c.filter(b=>b.type==='text').map(b=>b.text).join('');if(t){text=t;el.textContent=t}
     const uses=c.filter(b=>b.type==='tool_use');if(d.stop_reason!=='tool_use'||!uses.length)return text;
     msgs.push({role:'assistant',content:c});const res=[];
@@ -1246,7 +1280,7 @@ function applyPf(){
   const hh=new Date().getHours();$('hello').textContent=(hh<6||hh>=18?'Bonsoir':'Bonjour')+(p.name?' '+p.name:'');
   document.title=t;$('lgt').textContent=t;const lt=document.querySelector('.lt');if(lt)lt.textContent=t;
   $('wtt').textContent='Météo · '+(p.city||'Bamako');
-  rQ();rC();rW();
+  rQ();rC();rW();if(window.rAv&&$('aifab'))try{rAv()}catch(e){}
   document.querySelectorAll('.grid>.card[id]').forEach(c=>c.classList.toggle('hid',!!S.hide[c.id]));
 }
 function rCz(){
@@ -1343,6 +1377,24 @@ const repl=r=>{Object.keys(S).forEach(k=>delete S[k]);Object.assign(S,r);ensure(
   function countUp(){document.querySelectorAll('#stg .stt b').forEach((b,i)=>{const v=parseInt(b.textContent,10);if(isNaN(v))return;const f=last[i]==null?0:last[i];last[i]=v;if(f===v)return;b.classList.remove('cnt');void b.offsetWidth;b.classList.add('cnt');const t0=performance.now(),D=700;(function step(n){const k=Math.min((n-t0)/D,1),e=1-Math.pow(1-k,3);b.textContent=Math.round(f+(v-f)*e);if(k<1)requestAnimationFrame(step)})(t0)})}
   new MutationObserver(m=>{if(m.some(x=>x.type==='childList'))countUp()}).observe($('stg'),{childList:true});setTimeout(countUp,400);
 })();
+/* photo de profil et accès à l’assistant */
+function akey(){try{return localStorage.getItem('dash:akey')||''}catch(e){return ''}}
+function aiOK(){return !!(window.claude&&window.claude.use)||!!akey()||!!((S.pf&&S.pf.api)||window.DASH_API)}
+function rAv(){
+  const p=S.pf||{},src=p.avatar||'',ini=((p.name||'').trim()[0]||'☺').toUpperCase();
+  ['av','av2','av3'].forEach(id=>{const e=$(id);if(e)e.innerHTML=src?`<img src="${esc(src)}" alt="">`:esc(ini)});
+  const l=$('landav');if(l){l.innerHTML=src?`<img src="${esc(src)}" alt="">`:'';l.style.display=src?'grid':'none';const ic=$('ic');if(ic)ic.style.display=src?'none':''}
+  const n=$('sbpn');if(n)n.textContent=p.name||'Mon profil';
+  const ok=aiOK();$('aicard').classList.toggle('locked',!ok);$('aifab').classList.toggle('on',ok);
+}
+function pickAv(){$('avf').click()}
+['av','av2','av3','avc'].forEach(id=>{const e=$(id);if(e)e.onclick=pickAv});
+$('avx').onclick=()=>{S.pf.avatar='';save();rAv()};
+$('avf').onchange=e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const N=256,c=document.createElement('canvas');c.width=c.height=N;const k=Math.max(N/im.width,N/im.height),w=im.width*k,h=im.height*k;c.getContext('2d').drawImage(im,(N-w)/2,(N-h)/2,w,h);S.pf.avatar=c.toDataURL('image/jpeg',.85);save();rAv();toast('Photo de profil','Ta nouvelle photo est enregistrée.')};im.onerror=()=>toast('Photo','Image illisible.');im.src=rd.result};rd.readAsDataURL(f)};
+$('czk').value=akey();$('czk').onchange=e=>{const v=e.target.value.trim();try{if(v)localStorage.setItem('dash:akey',v);else localStorage.removeItem('dash:akey')}catch(x){}rAv();if(v)toast('Assistant activé','Claude est disponible sur cet appareil.')};
+$('aifab').onclick=()=>{showTab('accueil');const c=$('aicard');c.classList.remove('th','hid');c.scrollIntoView({behavior:'smooth',block:'center'});c.classList.remove('hl2');void c.offsetWidth;c.classList.add('hl2');setTimeout(()=>{try{$('ai').focus({preventScroll:true})}catch(e){}},450)};
+document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'&&aiOK()){e.preventDefault();$('aifab').click()}});
+rAv();setTimeout(rAv,1500);
 </script>
 </body>
 </html>
