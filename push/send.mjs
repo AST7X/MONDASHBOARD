@@ -68,6 +68,8 @@ if (cfg.mt !== 0 && hm >= (cfg.m || '08:00') && hm < '12:00') once('morning', ()
   add('☀️ Programme du jour', 'Ouvre ton Dashboard pour voir tes tâches, projets et rendez-vous.' + (r.length ? ` ${r.length} nouveauté${r.length > 1 ? 's' : ''} dans tes médias : ${who.slice(0, 3).join(', ')}.` : ''), 'morning');
 });
 if (cfg.hab !== 0 && hm >= (cfg.h || '21:00')) once('habits', () => add('✅ Habitudes du jour', 'Pense à cocher tes habitudes avant de dormir.', 'habits', SITE + '#focus'));
+const wd = new Intl.DateTimeFormat('en-US', { timeZone: tz, weekday: 'short' }).format(new Date());
+if (cfg.wk !== 0 && wd === 'Sun' && hm >= '18:00') once('week', () => add('📝 Bilan de la semaine', 'Prends 5 minutes pour faire le point sur ta semaine et fixer tes 3 priorités.', 'week', SITE + '#perso'));
 for (const k of Object.keys(st.sent)) if (k.slice(-10) < day) delete st.sent[k];
 
 if (process.env.MANUAL === 'true') add('🔔 Notifications actives', 'Ton Dashboard peut t’envoyer des notifications, même appli fermée.', 'test');
