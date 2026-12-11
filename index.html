@@ -416,6 +416,56 @@ body.focus #side,body.focus #bnav{display:none}body.focus .wrap.shell{display:bl
 .czl{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:2px 12px;margin-bottom:10px}.czl em{font-style:normal;color:var(--mu);font-size:11px}
 .card.hid{display:none!important}
 @media (prefers-reduced-motion:reduce){[data-style=ink] .card.in,[data-style=ink] h1{animation:none}.rip{display:none}button{transition:none}.card.in{animation:none}.card{transition:none}}
+
+/* ===== téléphone ===== */
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+button,a,.nv,label,input[type=checkbox]{touch-action:manipulation}
+@media (pointer:coarse){input,select,textarea{font-size:16px!important}}
+@media (max-width:640px){
+ .wrap{padding-left:12px;padding-right:12px}
+ .chips{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-left:-4px;margin-right:-4px;padding:2px 4px 6px}
+ .chips::-webkit-scrollbar{display:none}
+ .chips button{flex:none;scroll-snap-align:start;white-space:nowrap}
+ #npn{position:fixed;left:8px;right:8px;width:auto;top:auto;bottom:calc(88px + env(safe-area-inset-bottom,0px));border-radius:22px;max-height:70vh;display:flex!important;flex-direction:column;visibility:hidden;transform:translateY(24px) scale(.97);opacity:0;transition:transform .35s cubic-bezier(.2,.9,.3,1.2),opacity .25s,visibility 0s .35s;z-index:60}
+ #npn.open{visibility:visible;transform:none;opacity:1;transition:transform .4s cubic-bezier(.2,.9,.3,1.2),opacity .25s}
+ #npn .nlist{max-height:none;flex:1}
+ .ni2 .ic{opacity:1}
+ #toasts{left:12px;right:12px;max-width:none}
+}
+#npbk{position:fixed;inset:0;z-index:55;background:rgba(0,0,0,.28);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);opacity:0;pointer-events:none;transition:opacity .3s}
+@media (max-width:640px){#npbk.on{opacity:1;pointer-events:auto}}
+#bnav{transition:transform .4s cubic-bezier(.2,.8,.2,1),opacity .3s}
+#bnav.hide{transform:translateY(calc(100% + 24px));opacity:0}
+#bnav .nv .ni{transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+#bnav .nv.on .ni{transform:translateY(-2px) scale(1.15)}
+.ptr{position:fixed;left:50%;top:calc(8px + env(safe-area-inset-top,0px));z-index:70;width:38px;height:38px;margin-left:-19px;border-radius:50%;background:var(--panel);border:1px solid var(--bd);box-shadow:0 10px 24px -10px rgba(0,0,0,.4);display:grid;place-items:center;color:var(--ac);font-size:18px;transform:translateY(-70px);opacity:0;pointer-events:none}
+
+/* ===== animations ===== */
+button:active{transform:scale(.95)!important;transition-duration:.08s}
+.card.sw{animation:swin .55s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i)*55ms)}
+.card.sw.l{animation-name:swinl}
+@keyframes swin{from{opacity:0;transform:translateX(26px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes swinl{from{opacity:0;transform:translateX(-26px) scale(.97)}to{opacity:1;transform:none}}
+.phead .pt,#pt{display:inline-block}
+.pt.sw{animation:tin .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes tin{from{opacity:0;transform:translateY(10px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+.card.rv{opacity:0;transform:translateY(28px) scale(.97)}
+.card.rv.vis{opacity:1;transform:none;transition:opacity .6s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+#bell.ring .ni{animation:ring .9s ease}
+@keyframes ring{0%,100%{transform:none}15%{transform:rotate(18deg)}30%{transform:rotate(-15deg)}45%{transform:rotate(11deg)}60%{transform:rotate(-7deg)}75%{transform:rotate(3deg)}}
+#bdg.pop{animation:bpop .5s cubic-bezier(.3,1.8,.5,1)}
+@keyframes bpop{0%{transform:scale(0)}100%{transform:scale(1)}}
+#npn.open .ni2,#nhl .ni2.new{animation:nin .4s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--j,0)*45ms)}
+@keyframes nin{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+.nlive button{animation:nin .45s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--j,0)*60ms)}
+input[type=checkbox]:checked{animation:chk .35s cubic-bezier(.3,1.8,.5,1)}
+@keyframes chk{0%{transform:scale(.6)}100%{transform:scale(1)}}
+li.done span{transition:color .3s}
+li.it{transition:background .2s,transform .2s}
+.stt b{display:inline-block}
+.stt b.cnt{animation:cnt .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes cnt{from{transform:scale(.7);opacity:.3}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.card.sw,.pt.sw,#bell.ring .ni,#bdg.pop,#npn.open .ni2,.nlive button,input[type=checkbox]:checked,.stt b.cnt{animation:none!important}.card.rv{opacity:1;transform:none}#npn,#bnav,#npbk{transition:none!important}}
 </style>
 </head>
 <body>
@@ -434,7 +484,7 @@ body.focus #side,body.focus #bnav{display:none}body.focus .wrap.shell{display:bl
 <main class="main">
 <header>
  <div><h1 id="hello">Bonjour</h1><div class="sub" id="date"></div><div class="sub" id="quote" style="text-transform:none;font-style:italic"></div></div>
- <div class="top"><div class="sbox"><input id="gs" type="search" placeholder="Rechercher…" autocomplete="off" aria-label="Rechercher"><div id="gsr"></div></div><button class="ibtn" id="bell" aria-label="Notifications"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17v-6a6 6 0 1 1 12 0v6l1.5 2h-15z"/><path d="M10 21h4"/></svg><i id="bdg"></i></button><div id="npn" role="dialog" aria-label="Centre de notifications"><div class="nph"><b>Notifications</b><div class="row"><button id="npr">Tout lu</button><button id="npx">Effacer</button></div></div><div class="nlist" id="npl"></div></div></div>
+ <div class="top"><div class="sbox"><input id="gs" type="search" placeholder="Rechercher…" autocomplete="off" aria-label="Rechercher"><div id="gsr"></div></div><button class="ibtn" id="bell" aria-label="Notifications"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17v-6a6 6 0 1 1 12 0v6l1.5 2h-15z"/><path d="M10 21h4"/></svg><i id="bdg"></i></button><div id="npbk"></div><div id="npn" role="dialog" aria-label="Centre de notifications"><div class="nph"><b>Notifications</b><div class="row"><button id="npr">Tout lu</button><button id="npx">Effacer</button></div></div><div class="nlist" id="npl"></div></div></div>
 </header>
 <div class="phead"><div><div class="pt" id="pt"></div><p id="psub"></p></div><div class="pact"><button class="pri" id="pnb">+ Nouveau projet</button><button id="pim">Importer</button></div></div>
 
@@ -524,6 +574,7 @@ body.focus #side,body.focus #bnav{display:none}body.focus .wrap.shell{display:bl
 </div>
 <nav id="bnav" aria-label="Sections"><button class="nv" data-go="accueil"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span>Accueil</span></button><button class="nv" data-go="projets"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/></svg><span>Projets</span></button><button class="nv" data-go="focus"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 1.5M9.5 2.5h5"/></svg><span>Focus</span></button><button class="nv" data-go="analyse"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg><span>Analyse</span></button><button class="nv" data-go="medias"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3.5"/><path d="m10.5 9.5 4 2.5-4 2.5z"/></svg><span>Médias</span></button><button class="nv" data-go="outils"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/></svg><span>Outils</span></button><button class="nv" data-go="perso"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg><span>Perso</span></button></nav>
 
+<div class="ptr" id="ptr" aria-hidden="true">↻</div>
 <div id="toasts" aria-live="polite"></div>
 <div id="dq" aria-live="polite"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -1109,9 +1160,9 @@ async function enableN(){
 $('nfon').onclick=enableN;
 /* centre de notifications */
 const NICO={pomo:'⏱',m:'☀️',h:'✅',d:'📌'};
-function addNh(t,b,ico){if(!S.nh)S.nh=[];S.nh.unshift({id:uid(),t,b:b||'',i:ico,ts:Date.now(),r:0});S.nh=S.nh.slice(0,50);save();rNh()}
+function addNh(t,b,ico){if(!S.nh)S.nh=[];S.nh.unshift({id:uid(),t,b:b||'',i:ico,ts:Date.now(),r:0});S.nh=S.nh.slice(0,50);save();rNh();const bl=$('bell'),bd=$('bdg');bl.classList.remove('ring');bd.classList.remove('pop');void bl.offsetWidth;bl.classList.add('ring');bd.classList.add('pop');const f=$('nhl').querySelector('.ni2');if(f)f.classList.add('new')}
 function ago(ts){const m=Math.round((Date.now()-ts)/6e4);if(m<1)return 'à l’instant';if(m<60)return 'il y a '+m+' min';const h=Math.round(m/60);if(h<24)return 'il y a '+h+' h';return new Date(ts).toLocaleDateString('fr-FR',{day:'numeric',month:'short'})+' · '+new Date(ts).toTimeString().slice(0,5)}
-function nhHtml(max){const a=(S.nh||[]).slice(0,max);return a.length?a.map(x=>`<div class="ni2${x.r?'':' un'}"><div class="nic">${esc(x.i||'🔔')}</div><div class="nb"><b>${esc(x.t)}</b>${x.b?`<span>${esc(x.b)}</span>`:''}<em>${ago(x.ts)}</em></div><button class="ic" data-nhd="${x.id}" aria-label="Supprimer">×</button></div>`).join(''):'<div class="empty" style="padding:12px">Aucune notification pour l’instant.</div>'}
+function nhHtml(max){const a=(S.nh||[]).slice(0,max);return a.length?a.map((x,j)=>`<div class="ni2${x.r?'':' un'}" style="--j:${j}"><div class="nic">${esc(x.i||'🔔')}</div><div class="nb"><b>${esc(x.t)}</b>${x.b?`<span>${esc(x.b)}</span>`:''}<em>${ago(x.ts)}</em></div><button class="ic" data-nhd="${x.id}" aria-label="Supprimer">×</button></div>`).join(''):'<div class="empty" style="padding:12px">Aucune notification pour l’instant.</div>'}
 function liveN(){const key=today(),o=[];
   const dueP=COLS.flatMap(([k])=>k==='done'?[]:S.proj[k]).filter(p=>p.due&&p.due<=key);
   if(dueP.length)o.push(['📌',dueP.length+' projet'+(dueP.length>1?'s':'')+' à échéance',dueP.slice(0,2).map(p=>p.t).join(', '),'projets']);
@@ -1124,14 +1175,14 @@ function rNh(){
   const un=(S.nh||[]).filter(x=>!x.r).length,bd=$('bdg');bd.textContent=un?(un>9?'9+':un):'';bd.classList.toggle('dot',!un);bd.style.display=un||(S.nt||{}).on?'block':'none';
   $('bell').setAttribute('aria-label','Notifications'+(un?' ('+un+' non lues)':''));
   $('npl').innerHTML=nhHtml(30);$('nhl').innerHTML=nhHtml(6);
-  const lv=liveN();$('nlv').innerHTML=lv.length?lv.map(([i,t,b,go])=>`<button data-go="${go}"><i>${i}</i><span>${esc(t)}</span><em>${esc(b)}</em></button>`).join(''):'<div class="empty">Tout est à jour ✨</div>';
+  const lv=liveN();$('nlv').innerHTML=lv.length?lv.map(([i,t,b,go],j)=>`<button data-go="${go}" style="--j:${j}"><i>${i}</i><span>${esc(t)}</span><em>${esc(b)}</em></button>`).join(''):'<div class="empty">Tout est à jour ✨</div>';
 }
 const nhRead=()=>{(S.nh||[]).forEach(x=>x.r=1);save();rNh()},nhClr=()=>{S.nh=[];save();rNh()};
 $('npr').onclick=$('nhr').onclick=nhRead;$('npx').onclick=$('nhx').onclick=nhClr;
-document.addEventListener('click',e=>{const d=e.target.closest('[data-nhd]');if(d){e.stopPropagation();S.nh=S.nh.filter(x=>x.id!==d.dataset.nhd);save();rNh();return}if(!e.target.closest('#npn')&&!e.target.closest('#bell')&&!e.target.closest('#sb-n'))$('npn').classList.remove('open')});
-$('bell').onclick=()=>{const p=$('npn'),op=!p.classList.contains('open');p.classList.toggle('open',op);if(op){rNh();setTimeout(()=>{if(p.classList.contains('open')&&(S.nh||[]).some(x=>!x.r))nhRead()},1500)}};
+document.addEventListener('click',e=>{const d=e.target.closest('[data-nhd]');if(d){e.stopPropagation();S.nh=S.nh.filter(x=>x.id!==d.dataset.nhd);save();rNh();return}if(!e.target.closest('#npn')&&!e.target.closest('#bell')&&!e.target.closest('#sb-n')){$('npn').classList.remove('open');$('npbk').classList.remove('on')}});
+$('bell').onclick=()=>{const p=$('npn'),op=!p.classList.contains('open');p.classList.toggle('open',op);$('npbk').classList.toggle('on',op);if(op){rNh();setTimeout(()=>{if(p.classList.contains('open')&&(S.nh||[]).some(x=>!x.r))nhRead()},1500)}};
 $('sb-n').onclick=()=>{window.scrollTo({top:0,behavior:'smooth'});$('bell').click()};
-document.addEventListener('keydown',e=>{if(e.key==='Escape')$('npn').classList.remove('open')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('npn').classList.remove('open');$('npbk').classList.remove('on')}});
 setInterval(rNh,60000);
 $('nftest').onclick=()=>notify('Test','Les notifications fonctionnent.');
 [['nfp','pomo'],['nfh','hab'],['nfm','mt'],['nfd','due']].forEach(([i,k])=>{$(i).onchange=e=>{S.nt[k]=e.target.checked?1:0;save()}});
@@ -1174,7 +1225,9 @@ function showTab(t,fromHash){
   if(!TABS.includes(t))t='accueil';
   try{localStorage.setItem('dash:tab',t)}catch(e){}
   document.querySelectorAll('.nv[data-go]').forEach(b=>b.classList.toggle('on',b.dataset.go===t));document.body.dataset.tab=t;const tt=TT[t];$('pt').textContent=tt[0];$('psub').textContent=tt[1];$('pnb').style.display=t==='accueil'||t==='projets'?'':'none';
-  let i=0;document.querySelectorAll('.grid>.card').forEach(c=>{const on=c.dataset.tab===t;c.classList.toggle('th',!on);if(on)c.style.setProperty('--i',i++)});
+  const prev=document.body.dataset.prevtab,dir=prev&&TABS.indexOf(t)<TABS.indexOf(prev)?'l':'';document.body.dataset.prevtab=t;
+  let i=0;document.querySelectorAll('.grid>.card').forEach(c=>{const on=c.dataset.tab===t;c.classList.toggle('th',!on);if(on){c.style.setProperty('--i',i++);if(prev&&prev!==t){c.classList.remove('sw','l','rv');void c.offsetWidth;c.classList.add('sw');if(dir)c.classList.add('l')}}});
+  if(prev&&prev!==t){const pe=$('pt');pe.classList.remove('sw');void pe.offsetWidth;pe.classList.add('sw')}
   if(!fromHash){try{location.hash=t}catch(e){}}
   if(t==='analyse')rA();
   if(t==='medias'&&!mmDone)loadMM();
@@ -1262,6 +1315,33 @@ const repl=r=>{Object.keys(S).forEach(k=>delete S[k]);Object.assign(S,r);ensure(
     if(up){S.ts=Date.now();save()}else{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}setSt('☁ Synchronisé')}
     cloud.onSnapshot(sn=>{if(!sn.exists)return;const d=sn.data();if((d.ts||0)>(S.ts||0)){repl(JSON.parse(d.s));try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}applyAll()}},()=>{});
   }catch(e){ready=true;setSt('☁ Local uniquement')}
+})();
+/* téléphone : gestes et animations */
+(function(){
+  const calmM=matchMedia('(prefers-reduced-motion:reduce)').matches,mob=()=>innerWidth<900;
+  const buzz=ms=>{try{if(navigator.vibrate)navigator.vibrate(ms)}catch(e){}};
+  document.addEventListener('click',e=>{if(e.target.closest('#bnav .nv,.pri,#bell,input[type=checkbox]'))buzz(8)},true);
+  /* barre du bas : se cache en descendant, revient en remontant */
+  let ly=scrollY,acc=0;addEventListener('scroll',()=>{const y=scrollY,d=y-ly;ly=y;if(!mob())return;acc=(acc>0)===(d>0)?acc+d:d;const n=$('bnav');if(y<80||acc<-24)n.classList.remove('hide');else if(acc>40&&!$('npn').classList.contains('open'))n.classList.add('hide')},{passive:true});
+  /* glisser à gauche / droite pour changer d’onglet */
+  let sx=0,sy=0,st=0,ok=false;
+  document.addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;st=Date.now();ok=e.touches.length===1&&!e.target.closest('input,textarea,select,.kan,.chips,.tabs,canvas,#npn,.cg,.ktabs,[contenteditable],.msrc,.wk')},{passive:true});
+  document.addEventListener('touchend',e=>{if(!ok||!mob())return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Date.now()-st>600||Math.abs(dx)<70||Math.abs(dy)>Math.abs(dx)*.6)return;const cur=document.body.dataset.tab,i=TABS.indexOf(cur),n=TABS[i+(dx<0?1:-1)];if(n){buzz(10);showTab(n);scrollTo({top:0,behavior:calmM?'auto':'smooth'})}},{passive:true});
+  /* tirer vers le bas pour actualiser */
+  const pr=$('ptr');let py=null,pd=0;
+  document.addEventListener('touchstart',e=>{py=scrollY<=0&&!e.target.closest('#npn,textarea,.kan')?e.touches[0].clientY:null;pd=0},{passive:true});
+  document.addEventListener('touchmove',e=>{if(py==null)return;pd=Math.max(0,e.touches[0].clientY-py);const k=Math.min(pd/110,1);pr.style.transition='none';pr.style.opacity=k;pr.style.transform=`translateY(${-70+k*90}px) rotate(${k*300}deg)`},{passive:true});
+  document.addEventListener('touchend',()=>{if(py==null)return;py=null;pr.style.transition='transform .4s,opacity .4s';if(pd>110){buzz(12);pr.style.transform='translateY(20px) rotate(720deg)';try{applyAll();rDash();rNh();if(document.body.dataset.tab==='medias'&&window.loadMM)loadMM()}catch(e){}if(window.loadMail&&document.body.dataset.tab==='outils')try{loadMail()}catch(e){}toast('Actualisé','Tes données sont à jour.')}setTimeout(()=>{pr.style.opacity=0;pr.style.transform='translateY(-70px)'},pd>110?500:0);pd=0},{passive:true});
+  if(calmM)return;
+  /* apparition des cartes au défilement */
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('vis');io.unobserve(en.target)}}),{rootMargin:'0px 0px -40px 0px'});
+    document.querySelectorAll('.grid>.card').forEach(c=>{const r=c.getBoundingClientRect();if(r.top>innerHeight){c.classList.remove('in');c.classList.add('rv');io.observe(c)}});
+  }
+  /* chiffres qui s'animent */
+  const last={};
+  function countUp(){document.querySelectorAll('#stg .stt b').forEach((b,i)=>{const v=parseInt(b.textContent,10);if(isNaN(v))return;const f=last[i]==null?0:last[i];last[i]=v;if(f===v)return;b.classList.remove('cnt');void b.offsetWidth;b.classList.add('cnt');const t0=performance.now(),D=700;(function step(n){const k=Math.min((n-t0)/D,1),e=1-Math.pow(1-k,3);b.textContent=Math.round(f+(v-f)*e);if(k<1)requestAnimationFrame(step)})(t0)})}
+  new MutationObserver(m=>{if(m.some(x=>x.type==='childList'))countUp()}).observe($('stg'),{childList:true});setTimeout(countUp,400);
 })();
 </script>
 </body>
