@@ -555,6 +555,8 @@ html .shs button.on,[data-style] .shs button.on{background:var(--panel)!importan
 .cft{position:fixed;z-index:9000;top:-12px;width:9px;height:14px;border-radius:2px;pointer-events:none;animation:cft 1.6s cubic-bezier(.2,.6,.4,1) forwards}
 @keyframes cft{to{transform:translate(var(--dx),105vh) rotate(var(--r));opacity:.9}}
 @media (prefers-reduced-motion:reduce){#psh,#pshb{transition:none}.cft{display:none}}
+#offb{position:fixed;z-index:90;left:50%;top:calc(env(safe-area-inset-top,0px) + 8px);transform:translateX(-50%);background:#2b2622;color:#fff;font:500 12px Inter,system-ui,sans-serif;padding:7px 14px;border-radius:99px;box-shadow:0 8px 24px -10px rgba(0,0,0,.5);max-width:calc(100vw - 24px);text-align:center;animation:offin .4s cubic-bezier(.2,.8,.2,1)}
+@keyframes offin{from{opacity:0;transform:translate(-50%,-10px)}}
 /* briefing */
 #brief .brh{font:600 clamp(20px,3vw,26px)/1.2 var(--hf,inherit);margin:0 0 4px}
 .brs{color:var(--mut);font-size:13px;margin-bottom:12px}
@@ -612,6 +614,7 @@ html #lkf,[data-style] #lkf{background:none!important;border:0!important;color:v
 <body>
 <div id="lock" role="dialog" aria-modal="true" aria-label="Dashboard verrouillé"><div class="av" id="lkav"></div><h2 id="lkt">Entre ton code</h2><div class="lkd" id="lkd"></div><div id="lkm"></div><div class="lkp" id="lkp"></div><button id="lkf">Code oublié ?</button></div>
 <canvas id="gl" aria-hidden="true"></canvas>
+<div id="offb" hidden role="status">📴 Hors ligne · tout reste enregistré, la synchro reprendra au retour du réseau</div>
 <div id="land" role="dialog" aria-label="Accueil"><div class="lc"><div id="ic"><div class="isw"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--ac)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--ac) 50%,#000)"/></linearGradient></defs><rect x="4" y="4" width="112" height="112" rx="28" fill="url(#lg)"/><rect x="24" y="24" width="32" height="32" rx="9" fill="#fff" opacity=".95"/><rect x="64" y="24" width="32" height="20" rx="7" fill="#fff" opacity=".6"/><rect x="24" y="64" width="32" height="32" rx="9" fill="#fff" opacity=".6"/><rect x="64" y="52" width="32" height="44" rx="9" fill="#fff" opacity=".95"/></svg></div></div><div class="av" id="landav" style="display:none"></div><div class="lt">Mon dashboard</div><p id="ls"></p><button class="pri" id="enter">Entrer →</button></div></div>
 <div class="wrap shell">
 <aside id="side" aria-label="Navigation">
@@ -706,9 +709,8 @@ html #lkf,[data-style] #lkf{background:none!important;border:0!important;color:v
 
  <section class="card" id="rcard" data-tab="outils"><h2>Réglages</h2><div class="rg"><div id="sw"></div><select id="bg" aria-label="Fond 3D"><option value="0">Formes</option><option value="1">Vagues</option><option value="2">Galaxie</option><option value="3">Grille</option></select><button id="ik">Style</button><button id="fc">◎ Focus</button><button id="theme" aria-label="Changer de thème">◐ Thème</button></div></section>
 
- <section class="card" id="nfcard" data-tab="outils"><h2>Notifications</h2><div class="ntr"><button class="pri" id="nfon">Activer</button><button id="nftest">Tester</button></div><label class="nl"><input type="checkbox" id="nfp"> Fin du Pomodoro</label><label class="nl"><input type="checkbox" id="nfh"> Habitudes à cocher <input type="time" id="nfht"></label><label class="nl"><input type="checkbox" id="nfm"> Programme du jour <input type="time" id="nfmt"></label><label class="nl"><input type="checkbox" id="nfd"> Échéances de projets</label><label class="nl"><input type="checkbox" id="nfmd"> Nouvelles publications de mes médias</label><label class="nl"><input type="checkbox" id="nfmm"> Résumé des médias le matin</label><label class="nl"><input type="checkbox" id="nfwk"> Bilan du dimanche (18 h)</label>
-<div class="czh3" style="margin-top:12px">Même appli fermée (comme Snapchat)</div>
-<ol class="pso"><li><button class="pri" id="psa">Activer sur cet appareil</button></li><li><button id="psc" disabled>Copier mon code</button> <button id="psn" disabled>Copier le nom</button></li><li><a class="psl" id="psg" href="https://github.com/AST7X/MONDASHBOARD/settings/secrets/actions/new" target="_blank" rel="noopener">Ouvrir GitHub et coller le code</a></li></ol><div class="hint" id="psst"></div><div class="hint" id="nfst"></div><div class="hint">Les rappels s’affichent tant que la page est ouverte (onglet ou appli installée). Pour un rappel même page fermée, demande-moi dans le chat : je le crée dans l’app Rappels de ton téléphone.</div></section>
+ <section class="card" id="nfcard" data-tab="outils"><h2>Notifications</h2><div class="ntr"><button class="pri" id="nfon">Activer</button><button id="nftest">Tester</button></div><label class="nl"><input type="checkbox" id="nfp"> Fin du Pomodoro</label><label class="nl"><input type="checkbox" id="nfh"> Habitudes à cocher <input type="time" id="nfht"></label><label class="nl"><input type="checkbox" id="nfm"> Programme du jour <input type="time" id="nfmt"></label><label class="nl"><input type="checkbox" id="nfd"> Rappels de projets (avant l’échéance)</label><label class="nl"><input type="checkbox" id="nfmd"> Nouvelles publications de mes médias</label><label class="nl"><input type="checkbox" id="nfmm"> Résumé des médias le matin</label><label class="nl"><input type="checkbox" id="nfwk"> Bilan du dimanche (18 h)</label>
+<div class="czh3" style="margin-top:12px">Même appli fermée (comme Snapchat)</div><div class="row"><button class="pri" id="psa">Activer sur cet appareil</button><button id="psx" hidden>Désactiver</button></div><div class="hint" id="psst"></div><div class="hint" id="nfst"></div></section>
 
  <section class="card" id="dcard" data-tab="perso"><h2>Données</h2><div class="row"><button id="ex">Exporter</button><button id="im">Importer</button></div><input type="file" id="imf" accept=".json,application/json" hidden><div class="hint" id="syn">☁ Synchronisation…</div><div class="hint" id="dm"></div><div class="czh3">Sauvegardes automatiques</div><div id="bkl"></div><div id="sync"></div></section>
 
@@ -1041,7 +1043,9 @@ async function gConnect(){
   await new Promise((ok,ko)=>{const tc=google.accounts.oauth2.initTokenClient({client_id:cid,scope:'https://www.googleapis.com/auth/gmail.readonly',callback:r=>{if(r.error){ko(new Error(r.error));return}try{localStorage.setItem('dash:gtok',JSON.stringify({v:r.access_token,exp:Date.now()+(+r.expires_in||3600)*1000}))}catch(e){}ok()},error_callback:e=>ko(new Error(e&&e.type||'annulé'))});tc.requestAccessToken({prompt:localStorage.getItem('dash:gok')?'':'consent'})});
   localStorage.setItem('dash:gok','1');toast('Gmail connecté','Tes mails s’affichent maintenant.');loadMail();if(mmDone)loadMM();rGm();
 }
-async function gmailSearch(q,n){
+async function gmailSearch(q,n){const k='dash:gc:'+q+'|'+n;let c=null;try{c=JSON.parse(localStorage.getItem(k)||'null')}catch(e){}
+  if(!navigator.onLine&&c)return c;try{const r=await gmailSearch0(q,n);try{localStorage.setItem(k,JSON.stringify(r))}catch(e){}return r}catch(e){if(c)return c;throw e}}
+async function gmailSearch0(q,n){
   if(window.claude&&window.claude.use){try{const m=await window.claude.use('mcp');if(m){const r=await m.callTool('Gmail','search_threads',{query:q,pageSize:n,view:'THREAD_VIEW_SUMMARY'});let p=r.payload;if(typeof p==='string'){try{p=JSON.parse(p)}catch(e){p=null}}return (p&&p.threads)||[]}}catch(e){if(!gTok())throw e}}
   const tk=gTok();if(!tk)throw{code:localStorage.getItem('dash:gok')?'gexp':'gauth'};
   const H={headers:{Authorization:'Bearer '+tk}},B='https://gmail.googleapis.com/gmail/v1/users/me/messages';
@@ -1401,9 +1405,15 @@ function chkN(){
   const n=S.nt||{};if(!n.on)return;const hm=new Date().toTimeString().slice(0,5),key=today();
   const once=(id,fn)=>{const k='dash:n:'+id+':'+key;try{if(localStorage.getItem(k))return;localStorage.setItem(k,'1')}catch(e){return}fn()};
   const dueP=COLS.flatMap(([k])=>k==='done'?[]:S.proj[k]).filter(p=>p.due&&p.due<=key);
+  if(srvOn())return;
   if(n.mt&&hm>=(n.m||'08:00')&&hm<'12:00')once('m',()=>{const ev=(S.ev[key]||[]).map(e=>e.t),op=S.todos.filter(t=>!t.x).length,a=[];if(ev.length)a.push(ev.length+' événement'+(ev.length>1?'s':'')+' : '+ev.slice(0,2).join(', '));a.push(op+' tâche'+(op>1?'s':'')+' à faire');if(dueP.length)a.push(dueP.length+' projet'+(dueP.length>1?'s':'')+' à échéance');const mn=(S.mnew||[]).filter(x=>!x.r).length;if(mn)a.push(mn+' nouveauté'+(mn>1?'s':'')+' dans tes médias');notify('Programme du jour',a.join(' · '),'m')});
   if(n.hab&&hm>=(n.h||'21:00')){const left=S.hab.filter(h=>!h.d[key]);if(left.length)once('h',()=>notify('Habitudes du jour',left.length+' à cocher : '+left.slice(0,3).map(h=>h.n).join(', '),'h'))}
-  if(n.due&&dueP.length&&hm>='09:00')once('d',()=>notify('Échéances',dueP.slice(0,3).map(p=>p.t).join(', ')+(dueP.length>3?'…':''),'d'));
+  if(n.due&&!srvOn()){const op=COLS.flatMap(([k])=>k==='done'?[]:S.proj[k]).filter(p=>p.due&&p.rm!=='n'),dd=p=>dday(p.due),L=a=>a.slice(0,3).map(p=>p.t).join(', ')+(a.length>3?'…':'');
+    if(hm>=(n.m||'08:00')){const late=op.filter(p=>dd(p)<0),td=op.filter(p=>dd(p)===0),soon=op.filter(p=>dd(p)>0&&dd(p)===+(p.rm||1));
+      if(late.length)once('dl',()=>notify('⚠️ '+late.length+' projet'+(late.length>1?'s':'')+' en retard',L(late),'d'));
+      if(td.length)once('dt',()=>notify('🎯 À rendre aujourd’hui',L(td),'d'));
+      soon.forEach(p=>once('ds'+p.id,()=>notify(dd(p)===1?'⏰ À rendre demain':'⏰ À rendre dans '+dd(p)+' jours',p.t,'d')))}
+    if(hm>='19:00'){const tm=op.filter(p=>dd(p)===1);if(tm.length)once('de',()=>notify('🌙 Demain, à rendre',L(tm),'d'))}}
 }
 setInterval(chkN,30000);setTimeout(chkN,2500);rNf();
 
@@ -1505,7 +1515,7 @@ rCz();applyPf();
 /* synchronisation entre appareils */
 function setSt(t){const e=$('syn');if(e)e.textContent=t}
 let pushing=false,again=false;
-function push(){if(!cloud||!ready)return;clearTimeout(pt);pt=setTimeout(doPush,900)}
+function push(){try{sbQueue();psQueue()}catch(e){}if(!cloud||!ready)return;clearTimeout(pt);pt=setTimeout(doPush,900)}
 async function doPush(){
   if(pushing){again=true;return}pushing=true;
   try{await cloud.set({s:JSON.stringify(S),ts:S.ts||0});setSt('☁ Synchronisé')}catch(e){setSt('☁ Synchronisation impossible')}
@@ -1579,7 +1589,7 @@ $('aifab').onclick=()=>{showTab('accueil');const c=$('aicard');c.classList.remov
 document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'&&aiOK()){e.preventDefault();$('aifab').click()}});
 rAv();setTimeout(rAv,1500);
 /* appli écran d’accueil + code d’accès */
-if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator&&(location.protocol==='https:'||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)))navigator.serviceWorker.register('sw.js').catch(()=>{});
 const SA=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 const LS={g:k=>{try{return localStorage.getItem(k)}catch(e){return null}},s:(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
 async function hpin(p){const salt=LS.g('dash:pins')||'';const d=new TextEncoder().encode(salt+'|'+p);if(window.crypto&&crypto.subtle){const h=await crypto.subtle.digest('SHA-256',d);return [...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,'0')).join('')}let h=5381;for(const c of d)h=((h<<5)+h+c)|0;return 'f'+h}
@@ -1658,7 +1668,7 @@ async function checkMedia(force){
 }
 $('mfck').onclick=async()=>{const b=$('mfck');b.textContent='…';await checkMedia(true);b.textContent='Vérifier';if(!ensMedia().some(m=>m.f))toast('Médias','Active d’abord 🔔 sur un média.')};
 /* résumé du matin */
-setInterval(()=>{const n=S.nt||{};if(!n.on||n.mm===0)return;const hm=new Date().toTimeString().slice(0,5);if(hm<(n.m||'08:00')||hm>='12:00')return;const k='dash:n:mm:'+today();if(LS.g(k))return;const un=(S.mnew||[]).filter(x=>!x.r);if(!un.length&&!ensMedia().some(m=>m.f))return;LS.s(k,'1');notify('Tes médias ce matin',un.length?un.length+' nouveauté'+(un.length>1?'s':'')+' : '+[...new Set(un.map(x=>x.mn))].slice(0,4).join(', '):'Rien de neuf depuis hier.','mm')},30000);
+setInterval(()=>{const n=S.nt||{};if(srvOn()||!n.on||n.mm===0)return;const hm=new Date().toTimeString().slice(0,5);if(hm<(n.m||'08:00')||hm>='12:00')return;const k='dash:n:mm:'+today();if(LS.g(k))return;const un=(S.mnew||[]).filter(x=>!x.r);if(!un.length&&!ensMedia().some(m=>m.f))return;LS.s(k,'1');notify('Tes médias ce matin',un.length?un.length+' nouveauté'+(un.length>1?'s':'')+' : '+[...new Set(un.map(x=>x.mn))].slice(0,4).join(', '):'Rien de neuf depuis hier.','mm')},30000);
 /* réglages */
 const nfx=()=>{$('nfmd').checked=(S.nt||{}).md!==0;$('nfmm').checked=(S.nt||{}).mm!==0};nfx();
 $('nfmd').onchange=e=>{S.nt.md=e.target.checked?1:0;save()};$('nfmm').onchange=e=>{S.nt.mm=e.target.checked?1:0;save()};
@@ -1669,32 +1679,94 @@ async function pullSW(){try{const c=await caches.open('dash-data'),r=await c.mat
 setTimeout(async()=>{await pullSW();checkMedia()},4000);setInterval(()=>checkMedia(),20*60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){pullSW();checkMedia()}});
 rMF();
-/* notifications envoyées par GitHub, même appli fermée */
-const b64u=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+/* serveur du Dashboard (Supabase) : notifications appli fermée + synchronisation */
+const SB='https://pkorsgxkgltncxknkbal.supabase.co',SBK='sb_publishable__IZbCy0JsZ0toPQT8j_n5w_0GhSmQnP';
+async function sbRpc(fn,args){const r=await fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SBK,'content-type':'application/json'},body:JSON.stringify(args||{})});const t=await r.text();if(!r.ok)throw new Error('Serveur ('+r.status+')');return t?JSON.parse(t):null}
+const b64u=b=>{let s='';new Uint8Array(b).forEach(c=>s+=String.fromCharCode(c));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
 const ub64=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');s+='='.repeat((4-s.length%4)%4);return Uint8Array.from(atob(s),c=>c.charCodeAt(0))};
-async function vapid(){let v=LS.g('dash:vapid');if(v)return JSON.parse(v);const k=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},true,['sign','verify']);const pub=b64u(await crypto.subtle.exportKey('raw',k.publicKey)),priv=(await crypto.subtle.exportKey('jwk',k.privateKey)).d;v={pub,priv};LS.s('dash:vapid',JSON.stringify(v));return v}
-function psCfg(){const v=JSON.parse(LS.g('dash:vapid')||'null'),sub=JSON.parse(LS.g('dash:psub')||'null');if(!v||!sub)return null;const n=S.nt||{};return {v:1,vapid:v,subs:[sub],tz:Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC',m:n.m||'08:00',h:n.h||'21:00',mt:n.mt?1:0,hab:n.hab?1:0,md:n.md===0?0:1,wk:n.wk===0?0:1,feeds:ensMedia().filter(m=>m.f&&m.nt!==0).map(m=>({n:m.n,f:m.f}))}}
-const psSig=c=>c?JSON.stringify([c.subs,c.feeds,c.m,c.h,c.mt,c.hab,c.md,c.tz]):'';
-function rPs(){const c=psCfg(),on=!!c;$('psc').disabled=$('psn').disabled=!on;$('psa').textContent=on?'Réactiver':'Activer sur cet appareil';
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+const rnd=n=>crypto.getRandomValues(new Uint8Array(n));
+function srvOn(){return LS.g('dash:pon')==='1'&&typeof Notification!=='undefined'&&Notification.permission==='granted'}
+function pid(){let v=LS.g('dash:pid');if(!v){v=hex(rnd(32));LS.s('dash:pid',v)}return v}
+function psCfg(){const n=S.nt||{},t0=today(),ev={};for(let i=0;i<14;i++){const k=dAdd(t0,i);if((S.ev[k]||[]).length)ev[k]=S.ev[k].map(e=>String(e.t).slice(0,80))}
+  return {tz:Intl.DateTimeFormat().resolvedOptions().timeZone||'Europe/Paris',m:n.m||'08:00',h:n.h||'21:00',mt:n.mt?1:0,hab:n.hab&&S.hab.length?1:0,md:n.md===0?0:1,wk:n.wk===0?0:1,pr:n.due?1:0,
+    feeds:ensMedia().filter(m=>m.f&&m.nt!==0).map(m=>({n:m.n,f:m.f})),
+    proj:COLS.flatMap(([k])=>k==='done'?[]:S.proj[k]).filter(p=>p.due&&p.rm!=='n').map(p=>({t:String(p.t).slice(0,80),due:p.due,rm:p.rm===undefined||p.rm===''?1:+p.rm})).slice(0,60),
+    ev,td:S.todos.filter(t=>!t.x&&(!t.r||!t.nx||t.nx<=t0)).length}}
+let psT=0;function psQueue(){if(!srvOn())return;clearTimeout(psT);psT=setTimeout(psSend,2500)}
+async function psSend(){if(!srvOn()||!navigator.onLine)return;const c=psCfg(),sig=JSON.stringify(c);if(sig===LS.g('dash:psig'))return;try{await sbRpc('dash_push_set',{p_id:pid(),p_sub:null,p_cfg:c});LS.s('dash:psig',sig)}catch(e){}}
+function rPs(){const on=srvOn();$('psa').textContent=on?'Réactiver':'Activer sur cet appareil';$('psx').hidden=!on;
   const ios=/iPhone|iPad|iPod/.test(navigator.userAgent);let t;
   if(!('PushManager' in window)||!('serviceWorker' in navigator))t=ios&&!SA()?'Sur iPhone : ajoute d’abord le Dashboard à l’écran d’accueil (Partager › Sur l’écran d’accueil), puis ouvre-le depuis l’icône et reviens ici.':'Cet appareil ou ce navigateur ne permet pas les notifications appli fermée.';
-  else if(!on)t='Étape 1 : autorise les notifications. Puis copie ton code et colle-le dans GitHub sous le nom DASH_PUSH.';
-  else if(LS.g('dash:psig')!==psSig(c))t='⚠️ Code pas encore copié ou plus à jour (médias ou horaires changés) : recopie-le et remplace le secret DASH_PUSH sur GitHub.';
-  else t='✅ Code copié. Une fois collé dans GitHub, tu recevras les notifications même appli fermée (toutes les 30 min environ).';
+  else if(LS.g('dash:pon')==='1'&&!on)t='⚠️ Les notifications ont été bloquées dans les réglages du téléphone. Réautorise-les puis appuie sur « Réactiver ».';
+  else if(!on)t='Un seul appui : tu recevras ensuite tes notifications (médias, matin, projets, habitudes, bilan) même appli fermée.';
+  else t='✅ Actif sur cet appareil. Les notifications arrivent même appli fermée (vérification toutes les 15 min).';
   $('psst').textContent=t}
-$('psa').onclick=async()=>{try{
+$('psa').onclick=async()=>{const b=$('psa');try{
   if(!('PushManager' in window))throw new Error('np');
   const perm=await Notification.requestPermission();if(perm!=='granted'){toast('Notifications','Autorise les notifications dans les réglages du téléphone.');return}
-  S.nt.on=1;save();rNf();
-  const reg=await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready;const v=await vapid();
-  let sub=await reg.pushManager.getSubscription();if(sub){const k=sub.options&&sub.options.applicationServerKey;if(k&&b64u(k)!==v.pub){await sub.unsubscribe();sub=null}}
-  if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:ub64(v.pub)});
-  LS.s('dash:psub',JSON.stringify(sub.toJSON()));rPs();toast('Étape 1 faite','Copie maintenant ton code.');
-}catch(e){toast('Notifications',e&&e.message==='np'?'Pas disponible ici : ouvre le Dashboard depuis l’écran d’accueil.':'Activation impossible : '+(e&&e.message||e))}};
+  b.disabled=true;b.textContent='Activation…';S.nt.on=1;save();rNf();
+  const reg=await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready;
+  let pub=LS.g('dash:vpub');if(!pub){pub=await sbRpc('dash_push_pub');if(!pub)throw new Error('serveur pas prêt');LS.s('dash:vpub',pub)}
+  let sub=await reg.pushManager.getSubscription();if(sub){const k=sub.options&&sub.options.applicationServerKey;if(!k||b64u(k)!==pub){await sub.unsubscribe();sub=null}}
+  if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:ub64(pub)});
+  const c=psCfg();await sbRpc('dash_push_set',{p_id:pid(),p_sub:sub.toJSON(),p_cfg:c});LS.s('dash:psig',JSON.stringify(c));LS.s('dash:pon','1');
+  fetch(SB+'/functions/v1/dash-push',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({run:pid()})}).catch(()=>{});
+  toast('🔔 C’est activé','Une notification de test arrive dans quelques secondes.');
+}catch(e){toast('Notifications',e&&e.message==='np'?'Pas disponible ici : ouvre le Dashboard depuis l’écran d’accueil.':'Activation impossible : '+(e&&e.message||e))}
+b.disabled=false;rPs()};
+$('psx').onclick=async()=>{if(!confirm('Ne plus recevoir les notifications appli fermée sur cet appareil ?'))return;try{await sbRpc('dash_push_del',{p_id:pid()});const reg=await navigator.serviceWorker.getRegistration();const sub=reg&&await reg.pushManager.getSubscription();if(sub)await sub.unsubscribe()}catch(e){}LS.s('dash:pon','0');LS.s('dash:psig','');rPs();toast('Notifications','Désactivées sur cet appareil.')};
+rPs();setInterval(rPs,60000);setTimeout(psSend,4000);
+
 const copyT=async t=>{try{await navigator.clipboard.writeText(t);return true}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(x){}a.remove();return ok}};
-$('psc').onclick=async()=>{const c=psCfg();if(!c)return;const ok=await copyT(JSON.stringify(c));if(ok){LS.s('dash:psig',psSig(c));rPs();toast('Code copié','Colle-le sur GitHub dans « Secret », avec le nom DASH_PUSH.')}else toast('Copie impossible','Réessaie.')};
-$('psn').onclick=async()=>{if(await copyT('DASH_PUSH'))toast('Nom copié','Colle-le dans « Name » sur GitHub.')};
-rPs();setInterval(rPs,60000);
+/* synchronisation téléphone ⇄ ordinateur (chiffrée sur l’appareil) */
+let sk=null,sbBusy=false,sbAgain=false,sbT=0,sbLast=+(LS.g('dash:sts')||0);
+async function skInit(){const key=LS.g('dash:skey');if(!key){sk=null;return null}if(sk&&sk.key===key)return sk;
+  const te=new TextEncoder(),id=hex(await crypto.subtle.digest('SHA-256',te.encode('id:'+key))),raw=await crypto.subtle.digest('SHA-256',te.encode('enc:'+key));
+  sk={key,id,ck:await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['encrypt','decrypt'])};return sk}
+async function gz(u8,dir){const st=new Blob([u8]).stream().pipeThrough(dir?new CompressionStream('gzip'):new DecompressionStream('gzip'));return new Uint8Array(await new Response(st).arrayBuffer())}
+async function sEnc(o){let d=new TextEncoder().encode(JSON.stringify(o)),z='p';if(window.CompressionStream){d=await gz(d,1);z='g'}const iv=rnd(12),ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},sk.ck,d);return z+'1.'+b64u(iv)+'.'+b64u(ct)}
+async function sDec(t){const [h,iv,ct]=t.split('.');let d=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:ub64(iv)},sk.ck,ub64(ct)));if(h[0]==='g')d=await gz(d,0);return JSON.parse(new TextDecoder().decode(d))}
+function sSt(t){const e=$('sbst');if(e)e.textContent=t}
+function sbQueue(){if(!LS.g('dash:skey'))return;LS.s('dash:sdirty','1');clearTimeout(sbT);sbT=setTimeout(sbSync,1500)}
+function applyRemote(r){repl(r);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}applyAll();try{rK()}catch(e){}}
+async function sbSync(){
+  if(!(await skInit()))return;if(!navigator.onLine){sSt('📴 Hors ligne : la synchro reprendra au retour du réseau.');return}
+  if(sbBusy){sbAgain=true;return}sbBusy=true;
+  try{
+    const rows=await sbRpc('dash_get',{p_id:sk.id}),r=rows&&rows[0],dirty=LS.g('dash:sdirty')==='1';
+    if(r&&!LS.g('dash:slinked')){const rem=await sDec(r.data);applyRemote(mrg(rem,S));S.ts=Date.now();LS.s('dash:slinked','1');try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}await sbUp()}
+    else if(r&&r.ts>(S.ts||0)&&r.ts!==sbLast){const rem=await sDec(r.data);applyRemote(rem);sbLast=r.ts;LS.s('dash:sts',String(r.ts));LS.s('dash:sdirty','0');toast('🔄 Synchronisé','Les changements de ton autre appareil sont arrivés.')}
+    else if(!r||dirty||(S.ts||0)>r.ts){LS.s('dash:slinked','1');await sbUp()}
+    if(!window._sbk){window._sbk=1;sbBk()}
+    sSt('✅ Synchronisé · '+new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}));
+  }catch(e){sSt('⚠️ Synchro impossible pour le moment ('+(e&&e.message||'erreur')+'). Nouvel essai bientôt.')}
+  sbBusy=false;if(sbAgain){sbAgain=false;sbSync()}
+}
+async function sbUp(){const ts=S.ts||Date.now(),cur=await sbRpc('dash_put',{p_id:sk.id,p_data:await sEnc(S),p_ts:ts});if(cur>ts){LS.s('dash:slinked','1');sbLast=0;return sbSync()}sbLast=ts;LS.s('dash:sts',String(ts));LS.s('dash:sdirty','0')}
+function sLink(){return location.href.split('#')[0]+'#sync='+LS.g('dash:skey')}
+async function rSync(){const e=$('sync');if(!e)return;const on=!!LS.g('dash:skey');const sy=$('syn');if(sy)sy.hidden=on&&!(window.claude&&window.claude.use);
+  e.innerHTML=`<div class="czh3">Synchronisation téléphone ⇄ ordinateur</div>`+(on?`<div class="hint" id="sbst">🔄 Connexion…</div><div class="row"><button class="pri" id="sbcp">Copier le lien pour mon autre appareil</button><button id="sbsh">Afficher le code</button></div><div class="hint" id="sbcode" hidden></div><div class="czh3">Sauvegardes en ligne (30 jours)</div><div id="sbbk"><div class="empty">…</div></div><div class="row" style="margin-top:6px"><button class="dng" id="sboff">Déconnecter cet appareil</button></div>`
+  :`<div class="hint">Tes données restent chiffrées : seul ton code peut les lire.</div><div class="row"><button class="pri" id="sbon">Activer la synchro</button></div><div class="row" style="margin-top:6px"><input id="sbin" placeholder="J’ai déjà un code (autre appareil)" autocomplete="off" autocapitalize="off" spellcheck="false"><button id="sbgo">Relier</button></div>`);
+  if(!on){$('sbon').onclick=async()=>{LS.s('dash:skey',b64u(rnd(24)));LS.s('dash:slinked','1');LS.s('dash:sdirty','1');S.ts=Date.now();await rSync();sbSync();toast('🔄 Synchro activée','Copie le lien et ouvre-le sur ton autre appareil.')};
+    const go=()=>{const v=$('sbin').value.trim().replace(/^.*#sync=/,'');if(v.length<20){toast('Synchro','Code incomplet.');return}sJoin(v)};$('sbgo').onclick=go;$('sbin').onkeydown=ev=>{if(ev.key==='Enter')go()};return}
+  $('sbcp').onclick=async()=>{if(await copyT(sLink()))toast('Lien copié','Ouvre-le sur ton autre appareil (envoie-le-toi par message). Garde-le secret.')};
+  $('sbsh').onclick=()=>{const c=$('sbcode');c.hidden=!c.hidden;c.textContent='Code : '+LS.g('dash:skey')};
+  $('sboff').onclick=()=>{if(!confirm('Déconnecter cet appareil de la synchro ? Tes données restent ici et sur tes autres appareils.'))return;['dash:skey','dash:slinked','dash:sts','dash:sdirty'].forEach(k=>LS.s(k,''));sk=null;rSync()};
+  window._sbk=0;sbSync()}
+async function sbBk(){const e=$('sbbk');if(!e||!(await skInit()))return;try{const r=await sbRpc('dash_backups',{p_id:sk.id});e.innerHTML=r&&r.length?r.slice(0,10).map(x=>`<div class="bkr"><span>☁ ${x.day===today()?'Aujourd’hui':fmtD(x.day)}</span><button data-sbr="${x.day}">Restaurer</button></div>`).join(''):'<div class="empty">La première sauvegarde se fait à la prochaine synchro.</div>'}catch(x){e.innerHTML='<div class="empty">Indisponible hors ligne.</div>'}}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-sbr]');if(!b)return;if(!confirm('Revenir à la sauvegarde en ligne du '+fmtD(b.dataset.sbr)+' ?'))return;try{const d=await sbRpc('dash_backup_get',{p_id:sk.id,p_day:b.dataset.sbr});const r=await sDec(d);repl(r);S.ts=Date.now();save();applyAll();rK();toast('Sauvegarde restaurée','Tes appareils vont se mettre à jour.')}catch(x){toast('Sauvegarde','Restauration impossible.')}});
+async function sJoin(key){LS.s('dash:skey',key);LS.s('dash:slinked','');sk=null;await skInit();try{const rows=await sbRpc('dash_get',{p_id:sk.id});if(!rows||!rows[0]){LS.s('dash:skey','');toast('Synchro','Code inconnu : vérifie-le sur ton autre appareil.');rSync();return}}catch(x){}await rSync();toast('🔄 Appareil relié','Tes données arrivent…')}
+function sHash(){const m=location.hash.match(/^#sync=([\w-]{20,})/);if(!m)return;history.replaceState(null,'',location.pathname+location.search);if(LS.g('dash:skey')===m[1])return;setTimeout(()=>{if(confirm('Relier cet appareil à ton Dashboard ? Tes données seront fusionnées et synchronisées.'))sJoin(m[1])},900)}
+sHash();addEventListener('hashchange',sHash);
+rSync();setInterval(()=>{if(!document.hidden&&LS.g('dash:skey'))sbSync()},20000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&LS.g('dash:skey'))sbSync()});
+
+/* mode hors-ligne */
+function rOff(){const off=!navigator.onLine;document.body.classList.toggle('offl',off);const e=$('offb');if(e)e.hidden=!off}
+addEventListener('offline',()=>{rOff();toast('📴 Hors ligne','Continue normalement : tout est enregistré sur l’appareil.')});
+addEventListener('online',()=>{rOff();toast('🌐 De retour en ligne','Synchronisation en cours…');sbSync();psSend();try{checkMedia()}catch(e){}});
+rOff();
 /* fiche projet */
 var shId='';
 function ring(pc){const r=26,c=2*Math.PI*r;return `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="${r}" fill="none" stroke="var(--panel2)" stroke-width="7"/><circle cx="32" cy="32" r="${r}" fill="none" stroke="var(--ac)" stroke-width="7" stroke-linecap="round" stroke-dasharray="${c*pc/100} ${c}" transform="rotate(-90 32 32)" style="transition:stroke-dasharray .5s"/><text x="32" y="37" text-anchor="middle" font-size="15" font-weight="700" fill="var(--tx)" font-family="Sora,Inter,sans-serif">${pc}%</text></svg>`}
@@ -1706,7 +1778,7 @@ function rSh(focusSel){
   $('psh').style.setProperty('--tc',TG[p.tag]||'var(--ac)');
   $('psh').innerHTML=`<div class="shh"><input data-sf="t" value="${esc(p.t)}" aria-label="Titre du projet"><button class="ic" data-shx aria-label="Fermer" style="font-size:22px">×</button></div>
   <div class="shs">${COLS.map(([c,n])=>`<button data-ss="${c}" class="${c===k?'on':''}">${n}</button>`).join('')}</div>
-  <div class="shg"><label>Priorité<select data-sf="pri">${opts(PRo,p.pri,'Aucune')}</select></label><label>Étiquette<select data-sf="tag">${opts(TGo,p.tag,'Aucune')}</select></label><label>Échéance<input type="date" data-sf="due" value="${p.due||''}"></label>${(S.goals||[]).length?`<label>Objectif<select data-sf="goal"><option value="">Aucun</option>${S.goals.filter(g=>g.y==new Date().getFullYear()||g.id===p.goal).map(g=>`<option value="${g.id}"${g.id===p.goal?' selected':''}>${esc(g.t)}</option>`).join('')}</select></label>`:''}</div>
+  <div class="shg"><label>Priorité<select data-sf="pri">${opts(PRo,p.pri,'Aucune')}</select></label><label>Étiquette<select data-sf="tag">${opts(TGo,p.tag,'Aucune')}</select></label><label>Échéance<input type="date" data-sf="due" value="${p.due||''}"></label>${p.due?`<label>Rappel<select data-sf="rm">${[['','La veille'],['0','Le jour même'],['2','2 jours avant'],['3','3 jours avant'],['7','1 semaine avant'],['n','Aucun']].map(([v,l])=>`<option value="${v}"${String(p.rm||'')===v?' selected':''}>${l}</option>`).join('')}</select></label>`:''}${(S.goals||[]).length?`<label>Objectif<select data-sf="goal"><option value="">Aucun</option>${S.goals.filter(g=>g.y==new Date().getFullYear()||g.id===p.goal).map(g=>`<option value="${g.id}"${g.id===p.goal?' selected':''}>${esc(g.t)}</option>`).join('')}</select></label>`:''}</div>
   <div class="shp">${ring(pc)}<div><b>${s.length?dn+' / '+s.length+' sous-tâches':k==='done'?'Projet terminé':'Pas encore de sous-tâches'}</b><span>${p.due&&k!=='done'?(nd<0?'En retard de '+(-nd)+' j':nd===0?'À rendre aujourd’hui':'Échéance '+fmtD(p.due)+' · dans '+nd+' j'):''}${p.min?(p.due&&k!=='done'?' · ':'')+'⏱ '+fmtMin(p.min)+' de focus':''}</span></div></div>
   ${s.length&&dn===s.length&&k!=='done'?'<div class="shok">Toutes les sous-tâches sont faites ✓<button class="pri" data-ss="done">Terminer 🎉</button></div>':''}
   <div class="sht">Sous-tâches${aiOK()&&k!=='done'?'<button data-shai style="font-size:11px;padding:4px 10px">✦ Découper avec Claude</button>':''}</div>
@@ -1810,7 +1882,7 @@ function rWr(){const e=$('wrv');if(!e)return;const ae=document.activeElement;if(
 }
 $('wrv').onclick=e=>{const b=e.target.closest('[data-wo]');if(!b)return;wkOff=Math.min(0,wkOff+ +b.dataset.wo);rWr()};
 rWr();
-setInterval(()=>{const n=S.nt||{},d=new Date();if(!n.on||n.wk===0||d.getDay()!==0||d.toTimeString().slice(0,5)<'18:00')return;const k='dash:n:wk:'+today();if(LS.g(k))return;LS.s(k,'1');const s=wkStats(wkKey(d));notify('📝 Bilan de la semaine',`${s.t} tâches, ${s.p.length} projet${s.p.length>1?'s':''} terminé${s.p.length>1?'s':''}, ${fmtMin(s.f)} de focus. Prends 5 minutes pour ton bilan.`,'wk')},60000);
+setInterval(()=>{const n=S.nt||{},d=new Date();if(srvOn()||!n.on||n.wk===0||d.getDay()!==0||d.toTimeString().slice(0,5)<'18:00')return;const k='dash:n:wk:'+today();if(LS.g(k))return;LS.s(k,'1');const s=wkStats(wkKey(d));notify('📝 Bilan de la semaine',`${s.t} tâches, ${s.p.length} projet${s.p.length>1?'s':''} terminé${s.p.length>1?'s':''}, ${fmtMin(s.f)} de focus. Prends 5 minutes pour ton bilan.`,'wk')},60000);
 $('nfwk').checked=(S.nt||{}).wk!==0;$('nfwk').onchange=e=>{S.nt.wk=e.target.checked?1:0;save()};
 
 /* ===== Objectifs de l'année ===== */

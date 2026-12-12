@@ -1,10 +1,9 @@
 name: Notifications
 
 # Envoie les notifications du Dashboard même quand l'appli est fermée.
-# Toutes les 30 minutes (GitHub peut prendre du retard) + à la demande.
+# Ancienne méthode : les notifications passent maintenant par le serveur Supabase
+# (supabase/functions/dash-push). Ce workflow ne se lance plus qu'à la main.
 on:
-  schedule:
-    - cron: "*/30 * * * *"
   workflow_dispatch:
 
 permissions:

@@ -1,10 +1,19 @@
-/* Appli hors connexion : la page est prise sur le réseau si possible, sinon dans le cache. */
-const C='dash-v4',FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./favicon-64.png'];
+/* Appli hors connexion : la page vient du réseau si possible (3 s max), sinon du cache.
+   Polices et bibliothèques externes : gardées en cache après le premier chargement. */
+const C='dash-v5',X='dash-ext-v1',FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./favicon-64.png'];
+const EXT=/^https:\/\/(fonts\.googleapis\.com|fonts\.gstatic\.com|cdnjs\.cloudflare\.com|cdn\.jsdelivr\.net|accounts\.google\.com\/gsi\/client)/;
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('dash-v')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>(x.startsWith('dash-v')&&x!==C)||(x.startsWith('dash-ext')&&x!==X)).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
-  const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
-  e.respondWith(fetch(r).then(res=>{if(res.ok){const cp=res.clone();caches.open(C).then(c=>c.put(r,cp))}return res}).catch(()=>caches.match(r,{ignoreSearch:true}).then(m=>m||caches.match('./index.html'))));
+  const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);
+  if(u.origin===location.origin){
+    const net=fetch(r).then(res=>{if(res.ok){const cp=res.clone();caches.open(C).then(c=>c.put(r,cp))}return res});
+    const cached=()=>caches.match(r,{ignoreSearch:true}).then(m=>m||caches.match('./index.html'));
+    e.respondWith(new Promise(ok=>{let done=false;const t=setTimeout(()=>cached().then(m=>{if(m&&!done){done=true;ok(m)}}),3000);
+      net.then(res=>{clearTimeout(t);if(!done){done=true;ok(res)}}).catch(()=>{clearTimeout(t);cached().then(m=>{if(!done){done=true;ok(m||Response.error())}})})}));
+    return;
+  }
+  if(EXT.test(r.url))e.respondWith(caches.open(X).then(c=>c.match(r).then(m=>m||fetch(r).then(res=>{if(res.ok||res.type==='opaque')c.put(r,res.clone());return res}))));
 });
 
 /* Android (appli installée) : vérifie les médias de temps en temps, même appli fermée */
@@ -28,7 +37,7 @@ async function checkMedia(){
 self.addEventListener('periodicsync',e=>{if(e.tag==='dash-media')e.waitUntil(checkMedia())});
 self.addEventListener('notificationclick',e=>{e.notification.close();e.waitUntil(self.clients.matchAll({type:'window'}).then(cs=>{for(const c of cs){if('focus' in c){c.navigate&&c.navigate(e.notification.data&&e.notification.data.url||'./');return c.focus()}}return self.clients.openWindow(e.notification.data&&e.notification.data.url||'./')}))});
 
-/* Notifications envoyées par GitHub (même appli fermée) */
+/* Notifications envoyées par le serveur (même appli fermée) */
 self.addEventListener('push',e=>{
   let d={};try{d=e.data?e.data.json():{}}catch(x){d={title:'Dashboard',body:e.data&&e.data.text()}}
   e.waitUntil(self.registration.showNotification(d.title||'Dashboard',{body:d.body||'',tag:d.tag||undefined,icon:'icon-192.png',badge:'favicon-64.png',data:{url:d.url||'./'}}));
