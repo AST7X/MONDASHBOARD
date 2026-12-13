@@ -821,14 +821,23 @@ function rP(){
   try{const fpj=S.pfocus&&fp(S.pfocus);$('pfo').innerHTML=fpj?`<span>⏱ ${esc(fpj.t)}${fpj.min?' · '+fmtMin(fpj.min):''}<button data-pfoff aria-label="Arrêter le focus sur ce projet">×</button></span>`:''}catch(e){}
   document.title=tick?fmt(left)+' · Dashboard':((S.pf&&S.pf.title)||'Mon dashboard');
 }
-function beep(){try{const a=new AudioContext(),o=a.createOscillator();o.connect(a.destination);o.frequency.value=660;o.start();o.stop(a.currentTime+.4)}catch(e){}}
-function stop(){clearInterval(tick);tick=null}
+var _ac=null;function getAC(){try{_ac=_ac||new (window.AudioContext||window.webkitAudioContext)();if(_ac.state!=='running')_ac.resume()}catch(e){}return _ac}
+['pointerdown','touchend','keydown'].forEach(ev=>document.addEventListener(ev,()=>{const a=getAC();if(a&&!window._acu){try{const b=a.createBuffer(1,1,22050),s=a.createBufferSource();s.buffer=b;s.connect(a.destination);s.start(0);window._acu=1}catch(e){}}},{passive:true}));
+function tone(f,t0,d,v){const a=getAC();if(!a)return;const o=a.createOscillator(),g=a.createGain();o.frequency.value=f;g.gain.setValueAtTime(0,a.currentTime+t0);g.gain.linearRampToValueAtTime(v||.25,a.currentTime+t0+.02);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+t0+d);o.connect(g);g.connect(a.destination);o.start(a.currentTime+t0);o.stop(a.currentTime+t0+d+.05)}
+function beep(){try{tone(660,0,.35);tone(880,.4,.35);tone(990,.8,.6)}catch(e){}}
+function stop(){clearInterval(tick);tick=null;try{wakeOff()}catch(e){}}
 function loop(){
   left=Math.max(0,Math.round((end-Date.now())/1000));
   if(left===0){stop();beep();ntf('pomo');if(mode===0){S.pomo++;S.pday=new Date().toDateString();S.flog=S.flog||{};S.flog[today()]=(S.flog[today()]||0)+M[0][1];const fpj=S.pfocus&&fp(S.pfocus);if(fpj){fpj.min=(fpj.min||0)+M[0][1];toast('⏱ '+fpj.t,'+'+M[0][1]+' min de focus sur ce projet.')}save();if(window.rK)rK()}left=M[mode][1]*60}
   rP();
 }
-$('ps').onclick=()=>{if(tick){stop();rP()}else{end=Date.now()+left*1000;tick=setInterval(loop,500);loop()}};
+$('ps').onclick=()=>{if(tick){stop();rP()}else{end=Date.now()+left*1000;tick=setInterval(loop,500);loop();getAC();wakeOn()}};
+/* écran allumé pendant le Pomodoro */
+var _wl=null,_nsv=null;
+async function wakeOn(){if(!tick)return;try{if('wakeLock' in navigator){if(!_wl||_wl.released){_wl=await navigator.wakeLock.request('screen');_wl.addEventListener('release',()=>{_wl=null})}return}}catch(e){}
+  try{if(!_nsv){_nsv=document.createElement('video');_nsv.setAttribute('playsinline','');_nsv.setAttribute('muted','');_nsv.muted=true;_nsv.loop=true;_nsv.src='nosleep.mp4';_nsv.style.cssText='position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;left:0;bottom:0';document.body.appendChild(_nsv)}await _nsv.play()}catch(e){}}
+function wakeOff(){try{if(_wl){_wl.release();_wl=null}}catch(e){}try{if(_nsv)_nsv.pause()}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&tick)wakeOn()});
 $('pr').onclick=()=>{stop();left=M[mode][1]*60;rP()};
 $('modes').onclick=e=>{const m=e.target.dataset.m;if(m===undefined)return;stop();mode=+m;left=M[mode][1]*60;rP()};
 if(S.pday!==new Date().toDateString()){S.pomo=0;S.pday=new Date().toDateString();save()}
@@ -1356,7 +1365,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('.sbox'))$('gsr').inn
 
 /* notifications (pendant que la page est ouverte) */
 function toast(t,b){const d=document.createElement('div');d.className='toast';d.innerHTML=`<b>${esc(t)}</b><span>${esc(b||'')}</span>`;$('toasts').appendChild(d);requestAnimationFrame(()=>d.classList.add('in'));setTimeout(()=>{d.classList.remove('in');setTimeout(()=>d.remove(),400)},7000)}
-function beepN(){try{const a=new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.frequency.value=880;g.gain.value=.06;o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+.22)}catch(e){}}
+function beepN(){try{tone(880,0,.22,.08)}catch(e){}}
 function notify(t,b,tag,ico){addNh(t,b,ico||NICO[tag]||'🔔');toast(t,b);beepN();try{if(window.Notification&&Notification.permission==='granted'){const o={body:b,tag:tag||t,icon:'icon-192.png',badge:'favicon-64.png'};if(navigator.serviceWorker&&navigator.serviceWorker.controller)navigator.serviceWorker.ready.then(r=>r.showNotification(t,o)).catch(()=>{try{new Notification(t,o)}catch(e){}});else new Notification(t,o)}}catch(e){}try{if(navigator.vibrate)navigator.vibrate(180)}catch(e){}}
 function ntf(kind){const n=S.nt||{};if(kind==='pomo'&&n.on&&n.pomo)notify('Pomodoro terminé','Prends une courte pause.','pomo')}
 function rNf(){
@@ -1368,7 +1377,7 @@ function rNf(){
 async function enableN(){
   const n=S.nt;if(n.on){n.on=0;save();rNf();return}
   n.on=1;try{if(window.Notification&&Notification.permission==='default')await Notification.requestPermission()}catch(e){}
-  save();rNf();notify('Notifications activées','Je te préviendrai ici.');
+  save();rNf();if(window.Notification&&Notification.permission==='granted'&&'PushManager' in window){try{await psReg()}catch(e){}}else notify('Notifications activées','Je te préviendrai ici.');
 }
 $('nfon').onclick=enableN;
 /* centre de notifications */
@@ -1701,20 +1710,24 @@ function rPs(){const on=srvOn();$('psa').textContent=on?'Réactiver':'Activer su
   else if(LS.g('dash:pon')==='1'&&!on)t='⚠️ Les notifications ont été bloquées dans les réglages du téléphone. Réautorise-les puis appuie sur « Réactiver ».';
   else if(!on)t='Un seul appui : tu recevras ensuite tes notifications (médias, matin, projets, habitudes, bilan) même appli fermée.';
   else t='✅ Actif sur cet appareil. Les notifications arrivent même appli fermée (vérification toutes les 15 min).';
+  const pe=LS.g('dash:perr');if(pe&&!on)t+=' ⚠️ '+pe;
   $('psst').textContent=t}
-$('psa').onclick=async()=>{const b=$('psa');try{
+$('psa').onclick=()=>psReg();
+async function psReg(silent){const b=$('psa');try{
   if(!('PushManager' in window))throw new Error('np');
-  const perm=await Notification.requestPermission();if(perm!=='granted'){toast('Notifications','Autorise les notifications dans les réglages du téléphone.');return}
-  b.disabled=true;b.textContent='Activation…';S.nt.on=1;save();rNf();
+  const perm=silent?Notification.permission:await Notification.requestPermission();if(perm!=='granted'){if(!silent)toast('Notifications','Autorise les notifications dans les réglages du téléphone.');return}
+  b.disabled=true;b.textContent='Activation…';if(!S.nt.on){S.nt.on=1;save();rNf()}
   const reg=await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready;
   let pub=LS.g('dash:vpub');if(!pub){pub=await sbRpc('dash_push_pub');if(!pub)throw new Error('serveur pas prêt');LS.s('dash:vpub',pub)}
   let sub=await reg.pushManager.getSubscription();if(sub){const k=sub.options&&sub.options.applicationServerKey;if(!k||b64u(k)!==pub){await sub.unsubscribe();sub=null}}
   if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:ub64(pub)});
   const c=psCfg();await sbRpc('dash_push_set',{p_id:pid(),p_sub:sub.toJSON(),p_cfg:c});LS.s('dash:psig',JSON.stringify(c));LS.s('dash:pon','1');
   fetch(SB+'/functions/v1/dash-push',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({run:pid()})}).catch(()=>{});
-  toast('🔔 C’est activé','Une notification de test arrive dans quelques secondes.');
-}catch(e){toast('Notifications',e&&e.message==='np'?'Pas disponible ici : ouvre le Dashboard depuis l’écran d’accueil.':'Activation impossible : '+(e&&e.message||e))}
-b.disabled=false;rPs()};
+  LS.s('dash:perr','');if(!silent)toast('🔔 C’est activé','Une notification de test arrive dans quelques secondes, même appli fermée ensuite.');
+}catch(e){const m=e&&e.message==='np'?'Pas disponible ici : ouvre le Dashboard depuis l’icône de l’écran d’accueil.':'Activation impossible : '+(e&&e.message||e);LS.s('dash:perr',m);if(!silent)toast('Notifications',m)}
+b.disabled=false;rPs()}
+/* inscription automatique si les notifications sont déjà autorisées */
+setTimeout(()=>{try{if(LS.g('dash:pon')!=='1'&&S.nt&&S.nt.on&&window.Notification&&Notification.permission==='granted'&&'PushManager' in window&&navigator.onLine)psReg(true)}catch(e){}},3000);
 $('psx').onclick=async()=>{if(!confirm('Ne plus recevoir les notifications appli fermée sur cet appareil ?'))return;try{await sbRpc('dash_push_del',{p_id:pid()});const reg=await navigator.serviceWorker.getRegistration();const sub=reg&&await reg.pushManager.getSubscription();if(sub)await sub.unsubscribe()}catch(e){}LS.s('dash:pon','0');LS.s('dash:psig','');rPs();toast('Notifications','Désactivées sur cet appareil.')};
 rPs();setInterval(rPs,60000);setTimeout(psSend,4000);
 

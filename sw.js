@@ -1,6 +1,6 @@
 /* Appli hors connexion : la page vient du réseau si possible (3 s max), sinon du cache.
    Polices et bibliothèques externes : gardées en cache après le premier chargement. */
-const C='dash-v5',X='dash-ext-v1',FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./favicon-64.png'];
+const C='dash-v6',X='dash-ext-v1',FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./favicon-64.png','./nosleep.mp4'];
 const EXT=/^https:\/\/(fonts\.googleapis\.com|fonts\.gstatic\.com|cdnjs\.cloudflare\.com|cdn\.jsdelivr\.net|accounts\.google\.com\/gsi\/client)/;
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>(x.startsWith('dash-v')&&x!==C)||(x.startsWith('dash-ext')&&x!==X)).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
