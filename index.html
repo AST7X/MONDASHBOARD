@@ -12,6 +12,9 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Dashboard">
+<script>try{(function(){var h=location.hash;if(!/^#(access_token|error)=/.test(h))return;var q={};h.slice(1).split('&').forEach(function(x){var i=x.indexOf('=');q[decodeURIComponent(x.slice(0,i))]=decodeURIComponent(x.slice(i+1))});
+if(q.state&&q.state===localStorage.getItem('dash:gst')){if(q.access_token){localStorage.setItem('dash:gtok',JSON.stringify({v:q.access_token,exp:Date.now()+(+q.expires_in||3600)*1000}));localStorage.setItem('dash:gok','1');localStorage.setItem('dash:gjust','1')}else localStorage.setItem('dash:gerr',q.error||'refusé')}
+localStorage.removeItem('dash:gst');history.replaceState(null,'',location.pathname+location.search+'#outils')})()}catch(e){}</script>
 <script>try{if(localStorage.getItem('dash:pin')){var sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;if(localStorage.getItem('dash:pinm')==='all'||sa)document.documentElement.classList.add('lk')}}catch(e){}</script>
 <style>html.lk body>*:not(#lock){visibility:hidden!important}#lock{display:none}html.lk #lock{display:flex}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1076,10 +1079,14 @@ addEventListener('pointermove',e=>{if(!['ink','alta'].includes(document.document
 
 /* mails */
 /* Gmail : connecteur de Claude, ou compte Google en direct sur le site hébergé */
+setTimeout(()=>{try{if(localStorage.getItem('dash:gjust')){localStorage.removeItem('dash:gjust');toast('Gmail connecté','Tes mails s’affichent maintenant.');loadMail();rGm()}const er=localStorage.getItem('dash:gerr');if(er){localStorage.removeItem('dash:gerr');toast('Gmail',er==='access_denied'?'Connexion refusée. Vérifie que ton adresse est dans « Utilisateurs test » sur Google Cloud.':'Connexion impossible : '+er)}}catch(e){}},1200);
 function gTok(){try{const t=JSON.parse(localStorage.getItem('dash:gtok')||'null');return t&&t.exp>Date.now()+60000?t.v:''}catch(e){return ''}}
 let gisP=null;const loadGis=()=>gisP||(gisP=new Promise((ok,ko)=>{const sc=document.createElement('script');sc.src='https://accounts.google.com/gsi/client';sc.async=true;sc.onload=ok;sc.onerror=()=>{gisP=null;ko(new Error('Google injoignable'))};document.head.appendChild(sc)}));
 async function gConnect(){
   const cid=((S.pf&&S.pf.gcid)||'').trim();if(!cid){showTab('outils');setTimeout(()=>{const e=$('czg');if(e){e.scrollIntoView({behavior:'smooth',block:'center'});e.focus()}},300);toast('Gmail','Colle d’abord ton ID client Google dans Personnalisation.');return}
+  if(SA()||/iPhone|iPad|iPod|Android/.test(navigator.userAgent)){const st=hex(rnd(16));localStorage.setItem('dash:gst',st);
+    const ru=location.href.split('#')[0].split('?')[0].replace(/index\.html$/,'');
+    location.href='https://accounts.google.com/o/oauth2/v2/auth?'+new URLSearchParams({client_id:cid,redirect_uri:ru,response_type:'token',scope:'https://www.googleapis.com/auth/gmail.readonly',include_granted_scopes:'true',state:st,prompt:localStorage.getItem('dash:gok')?'':'consent'});return}
   await loadGis();
   await new Promise((ok,ko)=>{const tc=google.accounts.oauth2.initTokenClient({client_id:cid,scope:'https://www.googleapis.com/auth/gmail.readonly',callback:r=>{if(r.error){ko(new Error(r.error));return}try{localStorage.setItem('dash:gtok',JSON.stringify({v:r.access_token,exp:Date.now()+(+r.expires_in||3600)*1000}))}catch(e){}ok()},error_callback:e=>ko(new Error(e&&e.type||'annulé'))});tc.requestAccessToken({prompt:localStorage.getItem('dash:gok')?'':'consent'})});
   localStorage.setItem('dash:gok','1');toast('Gmail connecté','Tes mails s’affichent maintenant.');loadMail();if(mmDone)loadMM();rGm();
