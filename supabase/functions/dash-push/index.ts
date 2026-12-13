@@ -114,6 +114,15 @@ Deno.serve(async (req) => {
     }
     webpush.setVapidDetails(SITE, conf.vapid_pub, conf.vapid_priv);
     const body = await req.json().catch(() => ({}));
+    if (req.headers.get("x-cron-key") === conf.cron_key && body.timers) {
+      const due = await rpc("dash_srv_timers");
+      let sent = 0;
+      for (const t of due || []) {
+        try { await webpush.sendNotification(t.sub, JSON.stringify({ title: t.title, body: t.body, tag: "pomo", url: SITE + "#focus" }), { TTL: 600, urgency: "high" }); sent++; }
+        catch (e: any) { console.log("minuteur refusé", e.statusCode || e.message); if ([404, 410].includes(e.statusCode)) await rpc("dash_srv_drop", { p_id: t.id }); }
+      }
+      return j({ ok: true, timers: sent });
+    }
     const rows = await rpc("dash_srv_list");
     if (req.headers.get("x-cron-key") === conf.cron_key) {
       const res = [];

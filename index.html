@@ -659,7 +659,7 @@ html #lkf,[data-style] #lkf{background:none!important;border:0!important;color:v
  <section class="card" id="pomo" data-tab="focus"><h2>Pomodoro</h2>
   <div class="tabs" id="modes"></div>
   <div class="time" id="tm">25:00</div><div class="bar"><i id="pb"></i></div>
-  <div class="ctl"><button class="pri" id="ps">Démarrer</button><button id="pr">Réinitialiser</button></div>
+  <div class="ctl"><button class="pri" id="ps">Démarrer</button><button id="pr">Réinitialiser</button><button id="ppip" hidden aria-label="Mini-fenêtre flottante">📌 Mini-fenêtre</button></div>
   <div class="hint" style="text-align:center" id="pc"></div><div id="pfo"></div></section>
 
  <section class="card" id="wcard" data-tab="outils"><h2 id="wtt">Météo</h2><div class="wx" id="wx"></div><div class="hint" id="wh"></div><button class="pri" id="wb" style="margin-top:8px">Prévisions en direct</button></section>
@@ -825,13 +825,49 @@ var _ac=null;function getAC(){try{_ac=_ac||new (window.AudioContext||window.webk
 ['pointerdown','touchend','keydown'].forEach(ev=>document.addEventListener(ev,()=>{const a=getAC();if(a&&!window._acu){try{const b=a.createBuffer(1,1,22050),s=a.createBufferSource();s.buffer=b;s.connect(a.destination);s.start(0);window._acu=1}catch(e){}}},{passive:true}));
 function tone(f,t0,d,v){const a=getAC();if(!a)return;const o=a.createOscillator(),g=a.createGain();o.frequency.value=f;g.gain.setValueAtTime(0,a.currentTime+t0);g.gain.linearRampToValueAtTime(v||.25,a.currentTime+t0+.02);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+t0+d);o.connect(g);g.connect(a.destination);o.start(a.currentTime+t0);o.stop(a.currentTime+t0+d+.05)}
 function beep(){try{tone(660,0,.35);tone(880,.4,.35);tone(990,.8,.6)}catch(e){}}
-function stop(){clearInterval(tick);tick=null;try{wakeOff()}catch(e){}}
+function stop(){clearInterval(tick);tick=null;try{wakeOff();pomoOff()}catch(e){}}
 function loop(){
   left=Math.max(0,Math.round((end-Date.now())/1000));
   if(left===0){stop();beep();ntf('pomo');if(mode===0){S.pomo++;S.pday=new Date().toDateString();S.flog=S.flog||{};S.flog[today()]=(S.flog[today()]||0)+M[0][1];const fpj=S.pfocus&&fp(S.pfocus);if(fpj){fpj.min=(fpj.min||0)+M[0][1];toast('⏱ '+fpj.t,'+'+M[0][1]+' min de focus sur ce projet.')}save();if(window.rK)rK()}left=M[mode][1]*60}
   rP();
 }
-$('ps').onclick=()=>{if(tick){stop();rP()}else{end=Date.now()+left*1000;tick=setInterval(loop,500);loop();getAC();wakeOn()}};
+$('ps').onclick=()=>{if(tick){stop();rP()}else{end=Date.now()+left*1000;tick=setInterval(loop,500);loop();getAC();wakeOn();pomoOn()}};
+/* minuteur hors de l’appli : mini-fenêtre flottante, notification « en cours », alerte du serveur à la fin */
+var _pv=null,_pcv=null,_pipT=0;
+const PIPOK=(()=>{try{const v=document.createElement('video');return !!(document.pictureInPictureEnabled||(v.webkitSupportsPresentationMode&&typeof v.webkitSetPresentationMode==='function'))&&!!HTMLCanvasElement.prototype.captureStream}catch(e){return false}})();
+const endHM=()=>new Date(end).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+function drawPip(){if(!_pcv)return;const c=_pcv.getContext('2d'),W=_pcv.width,H=_pcv.height,cs=getComputedStyle(document.body),ac=(cs.getPropertyValue('--ac')||'#8a5a35').trim()||'#8a5a35';
+  const total=M[mode][1]*60,pc=Math.min(1,1-left/total);
+  c.fillStyle='#1d1916';c.fillRect(0,0,W,H);
+  c.fillStyle=ac;c.globalAlpha=.25;c.fillRect(0,0,W*pc,H);c.globalAlpha=1;
+  c.fillStyle='#d9cbbd';c.font='600 22px Inter,system-ui,sans-serif';c.textBaseline='top';
+  c.fillText((mode===0?'⏱ Focus':'☕ '+M[mode][0])+(tick?'':' · en pause'),24,20);
+  c.fillStyle='#fff';c.font='700 92px Inter,system-ui,sans-serif';c.textBaseline='middle';c.fillText(fmt(left),22,H/2+6);
+  c.fillStyle='#d9cbbd';c.font='500 22px Inter,system-ui,sans-serif';c.textBaseline='bottom';
+  let sub=tick?'Fin à '+endHM():'Reprends dans le Dashboard';try{const f=mode===0&&S.pfocus&&fp(S.pfocus);if(f)sub+=' · '+f.t}catch(e){}
+  c.fillText(sub.length>34?sub.slice(0,33)+'…':sub,24,H-22);
+  c.fillStyle=ac;c.fillRect(0,H-8,W*pc,8)}
+function pipEl(){if(_pv)return _pv;_pcv=document.createElement('canvas');_pcv.width=480;_pcv.height=270;drawPip();
+  _pv=document.createElement('video');_pv.muted=true;_pv.playsInline=true;_pv.setAttribute('playsinline','');_pv.setAttribute('muted','');_pv.setAttribute('autopictureinpicture','');_pv.autoPictureInPicture=true;
+  _pv.srcObject=_pcv.captureStream(4);_pv.style.cssText='position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:.01;pointer-events:none;z-index:-1';document.body.appendChild(_pv);
+  _pv.addEventListener('leavepictureinpicture',()=>{if(!tick)clearInterval(_pipT)});return _pv}
+async function pipOpen(){try{const v=pipEl();drawPip();clearInterval(_pipT);_pipT=setInterval(()=>{if(tick)left=Math.max(0,Math.round((end-Date.now())/1000));drawPip()},500);await v.play();
+  if(v.requestPictureInPicture&&document.pictureInPictureEnabled){if(document.pictureInPictureElement!==v)await v.requestPictureInPicture()}
+  else if(v.webkitSetPresentationMode)v.webkitSetPresentationMode('picture-in-picture')}catch(e){toast('Mini-fenêtre','Pas disponible sur cet appareil.')}}
+async function pipClose(){try{if(document.pictureInPictureElement)await document.exitPictureInPicture();else if(_pv&&_pv.webkitPresentationMode==='picture-in-picture')_pv.webkitSetPresentationMode('inline')}catch(e){}}
+if(PIPOK){$('ppip').hidden=false;$('ppip').onclick=()=>{if(document.pictureInPictureElement||(_pv&&_pv.webkitPresentationMode==='picture-in-picture'))pipClose();else pipOpen()}}
+async function swReg(){try{return navigator.serviceWorker&&await navigator.serviceWorker.getRegistration()}catch(e){return null}}
+async function liveOff(){const r=await swReg();if(r&&r.getNotifications)(await r.getNotifications({tag:'pomo-live'})).forEach(n=>n.close())}
+function pomoOn(){
+  if(PIPOK){const v=pipEl();clearInterval(_pipT);_pipT=setInterval(()=>{if(tick)left=Math.max(0,Math.round((end-Date.now())/1000));drawPip()},500);v.play().catch(()=>{})}
+  if(srvOn()){const t=mode===0?'✅ Pomodoro terminé':'☕ Pause terminée',b=mode===0?'Bravo ! Prends une pause de '+M[1][1]+' minutes.':'On s’y remet ? Lance un nouveau focus.';
+    sbRpc('dash_timer_set',{p_id:pid(),p_end:new Date(end).toISOString(),p_title:t,p_body:b}).catch(()=>{})}}
+function pomoOff(){clearInterval(_pipT);drawPip();liveOff();if(srvOn())sbRpc('dash_timer_del',{p_id:pid()}).catch(()=>{})}
+document.addEventListener('visibilitychange',async()=>{
+  if(!tick)return;
+  if(document.hidden){const r=await swReg();if(r&&window.Notification&&Notification.permission==='granted'){let f='';try{const x=mode===0&&S.pfocus&&fp(S.pfocus);if(x)f=' · '+x.t}catch(e){}
+    r.showNotification(mode===0?'⏱ Focus en cours':'☕ Pause en cours',{body:'Fin à '+endHM()+f+(srvOn()?' · je te préviens à la fin':''),tag:'pomo-live',silent:true,renotify:false,icon:'icon-192.png',badge:'favicon-64.png',data:{url:'./#focus'}}).catch(()=>{})}}
+  else liveOff()});
 /* écran allumé pendant le Pomodoro */
 var _wl=null,_nsv=null;
 async function wakeOn(){if(!tick)return;try{if('wakeLock' in navigator){if(!_wl||_wl.released){_wl=await navigator.wakeLock.request('screen');_wl.addEventListener('release',()=>{_wl=null})}return}}catch(e){}
