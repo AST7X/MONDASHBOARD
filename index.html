@@ -713,7 +713,7 @@ html #lkf,[data-style] #lkf{background:none!important;border:0!important;color:v
  <section class="card" id="rcard" data-tab="outils"><h2>Réglages</h2><div class="rg"><div id="sw"></div><select id="bg" aria-label="Fond 3D"><option value="0">Formes</option><option value="1">Vagues</option><option value="2">Galaxie</option><option value="3">Grille</option></select><button id="ik">Style</button><button id="fc">◎ Focus</button><button id="theme" aria-label="Changer de thème">◐ Thème</button></div></section>
 
  <section class="card" id="nfcard" data-tab="outils"><h2>Notifications</h2><div class="ntr"><button class="pri" id="nfon">Activer</button><button id="nftest">Tester</button></div><label class="nl"><input type="checkbox" id="nfp"> Fin du Pomodoro</label><label class="nl"><input type="checkbox" id="nfh"> Habitudes à cocher <input type="time" id="nfht"></label><label class="nl"><input type="checkbox" id="nfm"> Programme du jour <input type="time" id="nfmt"></label><label class="nl"><input type="checkbox" id="nfd"> Rappels de projets (avant l’échéance)</label><label class="nl"><input type="checkbox" id="nfmd"> Nouvelles publications de mes médias</label><label class="nl"><input type="checkbox" id="nfmm"> Résumé des médias le matin</label><label class="nl"><input type="checkbox" id="nfwk"> Bilan du dimanche (18 h)</label>
-<div class="czh3" style="margin-top:12px">Même appli fermée (comme Snapchat)</div><div class="row"><button class="pri" id="psa">Activer sur cet appareil</button><button id="psx" hidden>Désactiver</button></div><div class="hint" id="psst"></div><div class="hint" id="nfst"></div></section>
+<div class="czh3" style="margin-top:12px">Même appli fermée (comme Snapchat)</div><div class="row"><button class="pri" id="psa">Activer sur cet appareil</button><button id="pst2" hidden>Tester appli fermée</button><button id="psx" hidden>Désactiver</button></div><div class="hint" id="psst"></div><div class="hint" id="nfst"></div></section>
 
  <section class="card" id="dcard" data-tab="perso"><h2>Données</h2><div class="row"><button id="ex">Exporter</button><button id="im">Importer</button></div><input type="file" id="imf" accept=".json,application/json" hidden><div class="hint" id="syn">☁ Synchronisation…</div><div class="hint" id="dm"></div><div class="czh3">Sauvegardes automatiques</div><div id="bkl"></div><div id="sync"></div></section>
 
@@ -1711,6 +1711,7 @@ async function checkMedia(force){
   await Promise.all(list.map(async m=>{try{const items=await fetchFeed(m.f),seen=new Set(S.mseen[m.id]||[]);const nw=S.mseen[m.id]?items.filter(x=>!seen.has(x.k)):[];S.mseen[m.id]=[...new Set(items.map(x=>x.k).concat(S.mseen[m.id]||[]))].slice(0,40);if(nw.length){addMF(m,nw,false);nw.forEach(x=>fresh.push([m,x]))}}catch(e){}}));
   mChecking=false;save();rMed();rNh();syncSW();
   const n=S.nt||{};if(!fresh.length||n.md===0)return;
+  if(srvOn()){toast('📺 '+fresh.length+' nouveauté'+(fresh.length>1?'s':''),[...new Set(fresh.map(([m])=>m.n))].slice(0,4).join(', '));return}
   if(fresh.length<=3)fresh.forEach(([m,x])=>notify((/youtube/.test(m.f)?'Nouvelle vidéo · ':'Nouvel article · ')+m.n,x.t,'md'));
   else notify(fresh.length+' nouvelles publications',[...new Set(fresh.map(([m])=>m.n))].slice(0,4).join(', '),'md');
 }
@@ -1743,7 +1744,7 @@ function psCfg(){const n=S.nt||{},t0=today(),ev={};for(let i=0;i<14;i++){const k
     ev,td:S.todos.filter(t=>!t.x&&(!t.r||!t.nx||t.nx<=t0)).length}}
 let psT=0;function psQueue(){if(!srvOn())return;clearTimeout(psT);psT=setTimeout(psSend,2500)}
 async function psSend(){if(!srvOn()||!navigator.onLine)return;const c=psCfg(),sig=JSON.stringify(c);if(sig===LS.g('dash:psig'))return;try{await sbRpc('dash_push_set',{p_id:pid(),p_sub:null,p_cfg:c});LS.s('dash:psig',sig)}catch(e){}}
-function rPs(){const on=srvOn();$('psa').textContent=on?'Réactiver':'Activer sur cet appareil';$('psx').hidden=!on;
+function rPs(){const on=srvOn();$('psa').textContent=on?'Réactiver':'Activer sur cet appareil';$('psx').hidden=!on;$('pst2').hidden=!on;
   const ios=/iPhone|iPad|iPod/.test(navigator.userAgent);let t;
   if(!('PushManager' in window)||!('serviceWorker' in navigator))t=ios&&!SA()?'Sur iPhone : ajoute d’abord le Dashboard à l’écran d’accueil (Partager › Sur l’écran d’accueil), puis ouvre-le depuis l’icône et reviens ici.':'Cet appareil ou ce navigateur ne permet pas les notifications appli fermée.';
   else if(LS.g('dash:pon')==='1'&&!on)t='⚠️ Les notifications ont été bloquées dans les réglages du téléphone. Réautorise-les puis appuie sur « Réactiver ».';
@@ -1767,6 +1768,7 @@ async function psReg(silent){const b=$('psa');try{
 b.disabled=false;rPs()}
 /* inscription automatique si les notifications sont déjà autorisées */
 setTimeout(()=>{try{if(LS.g('dash:pon')!=='1'&&S.nt&&S.nt.on&&window.Notification&&Notification.permission==='granted'&&'PushManager' in window&&navigator.onLine)psReg(true)}catch(e){}},3000);
+$('pst2').onclick=async()=>{try{await sbRpc('dash_timer_set',{p_id:pid(),p_end:new Date(Date.now()+20000).toISOString(),p_title:'🔔 Test réussi',p_body:'Les notifications arrivent bien appli fermée.'});toast('Ferme l’appli maintenant','Verrouille ton téléphone : la notification arrive dans 20 secondes.')}catch(e){toast('Test impossible','Appuie d’abord sur « Réactiver ».')}};
 $('psx').onclick=async()=>{if(!confirm('Ne plus recevoir les notifications appli fermée sur cet appareil ?'))return;try{await sbRpc('dash_push_del',{p_id:pid()});const reg=await navigator.serviceWorker.getRegistration();const sub=reg&&await reg.pushManager.getSubscription();if(sub)await sub.unsubscribe()}catch(e){}LS.s('dash:pon','0');LS.s('dash:psig','');rPs();toast('Notifications','Désactivées sur cet appareil.')};
 rPs();setInterval(rPs,60000);setTimeout(psSend,4000);
 

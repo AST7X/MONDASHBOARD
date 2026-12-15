@@ -94,7 +94,7 @@ async function handle(row: any, manual: boolean) {
   // 3. Envoi
   let sent = 0, gone = false;
   for (const n of out) {
-    try { await webpush.sendNotification(row.sub, JSON.stringify(n), { TTL: 86400, urgency: "normal" }); sent++; }
+    try { await webpush.sendNotification(row.sub, JSON.stringify(n), { TTL: 86400, urgency: "high" }); sent++; }
     catch (e: any) { console.log("envoi refusé", e.statusCode || e.message); if ([404, 410].includes(e.statusCode)) { gone = true; break; } }
   }
   if (gone) await rpc("dash_srv_drop", { p_id: row.id });
