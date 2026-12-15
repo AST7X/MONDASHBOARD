@@ -249,6 +249,25 @@ button:active{transform:perspective(320px) translateY(2px) rotateX(-5deg) scale(
 .hd{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
 .card .hc{min-width:0;min-height:0;padding:0;aspect-ratio:1;border-radius:8px;font-size:11px;letter-spacing:0}
 .card .hc.on{background:var(--ac);border-color:var(--ac);color:#fff}
+html .hc,[data-style] .hc{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:2px 0!important;border-radius:10px!important;font:600 13px Inter,system-ui,sans-serif!important;letter-spacing:0!important;text-transform:none!important;box-shadow:none!important;height:auto!important;min-height:40px!important}
+.hc small{font-size:9px;font-weight:500;opacity:.7}
+html .hc.on,[data-style] .hc.on{background:#2f8f5b!important;border-color:#2f8f5b!important;color:#fff!important}
+html .hc.no,[data-style] .hc.no{background:color-mix(in srgb,#c0392b 14%,transparent)!important;border-color:color-mix(in srgb,#c0392b 45%,transparent)!important;color:#b03a2e!important}
+html .hc.td,[data-style] .hc.td{outline:2px solid var(--ac);outline-offset:1px}
+.hc:disabled{opacity:.35}
+.hn em+em{background:var(--panel2);border-radius:99px;padding:1px 8px}
+.hb.met .hn em+em{background:#2f8f5b;color:#fff}
+.htd{display:flex;align-items:center;gap:6px;margin:2px 0 8px}.htd span{flex:1;font-size:12px;color:var(--mu)}
+html .htd button,[data-style] .htd button{padding:6px 12px!important;border-radius:99px!important;font:600 12px Inter,system-ui,sans-serif!important;letter-spacing:0!important;text-transform:none!important;box-shadow:none!important;height:auto!important;min-height:0!important}
+html .htd .hy.on,[data-style] .htd .hy.on{background:#2f8f5b!important;border-color:#2f8f5b!important;color:#fff!important}
+html .htd .hx.on,[data-style] .htd .hx.on{background:#b03a2e!important;border-color:#b03a2e!important;color:#fff!important}
+.hgo{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px;font-size:12px;color:var(--mu)}.hgo select{font-size:12px;padding:3px 6px;width:auto}
+.hwn{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}.hwn b{font-size:13px}
+.hrep{border:1px solid var(--bd);border-radius:14px;padding:12px;margin-bottom:12px;background:var(--panel2)}
+.hrep.mon{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 10%,var(--panel2));animation:offin .5s cubic-bezier(.2,.8,.2,1)}
+.hrh{display:flex;align-items:center;gap:8px}.hrh b{flex:1;font-size:14px}.hrh span{font-size:11px;color:var(--mu)}
+.hrs{margin:6px 0 8px;font-size:13px}.hrs strong{font-size:22px}
+.hrl{display:flex;align-items:center;gap:8px;font-size:13px;padding:3px 0}.hrl i{font-style:normal;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;color:#fff;background:#2f8f5b}.hrl.ko i{background:#b03a2e}.hrl span{flex:1}.hrl em{font-style:normal;color:var(--mu);font-size:12px}
 .ch{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}.ch b{text-transform:capitalize;font-weight:600}
 .cg{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}.cg em{font-style:normal;text-align:center;font-size:11px;color:var(--mu)}
 .card .cd{min-width:0;min-height:0;padding:0;aspect-ratio:1;border-radius:8px;font-size:12px;letter-spacing:0}
@@ -947,13 +966,39 @@ $('kan').onkeydown=e=>{
 $('kan').onchange=e=>{const d=e.target.dataset;if(!d.fld||!fp(d.p))return;fp(d.p)[d.fld]=e.target.value;save();rK()};
 
 /* habitudes */
-function streak(h){let n=0,d=new Date();if(!h.d[iso(d)])d.setDate(d.getDate()-1);while(h.d[iso(d)]){n++;d.setDate(d.getDate()-1)}return n}
+const HOK=(h,k)=>h.d[k]===1||h.d[k]===true,HNO=(h,k)=>h.d[k]===-1;
+function streak(h){let n=0,d=new Date();if(!HOK(h,iso(d)))d.setDate(d.getDate()-1);while(HOK(h,iso(d))){n++;d.setDate(d.getDate()-1)}return n}
+function best(h){let b=0,c=0;Object.keys(h.d).sort().forEach((k,i,a)=>{if(!HOK(h,k)){c=0;return}const prev=i&&a[i-1];c=(prev&&HOK(h,prev)&&dAdd(prev,1)===k)?c+1:1;b=Math.max(b,c)});return b}
+function monOf(d){d=new Date(d);d.setHours(12);d.setDate(d.getDate()-((d.getDay()+6)%7));return iso(d)}
+function habWeek(h,mon){const days=[...Array(7)].map((_,i)=>dAdd(mon,i)),ok=days.filter(k=>HOK(h,k)).length,no=days.filter(k=>HNO(h,k)).length,g=+h.g||7;return {ok,no,g,met:ok>=g,days}}
+function habReport(mon){const L=S.hab.filter(h=>!h.c||h.c<=dAdd(mon,6)).map(h=>({h,...habWeek(h,mon)}));return {mon,L,met:L.filter(x=>x.met).length}}
+var habWk=0;
 function rH(){
-  const days=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);return d});
-  $('hab').innerHTML=S.hab.length?S.hab.map(h=>`<div class="hb"><div class="hn"><span>${esc(h.n)}</span><em>🔥 ${streak(h)}</em><button class="ic" data-hd="${h.id}" aria-label="Supprimer">×</button></div><div class="hd">${days.map(d=>`<button class="hc${h.d[iso(d)]?' on':''}" data-h="${h.id}" data-day="${iso(d)}" title="${fmtD(iso(d))}">${'DLMMJVS'[d.getDay()]}</button>`).join('')}</div></div>`).join(''):'<div class="empty">Ajoute une habitude à suivre chaque jour.</div>';
+  const t0=today(),mon=dAdd(monOf(new Date()),habWk*7),days=[...Array(7)].map((_,i)=>dAdd(mon,i)),lw=habReport(dAdd(monOf(new Date()),-7)),isMon=new Date().getDay()===1;
+  const todoN=S.hab.filter(h=>h.d[t0]===undefined).length;
+  let html='';
+  if(S.hab.length&&lw.L.length&&(isMon||habWk<0||(()=>{try{return localStorage.getItem('dash:hrep')}catch(e){return null}})()!==lw.mon)){const pc=Math.round(lw.met/lw.L.length*100);
+    html+=`<div class="hrep${isMon?' mon':''}"><div class="hrh"><b>${isMon?'📊 Bilan de lundi':'📊 Semaine dernière'}</b><span>${fmtD(lw.mon)} – ${fmtD(dAdd(lw.mon,6))}</span>${!isMon?'<button class="ic" data-hrx aria-label="Masquer">×</button>':''}</div>
+    <div class="hrs"><strong>${lw.met}/${lw.L.length}</strong> habitude${lw.L.length>1?'s':''} respectée${lw.met>1?'s':''} ${pc===100?'🏆':pc>=50?'👍':'💪'}</div>
+    ${lw.L.map(x=>`<div class="hrl ${x.met?'ok':'ko'}"><i>${x.met?'✓':'✗'}</i><span>${esc(x.h.n)}</span><em>${x.ok}/${x.g} j</em></div>`).join('')}
+    <div class="hint" style="margin:6px 0 0">${pc===100?'Semaine parfaite, bravo !':pc>=50?'Bonne semaine, continue comme ça.':'Nouvelle semaine, nouveau départ : vise un petit progrès.'}</div></div>`}
+  if(S.hab.length)html+=`<div class="hwn"><button class="ic" data-hw="-1" aria-label="Semaine précédente">‹</button><b>${habWk===0?'Cette semaine':habWk===-1?'Semaine dernière':'Semaine du '+fmtD(mon)}</b><button class="ic" data-hw="1" aria-label="Semaine suivante" ${habWk>=0?'disabled':''}>›</button></div>`
+    +(habWk===0&&todoN?`<div class="hint" style="margin:0 0 8px">Aujourd’hui : ${todoN} habitude${todoN>1?'s':''} sans réponse.</div>`:'');
+  html+=S.hab.length?S.hab.map(h=>{const w=habWeek(h,mon),st=h.d[t0];return `<div class="hb${w.met?' met':''}"><div class="hn"><span>${esc(h.n)}</span><em title="Série actuelle">🔥 ${streak(h)}</em><em title="Cette semaine">${w.ok}/${w.g}</em><button class="ic" data-hd="${h.id}" aria-label="Supprimer">×</button></div>
+    ${habWk===0?`<div class="htd"><span>Aujourd’hui</span><button class="hy${st===1||st===true?' on':''}" data-hy="${h.id}">✓ Fait</button><button class="hx${st===-1?' on':''}" data-hx="${h.id}">✗ Pas fait</button></div>`:''}
+    <div class="hd">${days.map(k=>{const v=HOK(h,k)?'on':HNO(h,k)?'no':'',fut=k>t0;return `<button class="hc ${v}${k===t0?' td':''}" data-h="${h.id}" data-day="${k}" ${fut?'disabled':''} title="${fmtD(k)}" aria-label="${fmtD(k)} : ${v==='on'?'fait':v==='no'?'pas fait':'sans réponse'}"><small>${'DLMMJVS'[new Date(k+'T12:00').getDay()]}</small>${v==='on'?'✓':v==='no'?'✗':new Date(k+'T12:00').getDate()}</button>`}).join('')}</div>
+    <div class="hgo"><label>Objectif <select data-hg="${h.id}">${[1,2,3,4,5,6,7].map(n=>`<option value="${n}"${(+h.g||7)===n?' selected':''}>${n===7?'tous les jours':n+' j / semaine'}</option>`).join('')}</select></label><span>Record : ${best(h)} j</span></div></div>`}).join(''):'<div class="empty">Ajoute une habitude à suivre (ex. sport, lecture, boire 2 L d’eau).</div>';
+  $('hab').innerHTML=html;
 }
-$('hab').onclick=e=>{const d=e.target.dataset;if(d.h){const h=S.hab.find(x=>x.id===d.h);if(h.d[d.day])delete h.d[d.day];else h.d[d.day]=1}else if(d.hd){S.hab=S.hab.filter(x=>x.id!==d.hd)}else return;save();rH()};
-const addH=()=>{const v=$('hi').value.trim();if(!v)return;S.hab.push({id:uid(),n:v,d:{}});$('hi').value='';save();rH()};
+$('hab').onclick=e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+  if(d.hw){habWk=Math.min(0,habWk+ +d.hw);rH();return}
+  if('hrx' in d){try{localStorage.setItem('dash:hrep',habReport(dAdd(monOf(new Date()),-7)).mon)}catch(x){}rH();return}
+  if(d.hy||d.hx){const h=S.hab.find(x=>x.id===(d.hy||d.hx)),k=today(),v=d.hy?1:-1;if(h.d[k]===v||(v===1&&h.d[k]===true))delete h.d[k];else{h.d[k]=v;if(v===1){const w=habWeek(h,monOf(new Date()));if(w.ok===w.g)toast('🎯 Objectif de la semaine atteint',h.n);else if(streak(h)>1&&streak(h)%7===0)toast('🔥 '+streak(h)+' jours d’affilée',h.n)}}}
+  else if(d.h){const h=S.hab.find(x=>x.id===d.h),k=d.day,v=h.d[k];if(v===1||v===true)h.d[k]=-1;else if(v===-1)delete h.d[k];else h.d[k]=1}
+  else if(d.hd){const h=S.hab.find(x=>x.id===d.hd);if(!confirm('Supprimer l’habitude « '+h.n+' » et son historique ?'))return;S.hab=S.hab.filter(x=>x.id!==d.hd)}
+  else return;save();rH();try{rBrief()}catch(x){}};
+$('hab').onchange=e=>{const id=e.target.dataset.hg;if(!id)return;const h=S.hab.find(x=>x.id===id);h.g=+e.target.value;save();rH()};
+const addH=()=>{const v=$('hi').value.trim();if(!v)return;S.hab.push({id:uid(),n:v,d:{},g:7,c:today()});$('hi').value='';save();rH()};
 $('ha').onclick=addH;$('hi').onkeydown=e=>{if(e.key==='Enter')addH()};
 rH();
 
@@ -1365,7 +1410,7 @@ function rDash(){
 }
 function rWk(){
   const nh=S.hab.length,days=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);return d});
-  $('wk').innerHTML=days.map(d=>{const c=S.hab.filter(h=>h.d[iso(d)]).length,r=nh?c/nh:0;return `<div><i class="${c?'':'z'}" style="height:${14+r*84}px"></i>${'DLMMJVS'[d.getDay()]}</div>`}).join('');
+  $('wk').innerHTML=days.map(d=>{const c=S.hab.filter(h=>HOK(h,iso(d))).length,r=nh?c/nh:0;return `<div><i class="${c?'':'z'}" style="height:${14+r*84}px"></i>${'DLMMJVS'[d.getDay()]}</div>`}).join('');
 }
 let dto;window.dsch=()=>{clearTimeout(dto);dto=setTimeout(rDash,250)};
 
@@ -1430,7 +1475,7 @@ function liveN(){const key=today(),o=[];
   const ev=S.ev[key]||[];if(ev.length)o.push(['📅',ev.length+' événement'+(ev.length>1?'s':'')+' aujourd’hui',ev.slice(0,2).map(e=>e.t).join(', '),'perso']);
   const mn=(S.mnew||[]).filter(x=>!x.r);if(mn.length)o.push(['📺',mn.length+' nouveauté'+(mn.length>1?'s':'')+' dans tes médias',[...new Set(mn.map(x=>x.mn))].slice(0,2).join(', '),'medias']);
   const op=S.todos.filter(t=>!t.x).length;if(op)o.push(['☑️',op+' tâche'+(op>1?'s':'')+' à faire','','accueil']);
-  const left=S.hab.filter(h=>!h.d[key]);if(left.length)o.push(['✅',left.length+' habitude'+(left.length>1?'s':'')+' à cocher',left.slice(0,2).map(h=>h.n).join(', '),'focus']);
+  const left=S.hab.filter(h=>h.d[key]===undefined);if(left.length)o.push(['✅',left.length+' habitude'+(left.length>1?'s':'')+' à cocher',left.slice(0,2).map(h=>h.n).join(', '),'focus']);
   const cd=(S.cd||[]).filter(c=>c.d>=key).sort((a,b)=>a.d<b.d?-1:1)[0];if(cd){const n=Math.round((new Date(cd.d)-new Date(key))/864e5);if(n<=7)o.push(['⏳',esc(cd.t),n?'dans '+n+' jour'+(n>1?'s':''):'aujourd’hui','focus'])}
   return o}
 function rNh(){
@@ -1455,7 +1500,8 @@ function chkN(){
   const dueP=COLS.flatMap(([k])=>k==='done'?[]:S.proj[k]).filter(p=>p.due&&p.due<=key);
   if(srvOn())return;
   if(n.mt&&hm>=(n.m||'08:00')&&hm<'12:00')once('m',()=>{const ev=(S.ev[key]||[]).map(e=>e.t),op=S.todos.filter(t=>!t.x).length,a=[];if(ev.length)a.push(ev.length+' événement'+(ev.length>1?'s':'')+' : '+ev.slice(0,2).join(', '));a.push(op+' tâche'+(op>1?'s':'')+' à faire');if(dueP.length)a.push(dueP.length+' projet'+(dueP.length>1?'s':'')+' à échéance');const mn=(S.mnew||[]).filter(x=>!x.r).length;if(mn)a.push(mn+' nouveauté'+(mn>1?'s':'')+' dans tes médias');notify('Programme du jour',a.join(' · '),'m')});
-  if(n.hab&&hm>=(n.h||'21:00')){const left=S.hab.filter(h=>!h.d[key]);if(left.length)once('h',()=>notify('Habitudes du jour',left.length+' à cocher : '+left.slice(0,3).map(h=>h.n).join(', '),'h'))}
+  if(n.hab&&S.hab.length&&new Date().getDay()===1&&hm>=(n.m||'08:00'))once('hw',()=>{const r=habReport(dAdd(monOf(new Date()),-7));if(r.L.length)notify('📊 Bilan des habitudes',r.met+'/'+r.L.length+' respectée'+(r.met>1?'s':'')+' la semaine dernière · '+r.L.map(x=>(x.met?'✓ ':'✗ ')+x.h.n).slice(0,4).join(', '),'h')});
+  if(n.hab&&hm>=(n.h||'21:00')){const left=S.hab.filter(h=>h.d[key]===undefined);if(left.length)once('h',()=>notify('Habitudes du jour',left.length+' à cocher : '+left.slice(0,3).map(h=>h.n).join(', '),'h'))}
   if(n.due&&!srvOn()){const op=COLS.flatMap(([k])=>k==='done'?[]:S.proj[k]).filter(p=>p.due&&p.rm!=='n'),dd=p=>dday(p.due),L=a=>a.slice(0,3).map(p=>p.t).join(', ')+(a.length>3?'…':'');
     if(hm>=(n.m||'08:00')){const late=op.filter(p=>dd(p)<0),td=op.filter(p=>dd(p)===0),soon=op.filter(p=>dd(p)>0&&dd(p)===+(p.rm||1));
       if(late.length)once('dl',()=>notify('⚠️ '+late.length+' projet'+(late.length>1?'s':'')+' en retard',L(late),'d'));
@@ -1741,6 +1787,8 @@ function psCfg(){const n=S.nt||{},t0=today(),ev={};for(let i=0;i<14;i++){const k
   return {tz:Intl.DateTimeFormat().resolvedOptions().timeZone||'Europe/Paris',m:n.m||'08:00',h:n.h||'21:00',mt:n.mt?1:0,hab:n.hab&&S.hab.length?1:0,md:n.md===0?0:1,wk:n.wk===0?0:1,pr:n.due?1:0,
     feeds:ensMedia().filter(m=>m.f&&m.nt!==0).map(m=>({n:m.n,f:m.f})),
     proj:COLS.flatMap(([k])=>k==='done'?[]:S.proj[k]).filter(p=>p.due&&p.rm!=='n').map(p=>({t:String(p.t).slice(0,80),due:p.due,rm:p.rm===undefined||p.rm===''?1:+p.rm})).slice(0,60),
+    hbt:S.hab.filter(h=>h.d[t0]===undefined).map(h=>String(h.n).slice(0,40)),hbn:S.hab.length,
+    hbw:(()=>{const r=habReport(dAdd(monOf(new Date()),-7));return {w:r.mon,met:r.met,n:r.L.length,l:r.L.map(x=>({n:String(x.h.n).slice(0,40),ok:x.ok,g:x.g}))}})(),
     ev,td:S.todos.filter(t=>!t.x&&(!t.r||!t.nx||t.nx<=t0)).length}}
 let psT=0;function psQueue(){if(!srvOn())return;clearTimeout(psT);psT=setTimeout(psSend,2500)}
 async function psSend(){if(!srvOn()||!navigator.onLine)return;const c=psCfg(),sig=JSON.stringify(c);if(sig===LS.g('dash:psig'))return;try{await sbRpc('dash_push_set',{p_id:pid(),p_sub:null,p_cfg:c});LS.s('dash:psig',sig)}catch(e){}}
@@ -1891,7 +1939,7 @@ var brMail=null;
 async function brLoadMail(){if(!(gTok()||(window.claude&&window.claude.use)))return;try{const r=await gmailSearch('is:unread newer_than:2d in:inbox',5);brMail=r||[];rBrief()}catch(e){}}
 function rBrief(){const e=$('brief');if(!e)return;const t0=today(),allP=['todo','doing'].flatMap(k=>S.proj[k]);
   const ev=S.ev[t0]||[],late=allP.filter(p=>p.due&&p.due<t0),due=allP.filter(p=>p.due===t0),soon=allP.filter(p=>p.due&&p.due>t0&&p.due<=dAdd(t0,3));
-  const rec=S.todos.filter(t=>t.r&&t.nx<=t0),open=S.todos.filter(t=>!t.r&&!t.x),hab=S.hab.filter(h=>!h.d[t0]),nm=(S.mnew||[]).filter(x=>!x.r);
+  const rec=S.todos.filter(t=>t.r&&t.nx<=t0),open=S.todos.filter(t=>!t.r&&!t.x),hab=S.hab.filter(h=>h.d[t0]===undefined),nm=(S.mnew||[]).filter(x=>!x.r);
   const it=[];
   if(ev.length)it.push(['📅',ev.length+' rendez-vous',ev.map(x=>x.t).join(', '),'perso']);
   if(late.length)it.push(['⚠️',late.length+' projet'+(late.length>1?'s':'')+' en retard',late.map(p=>p.t).join(', '),'projets',1]);
@@ -1918,7 +1966,7 @@ var wkOff=0;
 function wkStats(k){const days=[...Array(7)].map((_,i)=>dAdd(k,i)),end=days[6],t0=today(),past=days.filter(x=>x<=t0);
   const sum=o=>days.reduce((a,x)=>a+((o||{})[x]||0),0);
   const pd=['todo','doing','done'].flatMap(c=>S.proj[c]).concat(S.parch||[]).filter(p=>p.dn&&p.dn.slice(0,10)>=k&&p.dn.slice(0,10)<=end);
-  const hc=S.hab.reduce((a,h)=>a+past.filter(x=>h.d[x]).length,0),ht=S.hab.length*past.length;
+  const hc=S.hab.reduce((a,h)=>a+past.filter(x=>HOK(h,x)).length,0),ht=S.hab.length*past.length;
   const ms=days.map(x=>S.jr[x]&&S.jr[x].m).filter(x=>x!=null&&x!=='');
   const bd=S.bd.filter(x=>x.d>=k&&x.d<=end),g=bd.filter(x=>x.k==='g').reduce((a,x)=>a+(+x.a||0),0),dp=bd.filter(x=>x.k==='d').reduce((a,x)=>a+(+x.a||0),0);
   return {t:sum(S.tlog),f:sum(S.flog),p:pd,h:ht?Math.round(hc/ht*100):null,m:ms.length?ms.reduce((a,x)=>a+ +x,0)/ms.length:null,g,dp,days}}

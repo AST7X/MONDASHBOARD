@@ -87,7 +87,16 @@ async function handle(row: any, manual: boolean) {
     const tm = proj.filter((p: any) => p.d === 1);
     if (tm.length) add("🌙 Demain, à rendre", list(tm.map((p: any) => p.t)), "proj-eve", SITE + "#projets");
   });
-  if (cfg.hab !== 0 && hm >= (cfg.h || "21:00")) once("habits", () => add("✅ Habitudes du jour", "Pense à cocher tes habitudes avant de dormir.", "habits", SITE + "#focus"));
+  if (cfg.hab !== 0 && hm >= (cfg.h || "21:00")) once("habits", () => {
+    const left: string[] = Array.isArray(cfg.hbt) ? cfg.hbt : [];
+    if (Array.isArray(cfg.hbt) && !left.length) return; // tout est déjà coché
+    add("✅ Habitudes du jour", left.length ? `${left.length} sans réponse : ${list(left)}. Fait ou pas fait ?` : "Pense à cocher tes habitudes avant de dormir.", "habits", SITE + "#focus");
+  });
+  if (cfg.hab !== 0 && cfg.hbn && P.weekday === "Mon" && morning) once("habweek", () => {
+    const lastMon = new Date(Date.parse(day + "T12:00:00Z") - 7 * 864e5).toISOString().slice(0, 10), w = cfg.hbw || {};
+    if (w.w === lastMon && w.n) add(`📊 Habitudes : ${w.met}/${w.n} respectée${w.met > 1 ? "s" : ""}`, list((w.l || []).map((x: any) => `${x.ok >= x.g ? "✓" : "✗"} ${x.n} ${x.ok}/${x.g}`), 4) + (w.met === w.n ? " 🏆" : ""), "habweek", SITE + "#focus");
+    else add("📊 Bilan des habitudes", "Ouvre le Dashboard pour voir si tu as respecté tes habitudes la semaine dernière.", "habweek", SITE + "#focus");
+  });
   if (cfg.wk !== 0 && P.weekday === "Sun" && hm >= "18:00") once("week", () => add("📝 Bilan de la semaine", "Prends 5 minutes pour faire le point et fixer tes 3 priorités.", "week", SITE + "#perso"));
   for (const k of Object.keys(st.sent)) if (k.slice(-10) < day) delete st.sent[k];
 
