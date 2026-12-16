@@ -111,9 +111,30 @@ async function handle(row: any, manual: boolean) {
   return { sent, gone, manual };
 }
 
+// Dernières vidéos de chaînes YouTube, pour l'onglet Médias ({ yt: ["UC…"] }).
+async function ytChannel(id: string) {
+  const r = await fetch(`https://www.youtube.com/feeds/videos.xml?channel_id=${id}`, { signal: AbortSignal.timeout(10000), headers: { "user-agent": "Mozilla/5.0 (Dashboard)" } });
+  if (!r.ok) throw new Error("HTTP " + r.status);
+  const d = xml.parse(await r.text()).feed || {};
+  return {
+    n: txt(d.title),
+    v: arr(d.entry).slice(0, 8).map((e: any) => {
+      const g = e["media:group"] || {}, vid = txt(e["yt:videoId"]);
+      return { id: vid, t: txt(e.title), d: txt(e.published), i: `https://i.ytimg.com/vi/${vid}/mqdefault.jpg`, vu: +(g["media:community"]?.["media:statistics"]?.["@views"] || 0), sh: /\/shorts\//.test(JSON.stringify(e.link || "")) };
+    }),
+  };
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: cors });
   try {
+    const body = await req.clone().json().catch(() => ({}));
+    if (Array.isArray(body.yt)) {
+      const ids = [...new Set(body.yt.filter((x: unknown) => typeof x === "string" && /^UC[\w-]{22}$/.test(x as string)))].slice(0, 12) as string[];
+      const out: Record<string, unknown> = {};
+      await Promise.all(ids.map(async (id) => { try { out[id] = await ytChannel(id); } catch (e) { out[id] = { err: String(e) }; } }));
+      return j({ ok: true, ch: out });
+    }
     let conf = await rpc("dash_srv_cfg");
     if (!conf.vapid_pub) {
       const k = webpush.generateVAPIDKeys();
@@ -122,7 +143,6 @@ Deno.serve(async (req) => {
       conf = await rpc("dash_srv_cfg");
     }
     webpush.setVapidDetails(SITE, conf.vapid_pub, conf.vapid_priv);
-    const body = await req.json().catch(() => ({}));
     if (req.headers.get("x-cron-key") === conf.cron_key && body.timers) {
       const due = await rpc("dash_srv_timers");
       let sent = 0;
