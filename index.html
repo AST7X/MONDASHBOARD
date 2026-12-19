@@ -616,6 +616,29 @@ html .shs button.on,[data-style] .shs button.on{background:var(--panel)!importan
 #psh textarea{min-height:110px}
 .sha{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.sha .dng{color:#e5484d!important;border-color:color-mix(in srgb,#e5484d 50%,transparent)!important}
 #pfo{display:flex;justify-content:center;margin-top:8px}#pfo span{display:inline-flex;align-items:center;gap:6px;background:var(--ac2);color:var(--ac);border-radius:99px;padding:5px 6px 5px 12px;font-size:12.5px;font-weight:600}#pfo button{padding:0 6px!important;background:none!important;border:0!important;box-shadow:none!important;color:inherit!important;font-size:15px!important}
+.chq{display:inline-grid;place-items:center;width:20px;height:20px;margin-left:8px;vertical-align:middle;border-radius:50%;border:1px solid var(--bd);background:var(--panel2);color:var(--mu);font:700 11px Inter,sans-serif;cursor:pointer;padding:0;line-height:1;transition:background .2s,color .2s}
+html .chq,[data-style] .chq{width:20px!important;height:20px!important;min-width:0!important;min-height:0!important;padding:0!important;border-radius:50%!important;font:700 11px Inter,sans-serif!important;letter-spacing:0!important;text-transform:none!important;box-shadow:none!important;transform:none!important}
+html .chq.on,html .chq:hover,[data-style] .chq.on{background:var(--ac)!important;color:#fff!important;border-color:var(--ac)!important}
+.chq.abs{position:absolute;top:12px;right:12px;z-index:3}
+.chelp{display:flex;gap:10px;align-items:flex-start;margin:0 0 12px;padding:10px 12px;border-radius:12px;background:var(--ac2);color:var(--tx);font-size:13px;line-height:1.45;animation:nin .3s cubic-bezier(.2,.8,.2,1);text-transform:none;letter-spacing:0;font-weight:400}
+.chelp p{margin:0;flex:1}.chelp span{font-size:16px}
+html .chelp button,[data-style] .chelp button{flex:none;font-size:11px!important;padding:4px 10px!important;min-height:0!important}
+#guide{position:fixed;inset:0;z-index:300;display:none}#guide.on{display:block}
+.gdb{position:absolute;inset:0;background:rgba(0,0,0,.45);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);animation:fdin .25s}
+.gdp{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,calc(100vw - 24px));max-height:calc(100vh - 40px);overflow:auto;background:var(--panel);color:var(--tx);border:1px solid var(--bd);border-radius:20px;padding:18px;box-shadow:0 30px 80px -20px rgba(0,0,0,.5);animation:gdin .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes gdin{from{opacity:0;transform:translate(-50%,-46%) scale(.97)}}@keyframes fdin{from{opacity:0}}
+.gdh{display:flex;justify-content:space-between;align-items:center;gap:10px}.gdh b{font-size:18px}
+.gds{color:var(--mu);font-size:13px;margin:4px 0 12px}
+.gdl{display:grid;gap:6px}
+html .gdl button,[data-style] .gdl button{display:flex!important;gap:12px;align-items:center!important;justify-content:flex-start!important;text-align:left;width:100%;padding:10px 12px!important;border:1px solid var(--bd)!important;border-radius:12px!important;background:var(--panel2)!important;color:var(--tx)!important;font:400 12.5px Inter,sans-serif!important;text-transform:none!important;letter-spacing:0!important;box-shadow:none!important;height:auto!important;min-height:0!important}
+html .gdl button:hover{border-color:var(--ac)!important}
+.gdl i{font-style:normal;font-size:22px;flex:none}.gdl span{color:var(--mu);line-height:1.35}.gdl b{display:block;color:var(--tx);font-size:14px}
+.gdt{margin:14px 0;font-size:13px}.gdt ul{margin:6px 0 0;padding-left:18px;color:var(--mu);line-height:1.6}.gdt li b{color:var(--tx)}
+#tourm{position:fixed;z-index:310;pointer-events:none;box-shadow:0 0 0 9999px rgba(0,0,0,.55);border:2px solid var(--ac);transition:all .35s cubic-bezier(.2,.8,.2,1);opacity:0}#tourm.on{opacity:1}#tourm.none{border:0}
+#tourb{position:fixed;z-index:311;background:var(--panel);color:var(--tx);border:1px solid var(--bd);border-radius:16px;padding:14px;box-shadow:0 20px 60px -15px rgba(0,0,0,.5);opacity:0;transition:opacity .25s,top .35s,left .35s}#tourb.on{opacity:1}
+#tourb b{font-size:15px}#tourb p{margin:6px 0 12px;font-size:13px;line-height:1.45;color:var(--mu)}
+.tbf{display:flex;align-items:center;gap:6px}.tbf span{flex:1;font-size:11px;color:var(--mu)}
+html .tbf button,[data-style] .tbf button{font-size:12px!important;padding:6px 12px!important;min-height:0!important}
 .knx{display:flex;align-items:center;gap:8px;margin-top:8px;padding:6px 8px;border-radius:10px;background:color-mix(in srgb,var(--ac) 8%,transparent);font-size:12.5px;min-width:0}
 .knx span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.knx em{font-style:normal;display:block;font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--ac);font-weight:700}
 html .knx button,[data-style] .knx button{flex:0 0 24px;width:24px!important;min-width:0!important;max-width:24px!important;height:24px!important;min-height:0!important;padding:0!important;border-radius:50%!important;border:2px solid var(--ac)!important;background:transparent!important;color:var(--ac)!important;font-size:0!important}
@@ -704,7 +727,7 @@ html #lkf,[data-style] #lkf{background:none!important;border:0!important;color:v
 <aside id="side" aria-label="Navigation">
  <div class="logo"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--ac)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--ac) 50%,#000)"/></linearGradient></defs><rect x="4" y="4" width="112" height="112" rx="28" fill="url(#lg2)"/><rect x="24" y="24" width="32" height="32" rx="9" fill="#fff" opacity=".95"/><rect x="64" y="24" width="32" height="20" rx="7" fill="#fff" opacity=".6"/><rect x="24" y="64" width="32" height="32" rx="9" fill="#fff" opacity=".6"/><rect x="64" y="52" width="32" height="44" rx="9" fill="#fff" opacity=".95"/></svg><span id="lgt">Dashboard</span></div>
  <div class="nvl">Menu</div>
- <button class="nv" data-go="accueil"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span>Accueil</span></button><button class="nv" data-go="projets"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/></svg><span>Projets</span></button><button class="nv" data-go="focus"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 1.5M9.5 2.5h5"/></svg><span>Focus</span></button><button class="nv" data-go="analyse"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg><span>Analyse</span></button><button class="nv" data-go="medias"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3.5"/><path d="m10.5 9.5 4 2.5-4 2.5z"/></svg><span>Médias</span></button><button class="nv" data-go="outils"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/></svg><span>Outils</span></button><button class="nv" data-go="perso"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg><span>Perso</span></button>
+ <button class="nv" data-go="accueil"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span>Accueil</span></button><button class="nv" data-go="projets"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/></svg><span>Projets</span></button><button class="nv" data-go="focus"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 1.5M9.5 2.5h5"/></svg><span>Focus</span></button><button class="nv" data-go="analyse"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg><span>Argent</span></button><button class="nv" data-go="medias"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3.5"/><path d="m10.5 9.5 4 2.5-4 2.5z"/></svg><span>Médias</span></button><button class="nv" data-go="outils"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/></svg><span>Outils</span></button><button class="nv" data-go="perso"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg><span>Perso</span></button>
  <div class="nvl">Général</div>
  <button class="nv" id="sb-n"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17v-6a6 6 0 1 1 12 0v6l1.5 2h-15z"/><path d="M10 21h4"/></svg><span>Notifications</span></button>
  <button class="nv" id="sb-f"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Mode zen</span></button>
@@ -716,7 +739,7 @@ html #lkf,[data-style] #lkf{background:none!important;border:0!important;color:v
  <div class="hl"><button class="av" id="av" aria-label="Changer la photo de profil"></button><div><h1 id="hello">Bonjour</h1><div class="sub" id="date"></div><div class="sub" id="quote" style="text-transform:none;font-style:italic"></div></div></div><input type="file" id="avf" accept="image/*" hidden>
  <div class="top"><div class="sbox"><input id="gs" type="search" placeholder="Rechercher…" autocomplete="off" aria-label="Rechercher"><div id="gsr"></div></div><button class="ibtn" id="bell" aria-label="Notifications"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17v-6a6 6 0 1 1 12 0v6l1.5 2h-15z"/><path d="M10 21h4"/></svg><i id="bdg"></i></button><div id="npbk"></div><div id="npn" role="dialog" aria-label="Centre de notifications"><div class="nph"><b>Notifications</b><div class="row"><button id="npr">Tout lu</button><button id="npx">Effacer</button></div></div><div class="nlist" id="npl"></div></div></div>
 </header>
-<div class="phead"><div><div class="pt" id="pt"></div><p id="psub"></p></div><div class="pact"><button id="orgb" aria-pressed="false">✎ Organiser</button><button class="pri" id="pnb">+ Nouveau projet</button><button id="pim">Importer</button></div></div>
+<div class="phead"><div><div class="pt" id="pt"></div><p id="psub"></p></div><div class="pact"><button id="helpb" aria-label="Guide de l’appli">📖 Guide</button><button id="orgb" aria-pressed="false">✎ Organiser</button><button class="pri" id="pnb">+ Nouveau projet</button><button id="pim">Importer</button></div></div>
 
 <div class="grid">
  <section class="card full nb" id="stats" data-tab="accueil"><div class="st" id="stg"></div></section>
@@ -738,7 +761,7 @@ html #lkf,[data-style] #lkf{background:none!important;border:0!important;color:v
 
  <section class="card" id="plc" data-tab="accueil"><h2>Projets</h2><div id="plist"></div><button id="plb" style="margin-top:8px">+ Nouveau</button></section>
 
- <section class="card dk" id="ttc" data-tab="accueil"><h2>Time tracker</h2><div class="ttm" id="tmm">25:00</div><div class="row"><button class="pri" id="ttp">▶ Démarrer</button><button id="tto">Ouvrir Focus</button></div></section>
+ <section class="card dk" id="ttc" data-tab="accueil"><h2>Minuteur rapide</h2><div class="ttm" id="tmm">25:00</div><div class="row"><button class="pri" id="ttp">▶ Démarrer</button><button id="tto">Ouvrir Focus</button></div></section>
 
  <section class="card" id="pomo" data-tab="focus"><h2>Pomodoro</h2>
   <div class="tabs" id="modes"></div>
@@ -766,7 +789,7 @@ html #lkf,[data-style] #lkf{background:none!important;border:0!important;color:v
  <section class="card full" id="gcard" data-tab="perso"><h2>Objectifs de l’année</h2><div id="gls"></div></section>
  <section class="card full" id="jcard" data-tab="perso"><h2>Journal &amp; humeur</h2><div class="moods" id="moods"></div><textarea id="jt" placeholder="Comment s’est passée ta journée ?"></textarea><div style="display:flex;justify-content:flex-end;margin:6px 0"><button class="mic" data-mic="jt" aria-label="Dicter">🎙 Dicter</button></div><div id="jh"></div></section>
 
- <section class="card full" id="acard" data-tab="analyse"><h2>Analyse · gains</h2><div class="row"><select id="anb" aria-label="Business"><option value="">Tous les business</option></select><select id="anr" aria-label="Période"><option value="3">3 mois</option><option value="6" selected>6 mois</option><option value="12">12 mois</option></select></div><div class="bt" id="ank"></div><div id="ach"></div></section>
+ <section class="card full" id="acard" data-tab="analyse"><h2>Mes gains</h2><div class="row"><select id="anb" aria-label="Business"><option value="">Tous les business</option></select><select id="anr" aria-label="Période"><option value="3">3 mois</option><option value="6" selected>6 mois</option><option value="12">12 mois</option></select></div><div class="bt" id="ank"></div><div id="ach"></div></section>
 
  <section class="card full" id="abcard" data-tab="analyse"><h2>Par business</h2><div id="abz"></div></section>
 
@@ -799,12 +822,12 @@ html #lkf,[data-style] #lkf{background:none!important;border:0!important;color:v
   <div class="czh3">Cartes affichées</div><div id="czh" class="czl"></div>
   <button id="czr">Tout réinitialiser</button><div class="hint">Tout est enregistré automatiquement dans le site et se synchronise entre tes appareils, sauf le mot de passe. Les mails viennent du compte Gmail relié à Claude : l’e-mail sert à ouvrir les bons liens.</div></section>
 
- <section class="card" id="rcard" data-tab="outils"><h2>Réglages</h2><div class="rg"><div id="sw"></div><select id="bg" aria-label="Fond 3D"><option value="0">Formes</option><option value="1">Vagues</option><option value="2">Galaxie</option><option value="3">Grille</option></select><button id="ik">Style</button><button id="fc">◎ Focus</button><button id="theme" aria-label="Changer de thème">◐ Thème</button></div></section>
+ <section class="card" id="rcard" data-tab="outils"><h2>Apparence</h2><div class="rg"><div id="sw"></div><select id="bg" aria-label="Fond 3D"><option value="0">Formes</option><option value="1">Vagues</option><option value="2">Galaxie</option><option value="3">Grille</option></select><button id="ik">Style</button><button id="fc">◎ Focus</button><button id="theme" aria-label="Changer de thème">◐ Thème</button></div></section>
 
  <section class="card" id="nfcard" data-tab="outils"><h2>Notifications</h2><div class="ntr"><button class="pri" id="nfon">Activer</button><button id="nftest">Tester</button></div><label class="nl"><input type="checkbox" id="nfp"> Fin du Pomodoro</label><label class="nl"><input type="checkbox" id="nfh"> Habitudes à cocher <input type="time" id="nfht"></label><label class="nl"><input type="checkbox" id="nfm"> Programme du jour <input type="time" id="nfmt"></label><label class="nl"><input type="checkbox" id="nfd"> Rappels de projets (avant l’échéance)</label><label class="nl"><input type="checkbox" id="nfmd"> Nouvelles publications de mes médias</label><label class="nl"><input type="checkbox" id="nfmm"> Résumé des médias le matin</label><label class="nl"><input type="checkbox" id="nfwk"> Bilan du dimanche (18 h)</label>
 <div class="czh3" style="margin-top:12px">Même appli fermée (comme Snapchat)</div><div class="row"><button class="pri" id="psa">Activer sur cet appareil</button><button id="pst2" hidden>Tester appli fermée</button><button id="psx" hidden>Désactiver</button></div><div class="hint" id="psst"></div><div class="hint" id="nfst"></div></section>
 
- <section class="card" id="dcard" data-tab="perso"><h2>Données</h2><div class="row"><button id="ex">Exporter</button><button id="im">Importer</button></div><input type="file" id="imf" accept=".json,application/json" hidden><div class="hint" id="syn">☁ Synchronisation…</div><div class="hint" id="dm"></div><div class="czh3">Sauvegardes automatiques</div><div id="bkl"></div><div id="sync"></div></section>
+ <section class="card" id="dcard" data-tab="perso"><h2>Sauvegarde &amp; synchro</h2><div class="row"><button id="ex">Exporter</button><button id="im">Importer</button></div><input type="file" id="imf" accept=".json,application/json" hidden><div class="hint" id="syn">☁ Synchronisation…</div><div class="hint" id="dm"></div><div class="czh3">Sauvegardes automatiques</div><div id="bkl"></div><div id="sync"></div></section>
 
  <section class="card full" id="ncard" data-tab="outils"><h2>Notes rapides</h2><div style="display:flex;justify-content:flex-end;margin:-4px 0 6px"><button class="mic" data-mic="notes" aria-label="Dicter">🎙 Dicter</button></div><textarea id="notes" placeholder="Écris ici, tout est enregistré automatiquement…"></textarea></section>
 
@@ -820,7 +843,7 @@ html #lkf,[data-style] #lkf{background:none!important;border:0!important;color:v
 </div>
 </main>
 </div>
-<nav id="bnav" aria-label="Sections"><button class="nv" data-go="accueil"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span>Accueil</span></button><button class="nv" data-go="projets"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/></svg><span>Projets</span></button><button class="nv" data-go="focus"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 1.5M9.5 2.5h5"/></svg><span>Focus</span></button><button class="nv" data-go="analyse"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg><span>Analyse</span></button><button class="nv" data-go="medias"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3.5"/><path d="m10.5 9.5 4 2.5-4 2.5z"/></svg><span>Médias</span></button><button class="nv" data-go="outils"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/></svg><span>Outils</span></button><button class="nv" data-go="perso"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg><span>Perso</span></button></nav>
+<nav id="bnav" aria-label="Sections"><button class="nv" data-go="accueil"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span>Accueil</span></button><button class="nv" data-go="projets"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/></svg><span>Projets</span></button><button class="nv" data-go="focus"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 1.5M9.5 2.5h5"/></svg><span>Focus</span></button><button class="nv" data-go="analyse"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg><span>Argent</span></button><button class="nv" data-go="medias"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3.5"/><path d="m10.5 9.5 4 2.5-4 2.5z"/></svg><span>Médias</span></button><button class="nv" data-go="outils"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/></svg><span>Outils</span></button><button class="nv" data-go="perso"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg><span>Perso</span></button></nav>
 
 <button id="aifab" aria-label="Ouvrir l’assistant Claude">✦</button><div id="pshb"></div><div id="psh" role="dialog" aria-modal="true" aria-label="Projet"></div><div class="ptr" id="ptr" aria-hidden="true">↻</div>
 <div id="toasts" aria-live="polite"></div>
@@ -1683,7 +1706,7 @@ async function askProxy(q,el){
 }
 
 /* onglets */
-const TT={accueil:['Dashboard','Organise, priorise et avance sereinement.'],projets:['Projets','Suis tes projets de l’idée à la livraison.'],focus:['Focus','Pomodoro, ambiance, habitudes et objectifs.'],analyse:['Analyse','Gains, dépenses et investissements de tes business.'],medias:['Médias','Reste à jour sur la tech.'],outils:['Outils','Liens, mails, météo, notes et réglages.'],perso:['Perso','Calendrier, journal et données.']};
+const TT={accueil:['Dashboard','Ta journée : ce qui est prévu, ce qu’il reste à faire.'],projets:['Projets','Découpe tes projets en étapes et avance jusqu’au bout.'],focus:['Focus','Concentre-toi et tiens tes habitudes.'],analyse:['Argent','Ton budget, tes dépenses et ce que rapportent tes business.'],medias:['Médias','Tes chaînes YouTube et l’actu tech.'],outils:['Outils','Liens, mails, météo, notes et réglages de l’appli.'],perso:['Perso','Calendrier, objectifs, bilan de la semaine, journal et sauvegarde.']};
 const TABS=['accueil','projets','focus','analyse','medias','outils','perso'];
 function showTab(t,fromHash){
   if(!TABS.includes(t))t='accueil';
@@ -2218,7 +2241,7 @@ function rG(){const e=$('gls');if(!e)return;const ae=document.activeElement;if(a
   </div>`}).join(''):'<div class="empty">Aucun objectif pour '+gY+'. Fixe-toi un cap !</div>')
   +`<div class="gnew"><input id="gnt" placeholder="Nouvel objectif (ex. 10 000 € de CA)"><select id="gnk" aria-label="Type">${Object.entries(GK).map(([k,[i,l]])=>`<option value="${k}">${i} ${l}</option>`).join('')}</select><input id="gng" type="number" min="1" step="any" placeholder="Cible" inputmode="decimal"><button class="pri" id="gna" aria-label="Ajouter">+</button></div>
   <div class="row gnx"><label>Échéance <input id="gnd" type="date" aria-label="Échéance (facultatif)"></label><select id="gnb" aria-label="Business">${bOpt('')}</select><select id="gnh" aria-label="Habitude">${hb.length?hOpt(''):'<option value="">Crée d’abord une habitude (Focus)</option>'}</select></div>
-  <div class="hint">L’argent se calcule tout seul avec tes gains (Analyse), les habitudes avec tes jours cochés, les projets avec ceux que tu termines. Sans échéance, l’objectif court jusqu’au 31 décembre.</div>`;
+  <div class="hint">L’argent se calcule tout seul avec tes gains (onglet Argent), les habitudes avec tes jours cochés, les projets avec ceux que tu termines. Sans échéance, l’objectif court jusqu’au 31 décembre.</div>`;
   const k=$('gnk'),sync=()=>{const v=k.value;$('gng').style.display=v==='s'?'none':'';$('gng').placeholder=v==='h'?'Nb de jours':v==='p'?'Nb de projets':'Cible';$('gnb').style.display=v==='m'&&biz.length?'':'none';$('gnh').style.display=v==='h'?'':'none'};k.onchange=sync;sync();
 }
 function gWinChk(g,was){const x=gProg(g);if(was<1&&x.pc>=1){if(window.celebrate)celebrate();toast('🏆 Objectif atteint !',g.t)}}
@@ -2241,6 +2264,92 @@ $('gls').onclick=e=>{const t=e.target.closest('button,input[type=checkbox]');if(
   else return;save();rG();rBrief()};
 $('gls').addEventListener('keydown',e=>{if(e.key!=='Enter')return;const t=e.target;if(t.matches('[data-gsa]'))t.nextElementSibling.click();else if(t.matches('[data-gnv]'))t.nextElementSibling.click();else if(t.matches('[data-ge]')){const b=t.closest('[data-g]').querySelector('[data-gsave]');if(b)b.click()}else if(t.id==='gnt'||t.id==='gng')$('gna').click()});
 rG();
+/* ===== Aide : « ? » sur chaque carte, guide, visite guidée ===== */
+const HELP={
+ stats:'Tes chiffres du jour en un coup d’œil : tâches, projets, temps de concentration.',
+ brcard:'Le résumé de ta journée : rendez-vous, projets à rendre, tâches et habitudes. Touche une ligne pour y aller directement.',
+ aicard:'Demande quelque chose à Claude en français : « ajoute une tâche », « ajoute 5000 de courses », « découpe mon projet en étapes ». Il faut d’abord enregistrer ta clé dans Outils › Personnalisation.',
+ lkcard:'Tes sites préférés, à un clic. Écris un nom et une adresse, puis touche +.',
+ tdcard:'Ta liste de choses à faire. Écris puis touche Entrée. Coche quand c’est fait. ↻ crée une tâche qui revient (chaque jour, chaque semaine…).',
+ remc:'Ce qui arrive bientôt : échéances de projets, événements, comptes à rebours.',
+ nhcard:'Les notifications que tu as reçues et ce qui se passe en ce moment.',
+ plc:'Tes projets en cours, en bref. Le détail est dans l’onglet Projets.',
+ ttc:'Un minuteur rapide pour te concentrer. Plus d’options dans Focus › Pomodoro.',
+ pomo:'Travaille 25 min, puis pause de 5 min. L’écran reste allumé et tu es prévenu à la fin, même appli fermée. 📌 Mini-fenêtre garde le minuteur visible quand tu quittes l’appli.',
+ wcard:'La météo du jour et des prochains jours.',
+ mlcard:'Tes derniers mails Gmail. Connecte ton compte une fois (Outils › Personnalisation) pour les voir ici.',
+ clcard:'L’heure dans plusieurs villes du monde.',
+ hcard:'Chaque jour, réponds ✓ Fait ou ✗ Pas fait pour chaque habitude. Choisis combien de jours par semaine tu vises. Chaque lundi, tu reçois le bilan de ta semaine.',
+ calcard:'Ton agenda. Touche un jour pour ajouter un événement : tu reçois un rappel le matin.',
+ actc:'Ton temps de concentration, jour par jour, cette semaine.',
+ sndcard:'Des sons d’ambiance (pluie, café…) pour t’aider à te concentrer.',
+ cdcard:'Compte les jours jusqu’à une date importante : anniversaire, examen, lancement…',
+ wrcard:'Chaque dimanche, fais le point : ce qui a marché, ce qui a bloqué, et tes 3 priorités pour la semaine.',
+ gcard:'Tes grands buts de l’année. L’argent, les habitudes et les projets se comptent tout seuls. La barre montre où tu en es, le petit trait où tu devrais en être aujourd’hui.',
+ jcard:'Note ton humeur et quelques lignes sur ta journée. Tu peux relire les jours passés.',
+ acard:'L’évolution de tes gains. Ils viennent de la carte Budget (opérations de type « Gain »).',
+ abcard:'Ce que rapporte chacun de tes business.',
+ bcard:'Note chaque dépense, gain ou investissement avec sa catégorie. Fixe tes limites dans ⚙ Mes budgets : tu es prévenu à 80 %. Touche une opération pour la modifier.',
+ ytcard:'Les dernières vidéos de tes chaînes. 🔔 = tu es prévenu à chaque nouvelle vidéo. Touche une vidéo pour la regarder.',
+ mcard:'Ouvre l’actualité tech des dernières 24 h sur le sujet de ton choix.',
+ mscard:'Tes sites et chaînes favoris. Touche 🔔 pour être prévenu quand ils publient. Pour en ajouter un : un nom, une adresse, puis +.',
+ mmcard:'Les newsletters reçues dans ta boîte Gmail.',
+ czcard:'Ton nom, ta photo, tes couleurs, ta clé Claude et ta connexion Gmail.',
+ rcard:'Change le style et le fond de l’appli.',
+ nfcard:'Active les notifications pour être prévenu même appli fermée. Choisis ce que tu reçois et à quelle heure.',
+ dcard:'Sauvegarde, restauration et synchronisation téléphone ⇄ ordinateur. Tes données restent à toi et sont chiffrées.',
+ ncard:'Un bloc-notes rapide, enregistré automatiquement.',
+ pscard:'L’état de tous tes projets : avancement global et prochaines échéances.',
+ pcard:'Un projet passe de « À faire » à « En cours », puis « Terminé » (flèches → ou glisser). Touche un projet pour ouvrir sa fiche : étapes, échéance, rappel, notes. Les modèles (⚙) créent les étapes pour toi.'};
+function helpInit(){document.querySelectorAll('.grid>.card[id]').forEach(c=>{const t=HELP[c.id];if(!t||c.querySelector('.chq'))return;const h=c.querySelector(':scope h2');if(!h)return;const b=document.createElement('button');b.className='chq';b.type='button';b.textContent='?';b.setAttribute('aria-label','À quoi sert cette carte ?');b.dataset.chq=c.id;
+  if(h)h.appendChild(b)})}
+document.addEventListener('click',e=>{const b=e.target.closest('.chq');if(!b)return;e.preventDefault();e.stopPropagation();const c=b.closest('.card'),o=c.querySelector(':scope>.chelp');if(o){o.remove();b.classList.remove('on');return}
+  const d=document.createElement('div');d.className='chelp';d.innerHTML=`<span>💡</span><p>${esc(HELP[c.id])}</p><button type="button" aria-label="Fermer l’aide">OK</button>`;d.querySelector('button').onclick=()=>{d.remove();b.classList.remove('on')};
+  const h=c.querySelector(':scope>h2');if(h)h.after(d);else c.prepend(d);b.classList.add('on')},true);
+helpInit();
+/* guide */
+const GUIDE=[['accueil','🏠','Accueil','Ta journée : briefing, tâches, rappels et l’assistant Claude.'],['projets','📁','Projets','Tes projets étape par étape, avec échéances et rappels.'],['focus','⏱','Focus','Pomodoro, habitudes et sons pour te concentrer.'],['analyse','💶','Argent','Budget, dépenses, gains et résultats de tes business.'],['medias','📺','Médias','Vidéos YouTube et actus tech, avec notifications.'],['outils','🧰','Outils','Liens, mails, météo, notes, apparence et notifications.'],['perso','👤','Perso','Calendrier, objectifs, bilan de la semaine, journal et sauvegarde.']];
+function openGuide(){let g=$('guide');if(!g){g=document.createElement('div');g.id='guide';g.setAttribute('role','dialog');g.setAttribute('aria-modal','true');g.setAttribute('aria-label','Guide');document.body.appendChild(g)}
+  g.innerHTML=`<div class="gdb" data-gx></div><div class="gdp"><div class="gdh"><b>Comment utiliser ton Dashboard</b><button class="ic" data-gx aria-label="Fermer">×</button></div>
+  <p class="gds">L’appli est rangée en 7 onglets. Touche un onglet pour y aller.</p>
+  <div class="gdl">${GUIDE.map(([t,i,n,d])=>`<button data-gt="${t}"><i>${i}</i><span><b>${n}</b>${d}</span></button>`).join('')}</div>
+  <div class="gdt"><b>Astuces</b><ul><li><b>?</b> sur une carte : explique à quoi elle sert.</li><li><b>✦</b> en bas à droite : demande à Claude de faire les choses pour toi.</li><li><b>✎ Organiser</b> : déplace, agrandis ou masque les cartes.</li><li>Tes données sont enregistrées toutes seules, même sans internet.</li></ul></div>
+  <div class="row"><button class="pri" data-gtour>▶ Visite guidée</button><button data-gx>Fermer</button></div></div>`;
+  g.classList.add('on');document.body.style.overflow='hidden'}
+function closeGuide(){const g=$('guide');if(g)g.classList.remove('on');document.body.style.overflow=''}
+document.addEventListener('click',e=>{if(!e.target.closest('#guide'))return;const t=e.target.closest('[data-gx],[data-gt],[data-gtour]');if(!t)return;
+  if(t.dataset.gt){closeGuide();showTab(t.dataset.gt);scrollTo({top:0,behavior:'smooth'})}else if('gtour' in t.dataset){closeGuide();tourStart()}else closeGuide()});
+/* visite guidée */
+const vis1=sel=>[...document.querySelectorAll(sel)].find(x=>{const r=x.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(x).visibility!=='hidden'});
+const TOUR=[[null,'👋 Bienvenue !','Je te montre en 1 minute comment l’appli est rangée. Tu peux passer à tout moment.'],
+ ['[data-go="accueil"]','🏠 Accueil','Ta journée en un coup d’œil : briefing, tâches à faire et rappels.','accueil'],
+ ['[data-go="projets"]','📁 Projets','Crée un projet, découpe-le en étapes et suis-le jusqu’au bout. Tu es prévenu avant l’échéance.','projets'],
+ ['[data-go="focus"]','⏱ Focus','Lance un Pomodoro et coche tes habitudes chaque jour.','focus'],
+ ['[data-go="analyse"]','💶 Argent','Note tes dépenses et tes gains. Le budget du mois t’alerte avant de dépasser.','analyse'],
+ ['[data-go="medias"]','📺 Médias','Les dernières vidéos de Léo, Fuze et Sami, et tes sites d’actu.','medias'],
+ ['[data-go="outils"]','🧰 Outils','Liens, mails, météo, notes, et les réglages : apparence et notifications.','outils'],
+ ['[data-go="perso"]','👤 Perso','Calendrier, objectifs de l’année, bilan du dimanche, journal et sauvegarde.','perso'],
+ ['.card h2 .chq','❓ Aide sur chaque carte','Touche ce petit ? pour savoir à quoi sert une carte et comment l’utiliser.','accueil'],
+ ['#aifab','✦ Assistant Claude','Demande-lui en français : « ajoute une tâche pour demain », « ajoute 3000 de transport »…'],
+ ['#helpb','📖 Guide','Ce bouton ouvre le guide de l’appli et relance cette visite quand tu veux.']];
+let tI=-1;
+function tourStart(){tI=0;LS.s('dash:tour','1');tourShow()}
+function tourEnd(){tI=-1;['tourm','tourb'].forEach(i=>{const e=$(i);if(e)e.remove()});LS.s('dash:tour','1')}
+function tourShow(){const st=TOUR[tI];if(!st)return tourEnd();if(st[3]&&document.body.dataset.tab!==st[3])showTab(st[3]);
+  let m=$('tourm'),bb=$('tourb');if(!m){m=document.createElement('div');m.id='tourm';document.body.appendChild(m);bb=document.createElement('div');bb.id='tourb';bb.setAttribute('role','dialog');bb.setAttribute('aria-live','polite');document.body.appendChild(bb)}
+  setTimeout(()=>{const el=st[0]&&vis1(st[0]);if(el&&el.scrollIntoView)el.scrollIntoView({block:'nearest'});
+    setTimeout(()=>{const r=el?el.getBoundingClientRect():null,p=8;
+      if(r){Object.assign(m.style,{left:r.left-p+'px',top:r.top-p+'px',width:r.width+2*p+'px',height:r.height+2*p+'px',borderRadius:'14px'});m.className='on'}else{Object.assign(m.style,{left:'50%',top:'40%',width:'0px',height:'0px'});m.className='on none'}
+      bb.innerHTML=`<b>${st[1]}</b><p>${st[2]}</p><div class="tbf"><span>${tI+1} / ${TOUR.length}</span>${tI?'<button data-tp>←</button>':''}<button data-tq>Passer</button><button class="pri" data-tn>${tI===TOUR.length-1?'Terminer':'Suivant'}</button></div>`;
+      const bw=Math.min(320,innerWidth-24);bb.style.width=bw+'px';
+      if(r){const below=r.bottom+p+12,h=bb.offsetHeight||150;let top=below+h<innerHeight-10?below:Math.max(10,r.top-p-12-h);let left=Math.min(Math.max(12,r.left+r.width/2-bw/2),innerWidth-bw-12);bb.style.top=top+'px';bb.style.left=left+'px'}
+      else{bb.style.top=Math.max(20,innerHeight/2-90)+'px';bb.style.left=(innerWidth-bw)/2+'px'}
+      bb.className='on';const n=bb.querySelector('[data-tn]');try{n.focus({preventScroll:true})}catch(e){}},el?260:0)},st[3]?350:0)}
+document.addEventListener('click',e=>{const b=e.target.closest('#tourb button');if(!b)return;if('tn' in b.dataset){tI++;if(tI>=TOUR.length){tourEnd();toast('C’est parti !','Touche ? sur une carte ou 📖 Guide si tu as besoin d’aide.')}else tourShow()}else if('tp' in b.dataset){tI--;tourShow()}else tourEnd()});
+document.addEventListener('keydown',e=>{if(tI<0)return;if(e.key==='Escape')tourEnd();else if(e.key==='ArrowRight')$('tourb').querySelector('[data-tn]').click()});
+addEventListener('resize',()=>{if(tI>=0)tourShow()});
+$('helpb').onclick=openGuide;
+(function autoTour(){if(LS.g('dash:tour'))return;let n=0;const w=setInterval(()=>{if(++n>120){clearInterval(w);return}if($('land')||document.hidden)return;clearInterval(w);setTimeout(()=>{if(!LS.g('dash:tour')&&!$('land'))tourStart()},900)},500)})();
 </script>
 </body>
 </html>
