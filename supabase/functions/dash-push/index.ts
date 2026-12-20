@@ -162,6 +162,27 @@ async function ytChannel(id: string) {
   };
 }
 
+
+// SMS Orange Money reçu (déclencheur SQL) : notification immédiate.
+function omNum(x: string) { let s = String(x || "").replace(/\s/g, ""); if (/^\d{1,3}(,\d{3})+(\.\d+)?$/.test(s)) s = s.replace(/,/g, ""); else s = s.replace(",", "."); return parseFloat(s) || 0; }
+function omNotif(body: string, cur: string) {
+  const b = String(body || "").replace(/\s+/g, " ").trim(), A = "(\\d[\\d\\s.,]*\\d|\\d)\\s*(?:FCFA|XOF)";
+  const R = (re: string) => b.match(new RegExp(re, "i"));
+  const f = (n: number) => Math.round(n).toLocaleString("fr-FR") + " " + (cur || "FCFA");
+  if (!/FCFA|XOF/i.test(b) || /en cours/i.test(b)) return null;
+  const sm = R("nouveau solde\\s*:?\\s*" + A), sol = sm ? " · solde " + f(omNum(sm[1])) : "";
+  const fm = R("frais\\s*:?\\s*" + A), fee = fm ? omNum(fm[1]) : 0, fs = fee ? ` (frais ${f(fee)})` : "";
+  let m;
+  if (/annul/i.test(b) && /succ|effectu/i.test(b)) { m = R("de " + A); return { title: "↩️ Opération annulée", body: (m ? f(omNum(m[1])) + " remboursés" : "Ton argent est revenu") + sol + ". Retirée de ton budget." }; }
+  if (/carte/i.test(b) && /recharg/i.test(b)) return null;
+  if ((m = R("paiement de " + A + " (?:chez|a|à) (.+?) effectu"))) return { title: `💳 Achat de ${f(omNum(m[1]) + fee)}`, body: `${/mastercard/i.test(m[2]) ? "Carte Mastercard" : m[2].trim()}${fs}${sol}. Dépense ou investissement ? Touche pour classer.` };
+  if ((m = R("transfert de " + A + " vers (?:le )?(\\+?\\d[\\d ]*\\d)"))) return { title: `📤 Transfert de ${f(omNum(m[1]) + fee)}`, body: `Vers …${m[2].replace(/\s/g, "").slice(-3)}${fs}${sol}. Dépense ou investissement ? Touche pour classer.` };
+  if ((m = R("retrait de " + A))) return { title: `🏧 Retrait de ${f(omNum(m[1]) + fee)}`, body: `${sol.replace(/^ · /, "")}. Dépense ou investissement ? Touche pour classer.` };
+  if ((m = R("d[ée]p[ôo]t de " + A)) || (m = R("(?:re[çc]u|recevez)[^0-9]{0,40}" + A))) return { title: `💰 +${f(omNum(m[1]))} reçus`, body: `Ajouté à tes gains${sol}.` };
+  if ((m = R("(?:achat|paiement|facture|forfait|pass|recharge) de " + A))) return { title: `💳 Achat de ${f(omNum(m[1]) + fee)}`, body: `${fs.trim()}${sol}. Dépense ou investissement ? Touche pour classer.`.replace(/^\. /, "") };
+  return null;
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: cors });
   try {
@@ -180,6 +201,17 @@ Deno.serve(async (req) => {
       conf = await rpc("dash_srv_cfg");
     }
     webpush.setVapidDetails(SITE, conf.vapid_pub, conf.vapid_priv);
+    if (req.headers.get("x-cron-key") === conf.cron_key && body.sms && typeof body.sms.hk === "string") {
+      const rows = (await rpc("dash_srv_list")).filter((r: any) => r.cfg && r.cfg.hk === body.sms.hk && r.cfg.omn !== 0);
+      let sent = 0;
+      for (const r of rows) {
+        const n = omNotif(body.sms.b, r.cfg.cur);
+        if (!n) continue;
+        try { await webpush.sendNotification(r.sub, JSON.stringify({ ...n, tag: "om-" + Date.now(), url: SITE + "#analyse" }), { TTL: 3600, urgency: "high" }); sent++; }
+        catch (e: any) { console.log("om refusé", e.statusCode || e.message); if ([404, 410].includes(e.statusCode)) await rpc("dash_srv_drop", { p_id: r.id }); }
+      }
+      return j({ ok: true, om: sent });
+    }
     if (req.headers.get("x-cron-key") === conf.cron_key && body.timers) {
       const due = await rpc("dash_srv_timers");
       let sent = 0;
