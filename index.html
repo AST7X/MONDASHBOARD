@@ -68,6 +68,17 @@ html .svnew,[data-style] .svnew{width:100%;margin-top:6px;border-style:dashed!im
 .omr{display:grid;grid-template-columns:26px minmax(0,1fr) auto 130px;gap:4px 10px;align-items:center;padding:8px 2px;border-bottom:1px solid var(--bd)}.omt{min-width:0}.omt b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.omt span{font-size:11px;color:var(--mu)}
 .oma{font-weight:700;font-size:13px;white-space:nowrap;text-align:right}.oma.g{color:#2f9e6b}html .omr select,[data-style] .omr select{width:100%!important;min-width:0!important;font-size:12px!important;padding:4px 6px!important;min-height:0!important;height:30px!important}
 @media(max-width:600px){.omr{grid-template-columns:26px minmax(0,1fr) auto}html .omr select,[data-style] .omr select{grid-column:2/4}}
+
+.bfc{display:none}.bfc.on{display:block;animation:yrin .35s cubic-bezier(.2,.8,.2,1)}
+html .bopen,[data-style] .bopen{width:100%;margin:10px 0 4px;border-style:dashed!important}
+.bt{gap:6px}.bt>div{padding:8px 10px}.bt b{font-size:15px}.bt em{font-size:10px}.bt small{font-size:10px}
+@media(max-width:600px){.bt b{font-size:14px}.bt>div{padding:7px 9px;border-radius:10px}.bcats{gap:5px}html .bcats button,[data-style] .bcats button{font-size:11.5px!important;padding:4px 9px!important;min-height:0!important}}
+
+.brep{grid-template-columns:96px 1fr!important;gap:12px;align-items:center!important;margin:10px 0!important}.bdn{max-width:96px!important;margin:0!important}
+html .brc,[data-style] .brc{padding:4px 6px!important;font-size:12.5px!important}
+.blim{padding:10px 12px!important}.blim .blf{font-size:11.5px}
+.bt{grid-template-columns:repeat(4,1fr)!important}.bt>div{min-width:0}.bt b{font-size:13.5px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bt em{font-size:9px!important;letter-spacing:.04em!important}.bt small{font-size:9px!important;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:600px){.bt{grid-template-columns:repeat(2,1fr)!important}.bt b{font-size:15px!important}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&family=Amatic+SC:wght@700&family=Playfair+Display:ital,wght@0,800;0,900;1,400&display=swap" rel="stylesheet">
@@ -2738,7 +2749,8 @@ function omParse(body,ts){const b=String(body||'').replace(/\s+/g,' ').trim(),R=
   const dm=o.tx.match(/^[A-Z]{2}(\d{2})(\d{2})(\d{2})\.(\d{2})(\d{2})/i);o.d=dm?'20'+dm[1]+'-'+dm[2]+'-'+dm[3]:(ts?iso(new Date(ts)):today());o.tm=dm?dm[4]+':'+dm[5]:(ts?new Date(ts).toTimeString().slice(0,5):'');
   if((m=R('frais\\s*:?\\s*'+OMA)))o.fee=omNum(m[1]);
   const sm=R('nouveau solde\\s*:?\\s*'+OMA);
-  if(/carte/i.test(b)&&/recharg/i.test(b)){o.k='card';m=R('montant[^:]*:?\\s*'+OMA);o.a=m?omNum(m[1]):0;if(sm)o.card=omNum(sm[1]);}
+  if(/annul/i.test(b)&&/succ|effectu/i.test(b)&&!/en cours/i.test(b)){const rm=b.match(/transaction\s+([A-Z]{2}\d{6}\.\d{4}\.[A-Z0-9]+)/i);if(!rm)return null;o.k='cancel';o.ref='t'+rm[1].replace(/\W/g,'');m=R('de '+OMA);o.a=m?omNum(m[1]):0;if(sm)o.sol=omNum(sm[1]);}
+  else if(/carte/i.test(b)&&/recharg/i.test(b)){o.k='card';m=R('montant[^:]*:?\\s*'+OMA);o.a=m?omNum(m[1]):0;if(sm)o.card=omNum(sm[1]);}
   else{if(sm)o.sol=omNum(sm[1]);
     if((m=R('transfert de '+OMA+' vers (?:le )?(\\+?\\d[\\d ]*\\d)')))Object.assign(o,{k:'d',a:omNum(m[1]),who:m[2].replace(/\s/g,''),t:'Transfert envoyé',ty:'tr'});
     else if((m=R('paiement de '+OMA+' (?:chez|a|à) (.+?) effectu')))Object.assign(o,{k:'d',a:omNum(m[1]),who:m[2].trim(),t:/mastercard/i.test(m[2])?'Carte Mastercard':'Paiement '+m[2].trim(),ty:'pay'});
@@ -2750,18 +2762,20 @@ function omParse(body,ts){const b=String(body||'').replace(/\s+/g,' ').trim(),R=
   o.key=o.tx?'t'+o.tx.replace(/\W/g,''):'h'+omHash(b);return o}
 const omMask=w=>/^\+?\d{6,}$/.test(w||'')?'…'+String(w).slice(-3):(w||'');
 function omCat(o){S.omc=S.omc||{};if(o.who&&S.omc[o.who])return S.omc[o.who];return o.k==='g'?'autre':o.ty==='pay'?'shopping':'autre'}
-function omIngest(list){S.omx=S.omx||{};S.oms=S.oms||{};let n=0,last=null;
+function omIngest(list){S.omx=S.omx||{};S.oms=S.oms||{};let n=0,last=null;const cx=[];
   list.forEach(x=>{const o=omParse(x.b,x.t);if(!o)return;const stamp=o.d+' '+(o.tm||'00:00');
     if(o.sol!=null&&(!S.oms.t||stamp>=S.oms.t)){S.oms.v=o.sol;S.oms.t=stamp}
     if(o.card!=null&&(!S.oms.ct||stamp>=S.oms.ct)){S.oms.card=o.card;S.oms.ct=stamp}
+    if(o.k==='cancel'){if(S.omx[o.key])return;S.omx[o.key]=o.d;const was=S.bd.find(y=>y.id==='om_'+o.ref);S.omx[o.ref]=S.omx[o.ref]||o.d;if(was){S.bd=S.bd.filter(y=>y!==was);n++;cx.push(was)}return}
     if((o.k!=='d'&&o.k!=='g')||!o.a||S.omx[o.key])return;
     const id='om_'+o.key;S.omx[o.key]=o.d;if(S.bd.some(y=>y.id===id))return;
     S.bd.push({id,d:o.d,k:o.k,a:o.a+(o.k==='d'?o.fee:0),t:'📱 '+o.t+(o.ty==='tr'||o.ty==='dep'||o.ty==='rec'?(o.who?' '+(o.ty==='tr'?'vers':'de')+' '+omMask(o.who):''):'')+(o.fee?' (frais '+nfm(o.fee)+')':''),b:'',c:omCat(o),om:o.who||'',omt:o.tm||''});n++;last=o});
   const ks=Object.keys(S.omx);if(ks.length>800)ks.sort((a,b)=>S.omx[a]<S.omx[b]?-1:1).slice(0,ks.length-800).forEach(k=>delete S.omx[k]);
-  return {n,last}}
+  return {n,last,cx}}
 let omBusy=false,omSet=false,omPaste=false;
-async function omSync(quiet){if(!S.hk||omBusy)return;omBusy=true;try{const r=await sbRpc('dash_sms_get',{p_id:S.hk});if(Array.isArray(r)){const {n,last}=omIngest(r);LS.s('dash:omt',Date.now());
-  if(n){save();if(window.rB)rB();if(!quiet)toast('📱 Orange Money',n===1?(last.k==='d'?'−':'+')+fmtM(last.a)+' · '+last.t:n+' opérations ajoutées au budget.')}else if(Object.keys(S.oms||{}).length)save()}}catch(e){}omBusy=false;rOM()}
+async function omSync(quiet){if(!S.hk||omBusy)return;omBusy=true;try{const r=await sbRpc('dash_sms_get',{p_id:S.hk});if(Array.isArray(r)){const {n,last,cx}=omIngest(r);LS.s('dash:omt',Date.now());
+  if(cx.length)toast('↩️ Opération annulée',cx.map(x=>x.t.replace(/^📱 /,'')+' · '+fmtM(x.a)).join(', ')+' : retirée du budget.');
+  if(n){save();if(window.rB)rB();if(!quiet&&n>cx.length)toast('📱 Orange Money',n-cx.length===1&&last?(last.k==='d'?'−':'+')+fmtM(last.a)+' · '+last.t:(n-cx.length)+' opérations ajoutées au budget.')}else if(Object.keys(S.oms||{}).length)save()}}catch(e){}omBusy=false;rOM()}
 function rOM(){const e=$('omd');if(!e)return;const sv=S.oms||{},ops=S.bd.filter(x=>String(x.id).startsWith('om_')).sort((a,b)=>(b.d+(b.omt||''))<(a.d+(a.omt||''))?-1:1),ym=today().slice(0,7),mo=ops.filter(x=>String(x.d).startsWith(ym)),lt=+LS.g('dash:omt')||0;
   const catSel=x=>{const L=x.k==='g'?GCAT:BCAT;return `<select data-omc="${x.id}" aria-label="Catégorie">${L.map(c=>`<option value="${c[0]}"${c[0]===x.c?' selected':''}>${c[1]} ${c[2]}</option>`).join('')}</select>`};
   e.innerHTML=(sv.v!=null||ops.length?`<div class="omtop"><div><span>Solde Orange Money</span><b>${sv.v!=null?fmtM(sv.v):'—'}</b><em>${sv.t?'au '+fmtD(sv.t.slice(0,10))+' à '+sv.t.slice(11):'Pas encore reçu'}</em></div>${sv.card!=null?`<div><span>💳 Carte Mastercard</span><b>${fmtM(sv.card)}</b><em>dernière recharge le ${fmtD(sv.ct.slice(0,10))}</em></div>`:''}</div>
@@ -2791,6 +2805,11 @@ $('omd').addEventListener('change',e=>{const s=e.target.closest('[data-omc]');if
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)omSync()});setInterval(()=>{if(!document.hidden)omSync(true)},5*60000);
 rOM();setTimeout(()=>omSync(),2500);
 const _wd1=wData;wData=function(){const d=_wd1();d.om=S.oms&&S.oms.v!=null?S.oms.v:null;return d};
+
+/* Budget plus compact : formulaire replié */
+(function(){const BF=$('bform');if(!BF)return;BF.classList.add('bfc');BF.insertAdjacentHTML('beforebegin','<button id="bopen" class="bopen">＋ Ajouter une opération</button>');
+  window.bOpen=function(on){BF.classList.toggle('on',on);$('bopen').hidden=on;$('bfx').hidden=!on;if(on)setTimeout(()=>{BF.scrollIntoView({behavior:'smooth',block:'center'});$('ba').focus()},80)};
+  $('bopen').onclick=()=>bOpen(true);const _bF=bForm;bForm=function(x){_bF(x);bOpen(!!x)};bOpen(false)})();
 </script>
 </body>
 </html>
