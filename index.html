@@ -79,6 +79,11 @@ html .brc,[data-style] .brc{padding:4px 6px!important;font-size:12.5px!important
 .blim{padding:10px 12px!important}.blim .blf{font-size:11.5px}
 .bt{grid-template-columns:repeat(4,1fr)!important}.bt>div{min-width:0}.bt b{font-size:13.5px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bt em{font-size:9px!important;letter-spacing:.04em!important}.bt small{font-size:9px!important;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:600px){.bt{grid-template-columns:repeat(2,1fr)!important}.bt b{font-size:15px!important}}
+
+.omask{margin-bottom:12px;padding:12px;border-radius:14px;border:1.5px solid #ff7900;background:color-mix(in srgb,#ff7900 8%,var(--panel))}.omask>b{display:block;font-size:13.5px;margin-bottom:6px}
+.omq{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 0;border-top:1px dashed var(--bd)}.omq .omt{flex:1;min-width:150px}.omqb{display:flex;gap:6px}
+html .omqb button,[data-style] .omqb button{font-size:11.5px!important;padding:6px 10px!important;min-height:0!important;text-transform:none!important;letter-spacing:0!important}
+.oma.i{color:#7c5cff}.omiv{font-size:11px;font-weight:600;color:#7c5cff;text-align:right}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&family=Amatic+SC:wght@700&family=Playfair+Display:ital,wght@0,800;0,900;1,400&display=swap" rel="stylesheet">
@@ -1397,7 +1402,7 @@ function ensure(){S.links=S.links||[];S.todos=S.todos||[];S.proj=S.proj||{};['to
 function mrg(a,b){
   const o=JSON.parse(JSON.stringify(a)),A=a||{},B=b||{};
   const u=(x,y)=>{const m=new Map();[...(x||[]),...(y||[])].forEach(i=>{if(i&&!m.has(i.id))m.set(i.id,i)});return[...m.values()]};
-  o.links=u(A.links,B.links);o.todos=u(A.todos,B.todos);o.cd=u(A.cd,B.cd);o.bd=u(A.bd,B.bd);o.media=A.media||B.media;o.hk=A.hk||B.hk;o.hg=A.hg||B.hg;o.sl=Object.assign({},B.sl,A.sl);o.sav=u(A.sav,B.sav);o.omx=Object.assign({},B.omx,A.omx);o.omc=Object.assign({},B.omc,A.omc);o.oms=((A.oms||{}).t||'')>=((B.oms||{}).t||'')?A.oms:B.oms;o.sub=u(A.sub,B.sub);o.wt=Object.assign({},B.wt,A.wt);o.bdg=Object.assign({},B.bdg,A.bdg);o.slg=A.slg||B.slg;o.wtg=A.wtg||B.wtg;o.ytw=[...new Set([...(A.ytw||[]),...(B.ytw||[])])].slice(0,200);o.ytm=A.ytm||B.ytm;o.mmq=A.mmq||B.mmq;o.pf=Object.assign({},B.pf,A.pf);o.hide=Object.assign({},B.hide,A.hide);
+  o.links=u(A.links,B.links);o.todos=u(A.todos,B.todos);o.cd=u(A.cd,B.cd);o.bd=u(A.bd,B.bd);o.media=A.media||B.media;o.hk=A.hk||B.hk;o.hg=A.hg||B.hg;o.sl=Object.assign({},B.sl,A.sl);o.sav=u(A.sav,B.sav);o.omx=Object.assign({},B.omx,A.omx);o.omInit=A.omInit||B.omInit;o.omc=Object.assign({},B.omc,A.omc);o.oms=((A.oms||{}).t||'')>=((B.oms||{}).t||'')?A.oms:B.oms;o.sub=u(A.sub,B.sub);o.wt=Object.assign({},B.wt,A.wt);o.bdg=Object.assign({},B.bdg,A.bdg);o.slg=A.slg||B.slg;o.wtg=A.wtg||B.wtg;o.ytw=[...new Set([...(A.ytw||[]),...(B.ytw||[])])].slice(0,200);o.ytm=A.ytm||B.ytm;o.mmq=A.mmq||B.mmq;o.pf=Object.assign({},B.pf,A.pf);o.hide=Object.assign({},B.hide,A.hide);
   o.proj={};['todo','doing','done'].forEach(k=>o.proj[k]=u((A.proj||{})[k],(B.proj||{})[k]));
   o.hab=u(A.hab,B.hab).map(h=>{const x=(A.hab||[]).find(z=>z.id===h.id),y=(B.hab||[]).find(z=>z.id===h.id);return Object.assign({},h,{d:Object.assign({},x&&x.d,y&&y.d)})});
   o.ev={};new Set([...Object.keys(A.ev||{}),...Object.keys(B.ev||{})]).forEach(k=>o.ev[k]=u((A.ev||{})[k],(B.ev||{})[k]));
@@ -2769,18 +2774,21 @@ function omIngest(list){S.omx=S.omx||{};S.oms=S.oms||{};let n=0,last=null;const 
     if(o.k==='cancel'){if(S.omx[o.key])return;S.omx[o.key]=o.d;const was=S.bd.find(y=>y.id==='om_'+o.ref);S.omx[o.ref]=S.omx[o.ref]||o.d;if(was){S.bd=S.bd.filter(y=>y!==was);n++;cx.push(was)}return}
     if((o.k!=='d'&&o.k!=='g')||!o.a||S.omx[o.key])return;
     const id='om_'+o.key;S.omx[o.key]=o.d;if(S.bd.some(y=>y.id===id))return;
-    S.bd.push({id,d:o.d,k:o.k,a:o.a+(o.k==='d'?o.fee:0),t:'📱 '+o.t+(o.ty==='tr'||o.ty==='dep'||o.ty==='rec'?(o.who?' '+(o.ty==='tr'?'vers':'de')+' '+omMask(o.who):''):'')+(o.fee?' (frais '+nfm(o.fee)+')':''),b:'',c:omCat(o),om:o.who||'',omt:o.tm||''});n++;last=o});
+    S.bd.push({id,d:o.d,k:o.k,a:o.a+(o.k==='d'?o.fee:0),t:'📱 '+o.t+(o.ty==='tr'||o.ty==='dep'||o.ty==='rec'?(o.who?' '+(o.ty==='tr'?'vers':'de')+' '+omMask(o.who):''):'')+(o.fee?' (frais '+nfm(o.fee)+')':''),b:'',c:omCat(o),om:o.who||'',omt:o.tm||'',ask:o.k==='d'?1:0});n++;last=o});
   const ks=Object.keys(S.omx);if(ks.length>800)ks.sort((a,b)=>S.omx[a]<S.omx[b]?-1:1).slice(0,ks.length-800).forEach(k=>delete S.omx[k]);
   return {n,last,cx}}
 let omBusy=false,omSet=false,omPaste=false;
 async function omSync(quiet){if(!S.hk||omBusy)return;omBusy=true;try{const r=await sbRpc('dash_sms_get',{p_id:S.hk});if(Array.isArray(r)){const {n,last,cx}=omIngest(r);LS.s('dash:omt',Date.now());
+  if(S.oms&&S.oms.v!=null&&!S.bd.some(y=>y.id==='om_init')&&!S.omInit){S.omInit=1;S.bd.push({id:'om_init',d:today(),k:'g',a:S.oms.v,t:'📱 Argent sur Orange Money (départ)',b:'',c:'autre'});save();if(window.rB)rB();toast('📱 Solde ajouté aux gains',fmtM(S.oms.v)+' déjà sur ton compte Orange Money.')}
+  {const ak=S.bd.filter(y=>y.ask).length;if(n&&ak&&!quiet)setTimeout(()=>toast('🤔 Dépense ou investissement ?',ak+' opération'+(ak>1?'s':'')+' Orange Money à classer dans Argent.'),600)}
   if(cx.length)toast('↩️ Opération annulée',cx.map(x=>x.t.replace(/^📱 /,'')+' · '+fmtM(x.a)).join(', ')+' : retirée du budget.');
   if(n){save();if(window.rB)rB();if(!quiet&&n>cx.length)toast('📱 Orange Money',n-cx.length===1&&last?(last.k==='d'?'−':'+')+fmtM(last.a)+' · '+last.t:(n-cx.length)+' opérations ajoutées au budget.')}else if(Object.keys(S.oms||{}).length)save()}}catch(e){}omBusy=false;rOM()}
 function rOM(){const e=$('omd');if(!e)return;const sv=S.oms||{},ops=S.bd.filter(x=>String(x.id).startsWith('om_')).sort((a,b)=>(b.d+(b.omt||''))<(a.d+(a.omt||''))?-1:1),ym=today().slice(0,7),mo=ops.filter(x=>String(x.d).startsWith(ym)),lt=+LS.g('dash:omt')||0;
   const catSel=x=>{const L=x.k==='g'?GCAT:BCAT;return `<select data-omc="${x.id}" aria-label="Catégorie">${L.map(c=>`<option value="${c[0]}"${c[0]===x.c?' selected':''}>${c[1]} ${c[2]}</option>`).join('')}</select>`};
-  e.innerHTML=(sv.v!=null||ops.length?`<div class="omtop"><div><span>Solde Orange Money</span><b>${sv.v!=null?fmtM(sv.v):'—'}</b><em>${sv.t?'au '+fmtD(sv.t.slice(0,10))+' à '+sv.t.slice(11):'Pas encore reçu'}</em></div>${sv.card!=null?`<div><span>💳 Carte Mastercard</span><b>${fmtM(sv.card)}</b><em>dernière recharge le ${fmtD(sv.ct.slice(0,10))}</em></div>`:''}</div>
+  const ask=ops.filter(x=>x.ask);const askH=ask.length?`<div class="omask"><b>🤔 Dépense ou investissement ?</b>${ask.map(x=>`<div class="omq"><div class="omt"><b>${esc(x.t.replace(/^📱 /,''))}</b><span>${fmtD(x.d)}${x.omt?' · '+x.omt:''} · ${fmtM(x.a)}</span></div><div class="omqb"><button data-omk="d" data-omq="${x.id}">− Dépense</button><button data-omk="i" data-omq="${x.id}">↗ Investissement</button></div></div>`).join('')}</div>`:'';
+  e.innerHTML=askH+(sv.v!=null||ops.length?`<div class="omtop"><div><span>Solde Orange Money</span><b>${sv.v!=null?fmtM(sv.v):'—'}</b><em>${sv.t?'au '+fmtD(sv.t.slice(0,10))+' à '+sv.t.slice(11):'Pas encore reçu'}</em></div>${sv.card!=null?`<div><span>💳 Carte Mastercard</span><b>${fmtM(sv.card)}</b><em>dernière recharge le ${fmtD(sv.ct.slice(0,10))}</em></div>`:''}</div>
     <div class="hst" style="margin:8px 0"><span>Ce mois : sorties <b>${fmtM(mo.filter(x=>x.k==='d').reduce((a,x)=>a+x.a,0))}</b></span><span>entrées <b>${fmtM(mo.filter(x=>x.k==='g').reduce((a,x)=>a+x.a,0))}</b></span></div>
-    ${ops.slice(0,8).map(x=>`<div class="omr"><span class="bk ${x.k}">${x.k==='g'?'+':'−'}</span><div class="omt"><b>${esc(x.t.replace(/^📱 /,''))}</b><span>${fmtD(x.d)}${x.omt?' · '+x.omt:''}</span></div><div class="oma ${x.k}">${x.k==='g'?'+':'−'}${fmtM(x.a)}</div>${catSel(x)}</div>`).join('')}
+    ${ops.slice(0,8).map(x=>`<div class="omr"><span class="bk ${x.k}">${x.k==='g'?'+':x.k==='i'?'↗':'−'}</span><div class="omt"><b>${esc(x.t.replace(/^📱 /,''))}</b><span>${fmtD(x.d)}${x.omt?' · '+x.omt:''}</span></div><div class="oma ${x.k}">${x.k==='g'?'+':'−'}${fmtM(x.a)}</div>${x.k==='i'?'<span class="omiv">Investissement</span>':catSel(x)}</div>`).join('')}
     <div class="hint">${lt?'Vérifié '+ago(lt)+' · ':''}Les opérations sont ajoutées toutes seules à ton budget. Change la catégorie ici si besoin : pour un même numéro, je m’en souviendrai.</div>`
    :'<div class="empty">Tes paiements, transferts et dépôts Orange Money arrivent ici tout seuls, grâce aux SMS de OFM MALI. Touche « Configurer » : c’est à faire une seule fois.</div>')
   +`<div class="row hact"><button class="pri" data-omr>↻ Actualiser</button><button data-omcfg>${omSet?'Masquer':'⚙ Configurer'}</button><button data-omp>📋 Coller des SMS</button></div>`
@@ -2795,7 +2803,8 @@ function rOM(){const e=$('omd');if(!e)return;const sv=S.oms||{},ops=S.bd.filter(
     <p><b>2.</b> Teste : fais une petite opération (ou attends la prochaine), puis touche <b>↻ Actualiser</b>.</p>
     <p class="hint">Seul le texte des SMS qui contiennent « OFM » est envoyé. Ton code Orange Money ne quitte jamais ton téléphone.</p></div>`:'')}
 $('omd').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
-  if('omr' in d){await omSync();toast('📱 Orange Money','À jour.')}
+  if(d.omq){const x=S.bd.find(y=>y.id===d.omq);if(!x)return;x.k=d.omk;delete x.ask;if(x.k==='i')x.c='';save();if(window.rB)rB();rOM();toast(x.k==='i'?'↗ Investissement':'− Dépense',x.t.replace(/^📱 /,'')+' · '+fmtM(x.a))}
+  else if('omr' in d){await omSync();toast('📱 Orange Money','À jour.')}
   else if('omcfg' in d){omSet=!omSet;rOM()}
   else if('omp' in d){omPaste=!omPaste;rOM();if(omPaste)setTimeout(()=>$('omtx').focus(),50)}
   else if('omi' in d){const t=$('omtx').value;const parts=t.split(/(?<=OFM\s*MALI\.?|OFMM\.?)/i).map(x=>x.trim()).filter(x=>x.length>15);const {n}=omIngest(parts.map(b=>({b,t:new Date().toISOString()})));
