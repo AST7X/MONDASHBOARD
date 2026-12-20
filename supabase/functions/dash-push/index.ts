@@ -97,6 +97,16 @@ async function handle(row: any, manual: boolean) {
     if (w.w === lastMon && w.n) add(`📊 Habitudes : ${w.met}/${w.n} respectée${w.met > 1 ? "s" : ""}`, list((w.l || []).map((x: any) => `${x.ok >= x.g ? "✓" : "✗"} ${x.n} ${x.ok}/${x.g}`), 4) + (w.met === w.n ? " 🏆" : ""), "habweek", SITE + "#focus");
     else add("📊 Bilan des habitudes", "Ouvre le Dashboard pour voir si tu as respecté tes habitudes la semaine dernière.", "habweek", SITE + "#focus");
   });
+  // pas du jour, le soir (données envoyées par le raccourci iPhone)
+  if (cfg.stp && /^[0-9a-f]{32}$/.test(cfg.hk || "") && hm >= (cfg.stt || "20:30") && !st.sent["steps:" + day]) {
+    const h = await rpc("dash_srv_health", { p_id: cfg.hk, p_day: day }).catch(() => null);
+    if (h && h.s != null) {
+      st.sent["steps:" + day] = 1;
+      const g = +cfg.hg || 10000, n = (x: number) => Math.round(x).toLocaleString("fr-FR"), kc = h.k ? ` · ${n(h.k)} kcal brûlées` : "";
+      if (h.s >= g) add("🎉 Objectif de pas atteint !", `${n(h.s)} pas aujourd’hui${kc}. Bravo !`, "steps", SITE + "#focus");
+      else { const r = g - h.s, mn = Math.max(5, Math.round(r / 100 / 5) * 5); add(`👟 Encore ${n(r)} pas`, `Tu es à ${n(h.s)} / ${n(g)} pas aujourd’hui${kc}. Une marche d’environ ${mn} min et c’est bon !`, "steps", SITE + "#focus"); }
+    }
+  }
   if (cfg.wk !== 0 && P.weekday === "Sun" && hm >= "18:00") once("week", () => add("📝 Bilan de la semaine", "Prends 5 minutes pour faire le point et fixer tes 3 priorités.", "week", SITE + "#perso"));
   for (const k of Object.keys(st.sent)) if (k.slice(-10) < day) delete st.sent[k];
 

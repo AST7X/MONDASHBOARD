@@ -839,7 +839,7 @@ html #lkf,[data-style] #lkf{background:none!important;border:0!important;color:v
 
  <section class="card" id="rcard" data-tab="outils"><h2>Apparence</h2><div class="rg"><div id="sw"></div><select id="bg" aria-label="Fond 3D"><option value="0">Formes</option><option value="1">Vagues</option><option value="2">Galaxie</option><option value="3">Grille</option></select><button id="ik">Style</button><button id="fc">◎ Focus</button><button id="theme" aria-label="Changer de thème">◐ Thème</button></div></section>
 
- <section class="card" id="nfcard" data-tab="outils"><h2>Notifications</h2><div class="ntr"><button class="pri" id="nfon">Activer</button><button id="nftest">Tester</button></div><label class="nl"><input type="checkbox" id="nfp"> Fin du Pomodoro</label><label class="nl"><input type="checkbox" id="nfh"> Habitudes à cocher <input type="time" id="nfht"></label><label class="nl"><input type="checkbox" id="nfm"> Programme du jour <input type="time" id="nfmt"></label><label class="nl"><input type="checkbox" id="nfd"> Rappels de projets (avant l’échéance)</label><label class="nl"><input type="checkbox" id="nfmd"> Nouvelles publications de mes médias</label><label class="nl"><input type="checkbox" id="nfmm"> Résumé des médias le matin</label><label class="nl"><input type="checkbox" id="nfwk"> Bilan du dimanche (18 h)</label>
+ <section class="card" id="nfcard" data-tab="outils"><h2>Notifications</h2><div class="ntr"><button class="pri" id="nfon">Activer</button><button id="nftest">Tester</button></div><label class="nl"><input type="checkbox" id="nfp"> Fin du Pomodoro</label><label class="nl"><input type="checkbox" id="nfh"> Habitudes à cocher <input type="time" id="nfht"></label><label class="nl"><input type="checkbox" id="nfm"> Programme du jour <input type="time" id="nfmt"></label><label class="nl"><input type="checkbox" id="nfd"> Rappels de projets (avant l’échéance)</label><label class="nl"><input type="checkbox" id="nfmd"> Nouvelles publications de mes médias</label><label class="nl"><input type="checkbox" id="nfmm"> Résumé des médias le matin</label><label class="nl"><input type="checkbox" id="nfsp"> Pas du jour (le soir) <input type="time" id="nfspt"></label><label class="nl"><input type="checkbox" id="nfwk"> Bilan du dimanche (18 h)</label>
 <div class="czh3" style="margin-top:12px">Même appli fermée (comme Snapchat)</div><div class="row"><button class="pri" id="psa">Activer sur cet appareil</button><button id="pst2" hidden>Tester appli fermée</button><button id="psx" hidden>Désactiver</button></div><div class="hint" id="psst"></div><div class="hint" id="nfst"></div></section>
 
  <section class="card" id="dcard" data-tab="perso"><h2>Sauvegarde &amp; synchro</h2><div class="row"><button id="ex">Exporter</button><button id="im">Importer</button></div><input type="file" id="imf" accept=".json,application/json" hidden><div class="hint" id="syn">☁ Synchronisation…</div><div class="hint" id="dm"></div><div class="czh3">Sauvegardes automatiques</div><div id="bkl"></div><div id="sync"></div></section>
@@ -2006,7 +2006,7 @@ function psCfg(){const n=S.nt||{},t0=today(),ev={};for(let i=0;i<14;i++){const k
     proj:COLS.flatMap(([k])=>k==='done'?[]:S.proj[k]).filter(p=>p.due&&p.rm!=='n').map(p=>({t:String(p.t).slice(0,80),due:p.due,rm:p.rm===undefined||p.rm===''?1:+p.rm})).slice(0,60),
     hbt:S.hab.filter(h=>h.d[t0]===undefined).map(h=>String(h.n).slice(0,40)),hbn:S.hab.length,
     hbw:(()=>{const r=habReport(dAdd(monOf(new Date()),-7));return {w:r.mon,met:r.met,n:r.L.length,l:r.L.map(x=>({n:String(x.h.n).slice(0,40),ok:x.ok,g:x.g}))}})(),
-    ev,td:S.todos.filter(t=>!t.x&&(!t.r||!t.nx||t.nx<=t0)).length}}
+    ev,td:S.todos.filter(t=>!t.x&&(!t.r||!t.nx||t.nx<=t0)).length,stp:n.stp===0||!S.hk?0:1,stt:n.stt||'20:30',hk:S.hk||'',hg:+S.hg||10000}}
 let psT=0;function psQueue(){if(!srvOn())return;clearTimeout(psT);psT=setTimeout(psSend,2500)}
 async function psSend(){if(!srvOn()||!navigator.onLine)return;const c=psCfg(),sig=JSON.stringify(c);if(sig===LS.g('dash:psig'))return;try{await sbRpc('dash_push_set',{p_id:pid(),p_sub:null,p_cfg:c});LS.s('dash:psig',sig)}catch(e){}}
 function rPs(){const on=srvOn();$('psa').textContent=on?'Réactiver':'Activer sur cet appareil';$('psx').hidden=!on;$('pst2').hidden=!on;
@@ -2206,6 +2206,7 @@ function rWr(){const e=$('wrv');if(!e)return;const ae=document.activeElement;if(
 $('wrv').onclick=e=>{const b=e.target.closest('[data-wo]');if(!b)return;wkOff=Math.min(0,wkOff+ +b.dataset.wo);rWr()};
 rWr();
 setInterval(()=>{const n=S.nt||{},d=new Date();if(srvOn()||!n.on||n.wk===0||d.getDay()!==0||d.toTimeString().slice(0,5)<'18:00')return;const k='dash:n:wk:'+today();if(LS.g(k))return;LS.s(k,'1');const s=wkStats(wkKey(d));notify('📝 Bilan de la semaine',`${s.t} tâches, ${s.p.length} projet${s.p.length>1?'s':''} terminé${s.p.length>1?'s':''}, ${fmtMin(s.f)} de focus. Prends 5 minutes pour ton bilan.`,'wk')},60000);
+$('nfsp').checked=(S.nt||{}).stp!==0;$('nfspt').value=(S.nt||{}).stt||'20:30';$('nfsp').onchange=e=>{S.nt.stp=e.target.checked?1:0;save();if(window.rHealth)rHealth()};$('nfspt').onchange=e=>{S.nt.stt=e.target.value||'20:30';save();if(window.rHealth)rHealth()};
 $('nfwk').checked=(S.nt||{}).wk!==0;$('nfwk').onchange=e=>{S.nt.wk=e.target.checked?1:0;save()};
 
 /* ===== Objectifs de l'année ===== */
@@ -2316,7 +2317,7 @@ const HELP={
  nfcard:'Active les notifications pour être prévenu même appli fermée. Choisis ce que tu reçois et à quelle heure.',
  dcard:'Sauvegarde, restauration et synchronisation téléphone ⇄ ordinateur. Tes données restent à toi et sont chiffrées.',
  ncard:'Un bloc-notes rapide, enregistré automatiquement.',
- hecard:'Tes pas et calories actives du jour, envoyés par l’app Raccourcis de ton iPhone (depuis l’app Santé). Touche ⚙ Configurer une seule fois, puis ↻ Mettre à jour quand tu veux.',
+ hecard:'Tes pas et calories actives du jour, envoyés par l’app Raccourcis de ton iPhone (depuis l’app Santé). Touche ⚙ Configurer une seule fois, puis ↻ Mettre à jour quand tu veux. Chaque soir, une notification te dit combien de pas il te reste (heure réglable dans Outils › Notifications).',
  pscard:'L’état de tous tes projets : avancement global et prochaines échéances.',
  pcard:'Un projet passe de « À faire » à « En cours », puis « Terminé » (flèches → ou glisser). Touche un projet pour ouvrir sa fiche : étapes, échéance, rappel, notes. Les modèles (⚙) créent les étapes pour toi.'};
 function helpInit(){document.querySelectorAll('.grid>.card[id]').forEach(c=>{const t=HELP[c.id];if(!t||c.querySelector('.chq'))return;const h=c.querySelector(':scope h2');if(!h)return;const b=document.createElement('button');b.className='chq';b.type='button';b.textContent='?';b.setAttribute('aria-label','À quoi sert cette carte ?');b.dataset.chq=c.id;
@@ -2398,7 +2399,7 @@ function rHealth(){const e=$('hlth');if(!e)return;const g=+S.hg||10000,t0=today(
   e.innerHTML=(td||hD.length?`<div class="hmain"><div class="hring">${ring(pc)}</div><div class="hnum"><b>${nfm(st)}</b><span>pas aujourd’hui · objectif ${nfm(g)}</span><b class="hk">🔥 ${nfm(kc)} kcal</b><span>calories actives brûlées</span></div></div>
     <div class="hbars">${days.map(x=>`<div class="hb${x.k===t0?' td':''}${x.s>=g?' ok':''}" title="${nfm(x.s)} pas · ${nfm(x.c)} kcal"><i style="height:${Math.max(3,Math.round(x.s/mx*90))}px"></i><span>${x.l}</span></div>`).join('')}<u style="bottom:${18+Math.round(g/mx*90)}px"></u></div>
     <div class="hst"><span>Moyenne 7 j : <b>${nfm(avg)}</b> pas</span><span>Objectif atteint : <b>${ok}/7</b> j</span></div>
-    <div class="hint" style="margin-top:6px">${last?'Mis à jour '+ago(Date.parse(last)):''}${st>=g?' · 🎉 Objectif du jour atteint !':st?' · encore '+nfm(g-st)+' pas':''}</div>`
+    <div class="hint" style="margin-top:6px">${(S.nt||{}).stp!==0?'🔔 Bilan des pas à '+((S.nt||{}).stt||'20:30')+' · ':''}${last?'Mis à jour '+ago(Date.parse(last)):''}${st>=g?' · 🎉 Objectif du jour atteint !':st?' · encore '+nfm(g-st)+' pas':''}</div>`
     :`<div class="empty">Relie l’app Santé de ton iPhone pour voir ici tes pas et tes calories brûlées. Touche « Configurer » : c’est à faire une seule fois.</div>`)
     +`<div class="row hact"><button class="pri" data-hrun>↻ Mettre à jour</button><button data-hcfg>${hSet?'Masquer la configuration':'⚙ Configurer'}</button><label class="hgl">Objectif <input data-hg type="number" min="1000" step="500" value="${g}" inputmode="numeric"></label></div>`+(hSet?setup:'')}
 $('hlth').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
