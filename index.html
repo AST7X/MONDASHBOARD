@@ -84,6 +84,12 @@ html .brc,[data-style] .brc{padding:4px 6px!important;font-size:12.5px!important
 .omq{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 0;border-top:1px dashed var(--bd)}.omq .omt{flex:1;min-width:150px}.omqb{display:flex;gap:6px}
 html .omqb button,[data-style] .omqb button{font-size:11.5px!important;padding:6px 10px!important;min-height:0!important;text-transform:none!important;letter-spacing:0!important}
 .oma.i{color:#7c5cff}.omiv{font-size:11px;font-weight:600;color:#7c5cff;text-align:right}
+.nbh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}.nbh b{font-size:14px}.nbh .row{gap:6px}
+#nbt{min-height:110px}.nbs{font-size:12px;opacity:.6;min-height:16px}
+.nbm{background:rgba(124,92,255,.12);border-radius:12px;padding:10px 12px;margin:8px 0;font-size:13px;line-height:1.4}
+.nbl{display:flex;flex-direction:column;gap:8px;margin-top:8px}.nbi{border:1px solid rgba(127,127,127,.2);border-radius:12px;padding:10px 12px;cursor:pointer}
+.nbi b{font-size:12px;opacity:.7;display:block;margin-bottom:3px}.nbi p{margin:0;font-size:14px;white-space:pre-wrap;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.nbi.op p{display:block}
+#nbq{width:100%;margin-top:10px}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&family=Amatic+SC:wght@700&family=Playfair+Display:ital,wght@0,800;0,900;1,400&display=swap" rel="stylesheet">
@@ -877,6 +883,7 @@ html #lkf,[data-style] #lkf{background:none!important;border:0!important;color:v
 
  <section class="card full" id="wrcard" data-tab="perso"><h2>Bilan de la semaine</h2><div id="wrv"></div></section>
  <section class="card full" id="gcard" data-tab="perso"><h2>Objectifs de l’année</h2><div id="gls"></div></section>
+ <section class="card full" id="nbcard" data-tab="perso"><h2>Mes notes du soir</h2><div id="nbd"></div></section>
  <section class="card full" id="jcard" data-tab="perso"><h2>Journal &amp; humeur</h2><div class="moods" id="moods"></div><textarea id="jt" placeholder="Comment s’est passée ta journée ?"></textarea><div style="display:flex;justify-content:flex-end;margin:6px 0"><button class="mic" data-mic="jt" aria-label="Dicter">🎙 Dicter</button></div><div id="jh"></div></section>
 
  <section class="card full" id="acard" data-tab="analyse"><h2>Mes gains</h2><div class="row"><select id="anb" aria-label="Business"><option value="">Tous les business</option></select><select id="anr" aria-label="Période"><option value="3">3 mois</option><option value="6" selected>6 mois</option><option value="12">12 mois</option></select></div><div class="bt" id="ank"></div><div id="ach"></div></section>
@@ -917,7 +924,7 @@ html #lkf,[data-style] #lkf{background:none!important;border:0!important;color:v
 
  <section class="card" id="rcard" data-tab="outils"><h2>Apparence</h2><div class="rg"><div id="sw"></div><select id="bg" aria-label="Fond 3D"><option value="0">Formes</option><option value="1">Vagues</option><option value="2">Galaxie</option><option value="3">Grille</option></select><button id="ik">Style</button><button id="fc">◎ Focus</button><button id="theme" aria-label="Changer de thème">◐ Thème</button></div></section>
 
- <section class="card" id="nfcard" data-tab="outils"><h2>Notifications</h2><div class="ntr"><button class="pri" id="nfon">Activer</button><button id="nftest">Tester</button></div><label class="nl"><input type="checkbox" id="nfp"> Fin du Pomodoro</label><label class="nl"><input type="checkbox" id="nfh"> Habitudes à cocher <input type="time" id="nfht"></label><label class="nl"><input type="checkbox" id="nfm"> Programme du jour <input type="time" id="nfmt"></label><label class="nl"><input type="checkbox" id="nfd"> Rappels de projets (avant l’échéance)</label><label class="nl"><input type="checkbox" id="nfmd"> Nouvelles publications de mes médias</label><label class="nl"><input type="checkbox" id="nfmm"> Résumé des médias le matin</label><label class="nl"><input type="checkbox" id="nfsp"> Pas du jour (le soir) <input type="time" id="nfspt"></label><label class="nl"><input type="checkbox" id="nfhr"> Bilan santé du lundi</label><label class="nl"><input type="checkbox" id="nfsb"> Abonnements : la veille du prélèvement</label><label class="nl"><input type="checkbox" id="nfom"> Orange Money : à chaque achat, transfert ou dépôt</label><label class="nl"><input type="checkbox" id="nfsl"> Rappel « Comment as-tu dormi ? » (matin)</label><label class="nl"><input type="checkbox" id="nfwk"> Bilan du dimanche (18 h)</label>
+ <section class="card" id="nfcard" data-tab="outils"><h2>Notifications</h2><div class="ntr"><button class="pri" id="nfon">Activer</button><button id="nftest">Tester</button></div><label class="nl"><input type="checkbox" id="nfp"> Fin du Pomodoro</label><label class="nl"><input type="checkbox" id="nfh"> Habitudes à cocher <input type="time" id="nfht"></label><label class="nl"><input type="checkbox" id="nfm"> Programme du jour <input type="time" id="nfmt"></label><label class="nl"><input type="checkbox" id="nfd"> Rappels de projets (avant l’échéance)</label><label class="nl"><input type="checkbox" id="nfmd"> Nouvelles publications de mes médias</label><label class="nl"><input type="checkbox" id="nfmm"> Résumé des médias le matin</label><label class="nl"><input type="checkbox" id="nfsp"> Pas du jour (le soir) <input type="time" id="nfspt"></label><label class="nl"><input type="checkbox" id="nfhr"> Bilan santé du lundi</label><label class="nl"><input type="checkbox" id="nfsb"> Abonnements : la veille du prélèvement</label><label class="nl"><input type="checkbox" id="nfom"> Orange Money : à chaque achat, transfert ou dépôt</label><label class="nl"><input type="checkbox" id="nfnb"> Notes du soir : rappel pour écrire <input type="time" id="nfnbt"></label><label class="nl"><input type="checkbox" id="nfnbr"> … et me rappeler ce que j’ai écrit la veille</label><label class="nl"><input type="checkbox" id="nfsl"> Rappel « Comment as-tu dormi ? » (matin)</label><label class="nl"><input type="checkbox" id="nfwk"> Bilan du dimanche (18 h)</label>
 <div class="czh3" style="margin-top:12px">Même appli fermée (comme Snapchat)</div><div class="row"><button class="pri" id="psa">Activer sur cet appareil</button><button id="pst2" hidden>Tester appli fermée</button><button id="psx" hidden>Désactiver</button></div><div class="hint" id="psst"></div><div class="hint" id="nfst"></div></section>
 
  <section class="card" id="dcard" data-tab="perso"><h2>Sauvegarde &amp; synchro</h2><div class="row"><button id="ex">Exporter</button><button id="im">Importer</button></div><input type="file" id="imf" accept=".json,application/json" hidden><div class="hint" id="syn">☁ Synchronisation…</div><div class="hint" id="dm"></div><div class="czh3">Sauvegardes automatiques</div><div id="bkl"></div><div id="sync"></div></section>
@@ -1398,11 +1405,11 @@ $('as').onclick=()=>ask($('ai').value);$('ai').onkeydown=e=>{if(e.key==='Enter')
 [['Résume ma journée','Fais-moi un point sur ma journée : tâches, projets, habitudes, événements et humeur.'],['Priorise mes tâches','Aide-moi à prioriser mes tâches du jour.'],['Lis mes mails non lus','Lis mes mails non lus et dis-moi lesquels semblent importants.'],['Planifie ma semaine','Propose un plan pour ma semaine d’après mes projets et événements, et ajoute ce que je valide.']].forEach(([l,q])=>{const b=document.createElement('button');b.textContent=l;b.onclick=()=>ask(q);$('chips').appendChild(b)});
 
 /* données communes */
-function ensure(){S.links=S.links||[];S.todos=S.todos||[];S.proj=S.proj||{};['todo','doing','done'].forEach(k=>S.proj[k]=S.proj[k]||[]);S.hab=S.hab||[];S.ev=S.ev||{};S.cd=S.cd||[];S.jr=S.jr||{};S.bd=S.bd||[];S.cur=S.cur||'€';S.nt=S.nt||{on:0,h:'21:00',m:'08:00',pomo:1,hab:1,mt:1,due:1};S.pf=Object.assign(DEFPF(),S.pf||{});S.hide=S.hide||{};S.nh=Array.isArray(S.nh)?S.nh:[];S.notes=S.notes||'';S.tlog=S.tlog||{};S.flog=S.flog||{};S.wr=S.wr||{};S.goals=S.goals||[];S.lay=S.lay||{};S.wide=S.wide||{};S.bl=S.bl||{};S.brec=S.brec||[];S.sl=S.sl||{};S.wt=S.wt||{};S.bdg=S.bdg||{};S.sav=S.sav||[];S.sub=S.sub||[];S.omx=S.omx||{};S.omc=S.omc||{};S.oms=S.oms||{}}
+function ensure(){S.links=S.links||[];S.todos=S.todos||[];S.proj=S.proj||{};['todo','doing','done'].forEach(k=>S.proj[k]=S.proj[k]||[]);S.hab=S.hab||[];S.ev=S.ev||{};S.cd=S.cd||[];S.jr=S.jr||{};S.bd=S.bd||[];S.cur=S.cur||'€';S.nt=S.nt||{on:0,h:'21:00',m:'08:00',pomo:1,hab:1,mt:1,due:1};S.pf=Object.assign(DEFPF(),S.pf||{});S.hide=S.hide||{};S.nh=Array.isArray(S.nh)?S.nh:[];S.notes=S.notes||'';S.tlog=S.tlog||{};S.flog=S.flog||{};S.wr=S.wr||{};S.goals=S.goals||[];S.lay=S.lay||{};S.wide=S.wide||{};S.bl=S.bl||{};S.brec=S.brec||[];S.sl=S.sl||{};S.wt=S.wt||{};S.bdg=S.bdg||{};S.sav=S.sav||[];S.sub=S.sub||[];S.omx=S.omx||{};S.omc=S.omc||{};S.oms=S.oms||{};S.nb=S.nb||{}}
 function mrg(a,b){
   const o=JSON.parse(JSON.stringify(a)),A=a||{},B=b||{};
   const u=(x,y)=>{const m=new Map();[...(x||[]),...(y||[])].forEach(i=>{if(i&&!m.has(i.id))m.set(i.id,i)});return[...m.values()]};
-  o.links=u(A.links,B.links);o.todos=u(A.todos,B.todos);o.cd=u(A.cd,B.cd);o.bd=u(A.bd,B.bd);o.media=A.media||B.media;o.hk=A.hk||B.hk;o.hg=A.hg||B.hg;o.sl=Object.assign({},B.sl,A.sl);o.sav=u(A.sav,B.sav);o.omx=Object.assign({},B.omx,A.omx);o.omInit=A.omInit||B.omInit;o.omc=Object.assign({},B.omc,A.omc);o.oms=((A.oms||{}).t||'')>=((B.oms||{}).t||'')?A.oms:B.oms;o.sub=u(A.sub,B.sub);o.wt=Object.assign({},B.wt,A.wt);o.bdg=Object.assign({},B.bdg,A.bdg);o.slg=A.slg||B.slg;o.wtg=A.wtg||B.wtg;o.ytw=[...new Set([...(A.ytw||[]),...(B.ytw||[])])].slice(0,200);o.ytm=A.ytm||B.ytm;o.mmq=A.mmq||B.mmq;o.pf=Object.assign({},B.pf,A.pf);o.hide=Object.assign({},B.hide,A.hide);
+  o.links=u(A.links,B.links);o.todos=u(A.todos,B.todos);o.cd=u(A.cd,B.cd);o.bd=u(A.bd,B.bd);o.media=A.media||B.media;o.hk=A.hk||B.hk;o.hg=A.hg||B.hg;o.sl=Object.assign({},B.sl,A.sl);o.sav=u(A.sav,B.sav);o.omx=Object.assign({},B.omx,A.omx);o.omInit=A.omInit||B.omInit;o.omc=Object.assign({},B.omc,A.omc);o.oms=((A.oms||{}).t||'')>=((B.oms||{}).t||'')?A.oms:B.oms;o.sub=u(A.sub,B.sub);o.nb=(()=>{const r=Object.assign({},B.nb);Object.entries(A.nb||{}).forEach(([k,v])=>{if(!r[k]||(v.ts||0)>=(r[k].ts||0))r[k]=v});return r})();o.wt=Object.assign({},B.wt,A.wt);o.bdg=Object.assign({},B.bdg,A.bdg);o.slg=A.slg||B.slg;o.wtg=A.wtg||B.wtg;o.ytw=[...new Set([...(A.ytw||[]),...(B.ytw||[])])].slice(0,200);o.ytm=A.ytm||B.ytm;o.mmq=A.mmq||B.mmq;o.pf=Object.assign({},B.pf,A.pf);o.hide=Object.assign({},B.hide,A.hide);
   o.proj={};['todo','doing','done'].forEach(k=>o.proj[k]=u((A.proj||{})[k],(B.proj||{})[k]));
   o.hab=u(A.hab,B.hab).map(h=>{const x=(A.hab||[]).find(z=>z.id===h.id),y=(B.hab||[]).find(z=>z.id===h.id);return Object.assign({},h,{d:Object.assign({},x&&x.d,y&&y.d)})});
   o.ev={};new Set([...Object.keys(A.ev||{}),...Object.keys(B.ev||{})]).forEach(k=>o.ev[k]=u((A.ev||{})[k],(B.ev||{})[k]));
@@ -2084,7 +2091,7 @@ function psCfg(){const n=S.nt||{},t0=today(),ev={};for(let i=0;i<14;i++){const k
     proj:COLS.flatMap(([k])=>k==='done'?[]:S.proj[k]).filter(p=>p.due&&p.rm!=='n').map(p=>({t:String(p.t).slice(0,80),due:p.due,rm:p.rm===undefined||p.rm===''?1:+p.rm})).slice(0,60),
     hbt:S.hab.filter(h=>h.d[t0]===undefined).map(h=>String(h.n).slice(0,40)),hbn:S.hab.length,
     hbw:(()=>{const r=habReport(dAdd(monOf(new Date()),-7));return {w:r.mon,met:r.met,n:r.L.length,l:r.L.map(x=>({n:String(x.h.n).slice(0,40),ok:x.ok,g:x.g}))}})(),
-    ev,td:S.todos.filter(t=>!t.x&&(!t.r||!t.nx||t.nx<=t0)).length,stp:n.stp===0||!S.hk?0:1,stt:n.stt||'20:30',hk:S.hk||'',hg:+S.hg||10000,hrp:n.hrp===0?0:1,sbn:n.sbn===0?0:1,omn:n.omn===0?0:1,cur:S.cur||'€',subs:(S.sub||[]).map(x=>({t:String(x.t).slice(0,40),a:x.a,d:x.day,c:x.cy,m:x.mo})),sln:n.sln===0||!Object.keys(S.sl||{}).length?0:1,sld:Object.keys(S.sl||{}).sort().pop()||'',slw:(()=>{const m=dAdd(monOf(new Date()),-7),v=[...Array(7)].map((_,i)=>(S.sl||{})[dAdd(m,i)]).filter(Boolean);return {w:m,n:v.length,a:v.length?Math.round(v.reduce((a,x)=>a+x.h,0)/v.length*100)/100:0}})()}}
+    ev,td:S.todos.filter(t=>!t.x&&(!t.r||!t.nx||t.nx<=t0)).length,stp:n.stp===0||!S.hk?0:1,stt:n.stt||'20:30',hk:S.hk||'',hg:+S.hg||10000,hrp:n.hrp===0?0:1,sbn:n.sbn===0?0:1,omn:n.omn===0?0:1,nbn:n.nbn===0?0:1,nbt:n.nbt||'21:30',nbd:(S.nb&&S.nb[t0]&&String(S.nb[t0].t||'').trim())?t0:'',nbx:n.nbr===0?null:(()=>{const k=Object.keys(S.nb||{}).filter(k=>k<t0&&String(S.nb[k].t||'').trim()).sort().pop();return k?{d:k,t:String(S.nb[k].t).replace(/\s+/g,' ').trim().slice(0,160)}:null})(),cur:S.cur||'€',subs:(S.sub||[]).map(x=>({t:String(x.t).slice(0,40),a:x.a,d:x.day,c:x.cy,m:x.mo})),sln:n.sln===0||!Object.keys(S.sl||{}).length?0:1,sld:Object.keys(S.sl||{}).sort().pop()||'',slw:(()=>{const m=dAdd(monOf(new Date()),-7),v=[...Array(7)].map((_,i)=>(S.sl||{})[dAdd(m,i)]).filter(Boolean);return {w:m,n:v.length,a:v.length?Math.round(v.reduce((a,x)=>a+x.h,0)/v.length*100)/100:0}})()}}
 let psT=0;function psQueue(){if(!srvOn())return;clearTimeout(psT);psT=setTimeout(psSend,2500)}
 async function psSend(){if(!srvOn()||!navigator.onLine)return;const c=psCfg(),sig=JSON.stringify(c);if(sig===LS.g('dash:psig'))return;try{await sbRpc('dash_push_set',{p_id:pid(),p_sub:null,p_cfg:c});LS.s('dash:psig',sig)}catch(e){}}
 function rPs(){const on=srvOn();$('psa').textContent=on?'Réactiver':'Activer sur cet appareil';$('psx').hidden=!on;$('pst2').hidden=!on;
@@ -2405,6 +2412,7 @@ const HELP={
  rcard:'Change le style et le fond de l’appli.',
  nfcard:'Active les notifications pour être prévenu même appli fermée. Choisis ce que tu reçois et à quelle heure.',
  dcard:'Sauvegarde, restauration et synchronisation téléphone ⇄ ordinateur. Tes données restent à toi et sont chiffrées.',
+ nbcard:'Une note par jour pour écrire ce que tu retiens de ta journée. Chaque soir, une notification te le rappelle (et te relit ce que tu as écrit la veille). Touche une ancienne note pour la relire ou la modifier.',
  ncard:'Un bloc-notes rapide, enregistré automatiquement.',
  hecard:'Tes pas et calories actives du jour, envoyés par l’app Raccourcis de ton iPhone (depuis l’app Santé). Touche ⚙ Configurer une seule fois, puis ↻ Mettre à jour quand tu veux. Chaque soir, une notification te dit combien de pas il te reste (heure réglable dans Outils › Notifications).',
  pscard:'L’état de tous tes projets : avancement global et prochaines échéances.',
@@ -2819,6 +2827,32 @@ const _wd1=wData;wData=function(){const d=_wd1();d.om=S.oms&&S.oms.v!=null?S.oms
 (function(){const BF=$('bform');if(!BF)return;BF.classList.add('bfc');BF.insertAdjacentHTML('beforebegin','<button id="bopen" class="bopen">＋ Ajouter une opération</button>');
   window.bOpen=function(on){BF.classList.toggle('on',on);$('bopen').hidden=on;$('bfx').hidden=!on;if(on)setTimeout(()=>{BF.scrollIntoView({behavior:'smooth',block:'center'});$('ba').focus()},80)};
   $('bopen').onclick=()=>bOpen(true);const _bF=bForm;bForm=function(x){_bF(x);bOpen(!!x)};bOpen(false)})();
+
+/* ===== Notes du soir ===== */
+let nbDay=today(),nbOpen={};
+function nbTxt(k){return String(((S.nb||{})[k]||{}).t||'')}
+function rNb(){const e=$('nbd');if(!e)return;const t0=today();
+  const lbl=nbDay===t0?'Ce soir':nbDay===dAdd(t0,-1)?'Hier':new Date(nbDay+'T12:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+  const mem=[[7,'Il y a une semaine'],[30,'Il y a un mois'],[365,'Il y a un an']].map(([n,l])=>{const k=dAdd(t0,-n),t=nbTxt(k).trim();return t?`<div class="nbm">📖 <b>${l}</b>, tu écrivais : « ${esc(t.slice(0,220))}${t.length>220?'…':''} »</div>`:''}).find(Boolean)||'';
+  e.innerHTML=`<div class="nbh"><b>📝 ${esc(lbl)}</b><div class="row">${nbDay!==t0?'<button data-nbtoday>Revenir à ce soir</button>':''}<button class="mic" data-mic="nbt" aria-label="Dicter">🎙 Dicter</button></div></div>
+  <textarea id="nbt" placeholder="Qu’est-ce que tu retiens de ta journée ? Une victoire, une idée, quelque chose à ne pas oublier…"></textarea><div class="nbs" id="nbs"></div>${mem}
+  <input id="nbq" type="search" placeholder="🔎 Chercher dans mes notes"><div class="nbl" id="nbl"></div>`;
+  const ta=$('nbt');ta.value=nbTxt(nbDay);
+  ta.oninput=()=>{const t=ta.value;if(t.trim())S.nb[nbDay]={t,ts:Date.now()};else delete S.nb[nbDay];save();$('nbs').textContent='✓ Enregistré';clearTimeout(rNb._t);rNb._t=setTimeout(()=>{$('nbs').textContent='';rNbL()},1200)};
+  $('nbq').oninput=rNbL;rNbL()}
+function rNbL(){const l=$('nbl');if(!l)return;const q=($('nbq').value||'').toLowerCase().trim();
+  const ks=Object.keys(S.nb||{}).filter(k=>k!==nbDay&&nbTxt(k).trim()&&(!q||nbTxt(k).toLowerCase().includes(q))).sort().reverse().slice(0,q?100:30);
+  l.innerHTML=ks.length?ks.map(k=>`<div class="nbi${nbOpen[k]?' op':''}" data-nbk="${k}"><b>${fmtD(k)}</b><p>${esc(nbTxt(k))}</p>${nbOpen[k]?`<div class="row" style="margin-top:8px;gap:6px"><button data-nbed="${k}">✏️ Modifier</button><button data-nbdel="${k}">🗑 Supprimer</button></div>`:''}</div>`).join(''):`<div class="empty">${q?'Aucune note ne contient ce mot.':'Tes anciennes notes apparaîtront ici pour que tu puisses les relire.'}</div>`}
+$('nbd').addEventListener('click',e=>{const b=e.target.closest('button'),d=b?b.dataset:{};
+  if('nbtoday' in d){nbDay=today();rNb();return}
+  if(d.nbed){nbDay=d.nbed;rNb();$('nbcard').scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>$('nbt').focus(),300);return}
+  if(d.nbdel){if(confirm('Supprimer la note du '+fmtD(d.nbdel)+' ?')){delete S.nb[d.nbdel];save();rNbL()}return}
+  if(b)return;const it=e.target.closest('.nbi');if(it){const k=it.dataset.nbk;nbOpen[k]=!nbOpen[k];rNbL()}});
+$('nfnb').checked=(S.nt||{}).nbn!==0;$('nfnbt').value=(S.nt||{}).nbt||'21:30';$('nfnbr').checked=(S.nt||{}).nbr!==0;
+$('nfnb').onchange=e=>{S.nt.nbn=e.target.checked?1:0;save()};$('nfnbt').onchange=e=>{S.nt.nbt=e.target.value||'21:30';save()};$('nfnbr').onchange=e=>{S.nt.nbr=e.target.checked?1:0;save()};
+rNb();
+{const _aa=applyAll;applyAll=function(){const r=_aa.apply(this,arguments);try{if(!(document.activeElement&&document.activeElement.id==='nbt'))rNb()}catch(x){}return r}}
+window.addEventListener('focus',()=>{if(nbDay!==today()&&!(document.activeElement&&document.activeElement.id==='nbt')){nbDay=today();rNb()}});
 </script>
 </body>
 </html>

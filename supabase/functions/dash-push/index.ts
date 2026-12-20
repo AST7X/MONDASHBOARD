@@ -134,6 +134,12 @@ async function handle(row: any, manual: boolean) {
   });
   // rappel du matin pour noter sa nuit
   if (cfg.sln && cfg.sld !== day && hm >= (cfg.slt || "09:30") && hm < "13:00") once("sleep", () => add("😴 Comment as-tu dormi ?", "Note tes heures de sommeil en 2 secondes dans l’onglet Santé.", "sleep", SITE + "#sante"));
+  // notes du soir : rappel pour écrire + relecture de la dernière note
+  if (cfg.nbn === 1 && cfg.nbd !== day && hm >= (cfg.nbt || "21:30")) once("notes", () => {
+    const x = cfg.nbx, y = new Date(Date.parse(day + "T12:00:00Z") - 864e5).toISOString().slice(0, 10);
+    const quand = x ? (x.d === y ? "Hier" : "Le " + new Date(x.d + "T12:00:00Z").toLocaleDateString("fr-FR", { day: "numeric", month: "long", timeZone: "UTC" })) : "";
+    add("📝 Tes notes du soir", x && x.t ? `${quand}, tu as écrit : « ${x.t.length > 140 ? x.t.slice(0, 140) + "…" : x.t} » · Et aujourd’hui, que retiens-tu ?` : "Qu’est-ce que tu retiens de ta journée ? Prends 2 minutes pour l’écrire.", "notes", SITE + "#perso");
+  });
   if (cfg.wk !== 0 && P.weekday === "Sun" && hm >= "18:00") once("week", () => add("📝 Bilan de la semaine", "Prends 5 minutes pour faire le point et fixer tes 3 priorités.", "week", SITE + "#perso"));
   for (const k of Object.keys(st.sent)) if (k.slice(-10) < day) delete st.sent[k];
 
