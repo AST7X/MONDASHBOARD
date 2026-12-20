@@ -124,6 +124,14 @@ async function handle(row: any, manual: boolean) {
       }
     }
   }
+  // abonnements : prévenir la veille du prélèvement
+  if (cfg.sbn !== 0 && Array.isArray(cfg.subs) && cfg.subs.length && hm >= "09:00" && hm < "21:00") once("subs", () => {
+    const T = new Date(Date.parse(day + "T12:00:00Z") + 864e5), ty = T.getUTCFullYear(), tm = T.getUTCMonth(), td = T.getUTCDate(), dim = new Date(Date.UTC(ty, tm + 1, 0)).getUTCDate();
+    const due = cfg.subs.filter((x: any) => (x.c === "y" ? +x.m === tm + 1 : true) && Math.min(+x.d || 1, dim) === td);
+    const n = (x: number) => (Math.round(x * 100) / 100).toLocaleString("fr-FR") + " " + (cfg.cur || "€");
+    if (due.length === 1) add("💳 Prélèvement demain", `${due[0].t} · ${n(+due[0].a)}`, "subs", SITE + "#analyse");
+    else if (due.length) add(`💳 ${due.length} prélèvements demain`, list(due.map((x: any) => `${x.t} ${n(+x.a)}`), 4) + ` · total ${n(due.reduce((s: number, x: any) => s + +x.a, 0))}`, "subs", SITE + "#analyse");
+  });
   // rappel du matin pour noter sa nuit
   if (cfg.sln && cfg.sld !== day && hm >= (cfg.slt || "09:30") && hm < "13:00") once("sleep", () => add("😴 Comment as-tu dormi ?", "Note tes heures de sommeil en 2 secondes dans l’onglet Santé.", "sleep", SITE + "#sante"));
   if (cfg.wk !== 0 && P.weekday === "Sun" && hm >= "18:00") once("week", () => add("📝 Bilan de la semaine", "Prends 5 minutes pour faire le point et fixer tes 3 priorités.", "week", SITE + "#perso"));
