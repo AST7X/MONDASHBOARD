@@ -103,10 +103,29 @@ async function handle(row: any, manual: boolean) {
     if (h && h.s != null) {
       st.sent["steps:" + day] = 1;
       const g = +cfg.hg || 10000, n = (x: number) => Math.round(x).toLocaleString("fr-FR"), kc = h.k ? ` · ${n(h.k)} kcal brûlées` : "";
-      if (h.s >= g) add("🎉 Objectif de pas atteint !", `${n(h.s)} pas aujourd’hui${kc}. Bravo !`, "steps", SITE + "#focus");
-      else { const r = g - h.s, mn = Math.max(5, Math.round(r / 100 / 5) * 5); add(`👟 Encore ${n(r)} pas`, `Tu es à ${n(h.s)} / ${n(g)} pas aujourd’hui${kc}. Une marche d’environ ${mn} min et c’est bon !`, "steps", SITE + "#focus"); }
+      if (h.s >= g) add("🎉 Objectif de pas atteint !", `${n(h.s)} pas aujourd’hui${kc}. Bravo !`, "steps", SITE + "#sante");
+      else { const r = g - h.s, mn = Math.max(5, Math.round(r / 100 / 5) * 5); add(`👟 Encore ${n(r)} pas`, `Tu es à ${n(h.s)} / ${n(g)} pas aujourd’hui${kc}. Une marche d’environ ${mn} min et c’est bon !`, "steps", SITE + "#sante"); }
     }
   }
+  // bilan santé du lundi : semaine passée vs semaine d'avant
+  if (cfg.hrp !== 0 && /^[0-9a-f]{32}$/.test(cfg.hk || "") && P.weekday === "Mon" && morning && !st.sent["hweek:" + day]) {
+    const D = (n: number) => new Date(Date.parse(day + "T12:00:00Z") + n * 864e5).toISOString().slice(0, 10);
+    const r = await rpc("dash_srv_health_range", { p_id: cfg.hk, p_from: D(-14), p_to: D(-1) }).catch(() => null);
+    if (Array.isArray(r)) {
+      st.sent["hweek:" + day] = 1;
+      const g = +cfg.hg || 10000, n = (x: number) => Math.round(x).toLocaleString("fr-FR");
+      const wk = (a: string, b: string) => { const x = r.filter((y: any) => y.d >= a && y.d <= b && y.s != null); return { n: x.length, avg: x.length ? x.reduce((s: number, y: any) => s + +y.s, 0) / x.length : 0, ok: x.filter((y: any) => +y.s >= g).length }; };
+      const A = wk(D(-7), D(-1)), B = wk(D(-14), D(-8)), sl = cfg.slw && cfg.slw.w === D(-7) && cfg.slw.n ? cfg.slw.a : 0;
+      if (A.n || sl) {
+        const parts: string[] = [];
+        if (A.n) parts.push(`👟 ${n(A.avg)} pas/jour${B.avg ? ` (${A.avg >= B.avg ? "+" : "−"}${Math.abs(Math.round((A.avg - B.avg) / B.avg * 100))} %)` : ""}`, `🎯 objectif ${A.ok}/${A.n} j`);
+        if (sl) parts.push(`😴 ${Math.floor(sl)} h ${String(Math.round((sl % 1) * 60)).padStart(2, "0")} de sommeil en moyenne`);
+        add("❤️ Ton bilan santé de la semaine", parts.join(" · "), "hweek", SITE + "#sante");
+      }
+    }
+  }
+  // rappel du matin pour noter sa nuit
+  if (cfg.sln && cfg.sld !== day && hm >= (cfg.slt || "09:30") && hm < "13:00") once("sleep", () => add("😴 Comment as-tu dormi ?", "Note tes heures de sommeil en 2 secondes dans l’onglet Santé.", "sleep", SITE + "#sante"));
   if (cfg.wk !== 0 && P.weekday === "Sun" && hm >= "18:00") once("week", () => add("📝 Bilan de la semaine", "Prends 5 minutes pour faire le point et fixer tes 3 priorités.", "week", SITE + "#perso"));
   for (const k of Object.keys(st.sent)) if (k.slice(-10) < day) delete st.sent[k];
 
