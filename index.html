@@ -571,6 +571,18 @@ html .ytch button,[data-style] .ytch button{flex:none;display:inline-flex;align-
 @media (hover:none),(pointer:coarse){[data-style] #ytcard,[data-style] #mscard{transform-style:flat!important}[data-style] #ytcard>*,[data-style] #mscard>*{transform:none!important}}
 @media (max-width:520px){.ytv{grid-template-columns:1fr;gap:10px}.ytc{display:grid;grid-template-columns:132px 1fr;grid-template-rows:auto 1fr;column-gap:10px;row-gap:3px;align-items:start}.ytc .yti{grid-row:1/3;border-radius:10px}.ytc b{font-size:13px;-webkit-line-clamp:3}.yti em{left:5px;top:5px;font-size:9px;padding:2px 5px}.ytch{flex-wrap:wrap;overflow:visible}.ytsub{margin-left:0}}
 .ytmore{display:block;width:100%;margin-top:4px;grid-column:1/-1}
+.hmain{display:flex;align-items:center;gap:16px}.hring svg{width:96px;height:96px}
+.hnum{display:flex;flex-direction:column}.hnum b{font:700 26px var(--hf,Inter),sans-serif;line-height:1.1}.hnum span{font-size:12px;color:var(--mu);margin-bottom:6px}.hnum .hk{font-size:18px;color:#e5672a}
+.hbars{position:relative;display:flex;align-items:flex-end;gap:6px;height:110px;margin:14px 0 6px}
+.hb{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px}.hb i{width:100%;max-width:28px;border-radius:6px 6px 3px 3px;background:color-mix(in srgb,var(--ac) 35%,transparent);transition:height .5s cubic-bezier(.2,.8,.2,1)}
+.hb.ok i{background:#2f9e6b}.hb.td i{background:var(--ac)}.hb.td.ok i{background:#2f9e6b;box-shadow:0 0 0 2px color-mix(in srgb,#2f9e6b 30%,transparent)}.hb span{font-size:10px;color:var(--mu);height:14px}.hb.td span{color:var(--tx);font-weight:700}
+.hbars u{position:absolute;left:0;right:0;border-top:1px dashed color-mix(in srgb,var(--tx) 35%,transparent);pointer-events:none}
+.hst{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--mu)}.hst b{color:var(--tx)}
+.hact{margin-top:10px;flex-wrap:wrap;align-items:center}.hgl{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mu);margin-left:auto}.hgl input{width:90px}
+.hset{margin-top:12px;padding:12px;border-radius:12px;background:var(--panel2);border:1px solid var(--bd);font-size:13px;line-height:1.5}.hset p{margin:0 0 8px}.hset ol{margin:0 0 10px;padding-left:20px}.hset li{margin-bottom:6px}
+.hset code{font-size:11.5px;background:color-mix(in srgb,var(--tx) 7%,transparent);padding:1px 5px;border-radius:5px;word-break:break-all}
+.hcp{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;margin:6px 0;padding:8px;border-radius:10px;background:var(--panel);border:1px solid var(--bd)}.hcp span{font-size:11px;color:var(--mu);font-weight:600}
+html .hcp button,[data-style] .hcp button{font-size:11px!important;padding:4px 10px!important;min-height:0!important}
 .ytf{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px}
 .mfl{display:flex;flex-direction:column;gap:6px;margin:6px 0 10px}
 .mfi{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:12px;background:var(--panel2);color:var(--tx);text-decoration:none;animation:nin .4s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--j,0)*40ms)}
@@ -777,7 +789,8 @@ html #lkf,[data-style] #lkf{background:none!important;border:0!important;color:v
 
  <section class="card" id="clcard" data-tab="outils"><h2>Horloges</h2><div id="clk"></div></section>
 
- <section class="card" id="hcard" data-tab="focus"><h2>Habitudes</h2><div id="hab"></div><div class="row"><input id="hi" placeholder="Nouvelle habitude…"><button class="pri" id="ha" aria-label="Ajouter">+</button></div></section>
+ <section class="card" id="hecard" data-tab="focus"><h2>Santé · pas &amp; calories</h2><div id="hlth"></div></section>
+<section class="card" id="hcard" data-tab="focus"><h2>Habitudes</h2><div id="hab"></div><div class="row"><input id="hi" placeholder="Nouvelle habitude…"><button class="pri" id="ha" aria-label="Ajouter">+</button></div></section>
 
  <section class="card" id="calcard" data-tab="perso"><h2>Calendrier</h2><div id="cal"></div></section>
 
@@ -1311,7 +1324,7 @@ function ensure(){S.links=S.links||[];S.todos=S.todos||[];S.proj=S.proj||{};['to
 function mrg(a,b){
   const o=JSON.parse(JSON.stringify(a)),A=a||{},B=b||{};
   const u=(x,y)=>{const m=new Map();[...(x||[]),...(y||[])].forEach(i=>{if(i&&!m.has(i.id))m.set(i.id,i)});return[...m.values()]};
-  o.links=u(A.links,B.links);o.todos=u(A.todos,B.todos);o.cd=u(A.cd,B.cd);o.bd=u(A.bd,B.bd);o.media=A.media||B.media;o.ytw=[...new Set([...(A.ytw||[]),...(B.ytw||[])])].slice(0,200);o.ytm=A.ytm||B.ytm;o.mmq=A.mmq||B.mmq;o.pf=Object.assign({},B.pf,A.pf);o.hide=Object.assign({},B.hide,A.hide);
+  o.links=u(A.links,B.links);o.todos=u(A.todos,B.todos);o.cd=u(A.cd,B.cd);o.bd=u(A.bd,B.bd);o.media=A.media||B.media;o.hk=A.hk||B.hk;o.hg=A.hg||B.hg;o.ytw=[...new Set([...(A.ytw||[]),...(B.ytw||[])])].slice(0,200);o.ytm=A.ytm||B.ytm;o.mmq=A.mmq||B.mmq;o.pf=Object.assign({},B.pf,A.pf);o.hide=Object.assign({},B.hide,A.hide);
   o.proj={};['todo','doing','done'].forEach(k=>o.proj[k]=u((A.proj||{})[k],(B.proj||{})[k]));
   o.hab=u(A.hab,B.hab).map(h=>{const x=(A.hab||[]).find(z=>z.id===h.id),y=(B.hab||[]).find(z=>z.id===h.id);return Object.assign({},h,{d:Object.assign({},x&&x.d,y&&y.d)})});
   o.ev={};new Set([...Object.keys(A.ev||{}),...Object.keys(B.ev||{})]).forEach(k=>o.ev[k]=u((A.ev||{})[k],(B.ev||{})[k]));
@@ -2303,6 +2316,7 @@ const HELP={
  nfcard:'Active les notifications pour être prévenu même appli fermée. Choisis ce que tu reçois et à quelle heure.',
  dcard:'Sauvegarde, restauration et synchronisation téléphone ⇄ ordinateur. Tes données restent à toi et sont chiffrées.',
  ncard:'Un bloc-notes rapide, enregistré automatiquement.',
+ hecard:'Tes pas et calories actives du jour, envoyés par l’app Raccourcis de ton iPhone (depuis l’app Santé). Touche ⚙ Configurer une seule fois, puis ↻ Mettre à jour quand tu veux.',
  pscard:'L’état de tous tes projets : avancement global et prochaines échéances.',
  pcard:'Un projet passe de « À faire » à « En cours », puis « Terminé » (flèches → ou glisser). Touche un projet pour ouvrir sa fiche : étapes, échéance, rappel, notes. Les modèles (⚙) créent les étapes pour toi.'};
 function helpInit(){document.querySelectorAll('.grid>.card[id]').forEach(c=>{const t=HELP[c.id];if(!t||c.querySelector('.chq'))return;const h=c.querySelector(':scope h2');if(!h)return;const b=document.createElement('button');b.className='chq';b.type='button';b.textContent='?';b.setAttribute('aria-label','À quoi sert cette carte ?');b.dataset.chq=c.id;
@@ -2356,6 +2370,45 @@ $('helpb').onclick=openGuide;
 /* Gmail non utilisé : cartes masquées (réaffichables avec ✎ Organiser) */
 (function(){if(S.gmoff||gTok()||LS.g('dash:gok')||(S.pf&&S.pf.gcid)||(window.claude&&window.claude.use))return;S.hide=S.hide||{};S.hide.mlcard=1;S.hide.mmcard=1;S.gmoff=1;save();applyPf()})();
 (function autoTour(){if(LS.g('dash:tour'))return;let n=0;const w=setInterval(()=>{if(++n>120){clearInterval(w);return}if($('land')||document.hidden)return;clearInterval(w);setTimeout(()=>{if(!LS.g('dash:tour')&&!$('land'))tourStart()},900)},500)})();
+/* ===== Santé : pas et calories (via l’app Raccourcis de l’iPhone) ===== */
+const HSC='Dashboard Santé';
+let hD=(()=>{try{return JSON.parse(localStorage.getItem('dash:hd'))||[]}catch(e){return []}})(),hSet=false,hBusy=false;
+const hKey=()=>{if(!S.hk){const a=new Uint8Array(16);crypto.getRandomValues(a);S.hk=[...a].map(x=>x.toString(16).padStart(2,'0')).join('');save()}return S.hk};
+const nfm=n=>Math.round(n||0).toLocaleString('fr-FR');
+async function hLoad(){if(!S.hk||hBusy)return;hBusy=true;try{const r=await sbRpc('dash_health_get',{p_id:S.hk});if(Array.isArray(r)){hD=r;try{localStorage.setItem('dash:hd',JSON.stringify(r))}catch(e){}}}catch(e){}hBusy=false;rHealth()}
+function rHealth(){const e=$('hlth');if(!e)return;const g=+S.hg||10000,t0=today(),td=hD.find(x=>x.d===t0),st=td?td.s||0:0,kc=td?td.k||0:0,pc=Math.min(100,Math.round(st/g*100));
+  const days=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);const k=iso(d),x=hD.find(y=>y.d===k);return {k,s:x?x.s||0:0,c:x?x.k||0:0,l:d.toLocaleDateString('fr-FR',{weekday:'narrow'})}});
+  const mx=Math.max(g,...days.map(x=>x.s)),wk=days.filter(x=>x.s),avg=wk.length?wk.reduce((a,x)=>a+x.s,0)/wk.length:0,ok=days.filter(x=>x.s>=g).length,last=hD[0]&&hD[0].t;
+  const setup=`<div class="hset">
+    <p><b>1. Crée le raccourci.</b> Ouvre l’app <b>Raccourcis</b> › onglet <b>Raccourcis</b> › <b>+</b>. Nomme-le exactement <b>${HSC}</b>.</p>
+    <p><b>2. Ajoute ces actions</b> (touche « Rechercher des actions ») :</p>
+    <ol>
+      <li><b>Rechercher des échantillons de santé</b> : type <b>Pas</b> · touche « Ajouter un filtre » › <b>Date de début</b> <b>est aujourd’hui</b> · <b>Grouper par : Jour</b>.</li>
+      <li><b>Calculer les statistiques</b> : <b>Somme</b> de « Échantillons de santé ».</li>
+      <li><b>Rechercher des échantillons de santé</b> : type <b>Énergie active</b> · <b>Date de début est aujourd’hui</b> · <b>Grouper par : Jour</b>.</li>
+      <li><b>Calculer les statistiques</b> : <b>Somme</b> de ces échantillons.</li>
+      <li><b>Obtenir le contenu de l’URL</b> : colle l’adresse ci-dessous, puis touche ▸ :<br>· <b>Méthode</b> : POST<br>· <b>En-têtes</b> : ajoute <code>apikey</code> avec la valeur ci-dessous<br>· <b>Corps de requête</b> : JSON, avec 3 champs :<br>&nbsp;&nbsp;<code>p_id</code> (Texte) = ta clé ci-dessous<br>&nbsp;&nbsp;<code>p_steps</code> (Nombre) = la 1re « Statistiques »<br>&nbsp;&nbsp;<code>p_kcal</code> (Nombre) = la 2e « Statistiques »</li>
+    </ol>
+    <div class="hcp"><span>Adresse</span><code>${SB}/rest/v1/rpc/dash_health_put</code><button data-hcp="${SB}/rest/v1/rpc/dash_health_put">Copier</button></div>
+    <div class="hcp"><span>apikey</span><code>${SBK}</code><button data-hcp="${SBK}">Copier</button></div>
+    <div class="hcp"><span>p_id (ta clé)</span><code>${hKey()}</code><button data-hcp="${hKey()}">Copier</button></div>
+    <p><b>3. Lance-le une fois</b> avec ▶ et touche <b>Autoriser</b> pour l’accès à Santé. Tes chiffres apparaissent ici.</p>
+    <p><b>4. Automatise.</b> Onglet <b>Automatisation</b> › <b>+</b> › <b>Heure de la journée</b> › 12:00, Quotidiennement › choisis <b>Exécuter immédiatement</b> › raccourci <b>${HSC}</b>. Refais-le pour 18:00 et 22:00.</p>
+    <p class="hint">Ta clé est privée : garde-la pour toi. Elle ne donne accès qu’à tes pas et calories.</p></div>`;
+  e.innerHTML=(td||hD.length?`<div class="hmain"><div class="hring">${ring(pc)}</div><div class="hnum"><b>${nfm(st)}</b><span>pas aujourd’hui · objectif ${nfm(g)}</span><b class="hk">🔥 ${nfm(kc)} kcal</b><span>calories actives brûlées</span></div></div>
+    <div class="hbars">${days.map(x=>`<div class="hb${x.k===t0?' td':''}${x.s>=g?' ok':''}" title="${nfm(x.s)} pas · ${nfm(x.c)} kcal"><i style="height:${Math.max(3,Math.round(x.s/mx*90))}px"></i><span>${x.l}</span></div>`).join('')}<u style="bottom:${18+Math.round(g/mx*90)}px"></u></div>
+    <div class="hst"><span>Moyenne 7 j : <b>${nfm(avg)}</b> pas</span><span>Objectif atteint : <b>${ok}/7</b> j</span></div>
+    <div class="hint" style="margin-top:6px">${last?'Mis à jour '+ago(Date.parse(last)):''}${st>=g?' · 🎉 Objectif du jour atteint !':st?' · encore '+nfm(g-st)+' pas':''}</div>`
+    :`<div class="empty">Relie l’app Santé de ton iPhone pour voir ici tes pas et tes calories brûlées. Touche « Configurer » : c’est à faire une seule fois.</div>`)
+    +`<div class="row hact"><button class="pri" data-hrun>↻ Mettre à jour</button><button data-hcfg>${hSet?'Masquer la configuration':'⚙ Configurer'}</button><label class="hgl">Objectif <input data-hg type="number" min="1000" step="500" value="${g}" inputmode="numeric"></label></div>`+(hSet?setup:'')}
+$('hlth').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if('hrun' in d){if(!/iPhone|iPad|iPod/.test(navigator.userAgent)){hLoad();toast('Santé','Sur ordinateur, les chiffres viennent de ton iPhone : je recharge les derniers reçus.');return}if(!S.hk){hSet=true;rHealth();toast('Santé','Configure d’abord le raccourci (étapes ci-dessous).');return}LS.s('dash:hrun',Date.now());location.href='shortcuts://run-shortcut?name='+encodeURIComponent(HSC)}
+  else if('hcfg' in d){hSet=!hSet;rHealth()}
+  else if(d.hcp){const ok=await copyT(d.hcp);b.textContent=ok?'Copié ✓':'Échec';setTimeout(()=>b.textContent='Copier',1500)}});
+$('hlth').addEventListener('change',e=>{if(e.target.matches('[data-hg]')){const v=Math.round(+e.target.value);if(v>=500){S.hg=v;save();rHealth()}}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){hLoad();if(Date.now()-(+LS.g('dash:hrun')||0)<120000)setTimeout(hLoad,2500)}});
+setInterval(()=>{if(!document.hidden)hLoad()},5*60000);
+rHealth();setTimeout(hLoad,1500);
 </script>
 </body>
 </html>
