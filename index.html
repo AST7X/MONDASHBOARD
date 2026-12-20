@@ -2353,6 +2353,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('#tourb button');
 document.addEventListener('keydown',e=>{if(tI<0)return;if(e.key==='Escape')tourEnd();else if(e.key==='ArrowRight')$('tourb').querySelector('[data-tn]').click()});
 addEventListener('resize',()=>{if(tI>=0)tourShow()});
 $('helpb').onclick=openGuide;
+/* Gmail non utilisé : cartes masquées (réaffichables avec ✎ Organiser) */
+(function(){if(S.gmoff||gTok()||LS.g('dash:gok')||(S.pf&&S.pf.gcid)||(window.claude&&window.claude.use))return;S.hide=S.hide||{};S.hide.mlcard=1;S.hide.mmcard=1;S.gmoff=1;save();applyPf()})();
 (function autoTour(){if(LS.g('dash:tour'))return;let n=0;const w=setInterval(()=>{if(++n>120){clearInterval(w);return}if($('land')||document.hidden)return;clearInterval(w);setTimeout(()=>{if(!LS.g('dash:tour')&&!$('land'))tourStart()},900)},500)})();
 </script>
 </body>
