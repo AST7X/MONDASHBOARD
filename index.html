@@ -925,7 +925,7 @@ html #lkf,[data-style] #lkf{background:none!important;border:0!important;color:v
  <section class="card" id="rcard" data-tab="outils"><h2>Apparence</h2><div class="rg"><div id="sw"></div><select id="bg" aria-label="Fond 3D"><option value="0">Formes</option><option value="1">Vagues</option><option value="2">Galaxie</option><option value="3">Grille</option></select><button id="ik">Style</button><button id="fc">◎ Focus</button><button id="theme" aria-label="Changer de thème">◐ Thème</button></div></section>
 
  <section class="card" id="nfcard" data-tab="outils"><h2>Notifications</h2><div class="ntr"><button class="pri" id="nfon">Activer</button><button id="nftest">Tester</button></div><label class="nl"><input type="checkbox" id="nfp"> Fin du Pomodoro</label><label class="nl"><input type="checkbox" id="nfh"> Habitudes à cocher <input type="time" id="nfht"></label><label class="nl"><input type="checkbox" id="nfm"> Programme du jour <input type="time" id="nfmt"></label><label class="nl"><input type="checkbox" id="nfd"> Rappels de projets (avant l’échéance)</label><label class="nl"><input type="checkbox" id="nfmd"> Nouvelles publications de mes médias</label><label class="nl"><input type="checkbox" id="nfmm"> Résumé des médias le matin</label><label class="nl"><input type="checkbox" id="nfsp"> Pas du jour (le soir) <input type="time" id="nfspt"></label><label class="nl"><input type="checkbox" id="nfhr"> Bilan santé du lundi</label><label class="nl"><input type="checkbox" id="nfsb"> Abonnements : la veille du prélèvement</label><label class="nl"><input type="checkbox" id="nfom"> Orange Money : à chaque achat, transfert ou dépôt</label><label class="nl"><input type="checkbox" id="nfnb"> Notes du soir : rappel pour écrire <input type="time" id="nfnbt"></label><label class="nl"><input type="checkbox" id="nfnbr"> … et me rappeler ce que j’ai écrit la veille</label><label class="nl"><input type="checkbox" id="nfsl"> Rappel « Comment as-tu dormi ? » (matin)</label><label class="nl"><input type="checkbox" id="nfwk"> Bilan du dimanche (18 h)</label>
-<div class="czh3" style="margin-top:12px">Même appli fermée (comme Snapchat)</div><div class="row"><button class="pri" id="psa">Activer sur cet appareil</button><button id="pst2" hidden>Tester appli fermée</button><button id="psx" hidden>Désactiver</button></div><div class="hint" id="psst"></div><div class="hint" id="nfst"></div></section>
+<div class="czh3" style="margin-top:12px">Même appli fermée (comme Snapchat)</div><div class="row"><button class="pri" id="psa">Activer sur cet appareil</button><button id="pst2" hidden>Tester appli fermée</button><button id="psr" hidden>🔧 Réparer</button><button id="psx" hidden>Désactiver</button></div><div class="hint" id="psst"></div><div class="hint" id="nfst"></div></section>
 
  <section class="card" id="dcard" data-tab="perso"><h2>Sauvegarde &amp; synchro</h2><div class="row"><button id="ex">Exporter</button><button id="im">Importer</button></div><input type="file" id="imf" accept=".json,application/json" hidden><div class="hint" id="syn">☁ Synchronisation…</div><div class="hint" id="dm"></div><div class="czh3">Sauvegardes automatiques</div><div id="bkl"></div><div id="sync"></div></section>
 
@@ -2103,13 +2103,13 @@ function rPs(){const on=srvOn();$('psa').textContent=on?'Réactiver':'Activer su
   const pe=LS.g('dash:perr');if(pe&&!on)t+=' ⚠️ '+pe;
   $('psst').textContent=t}
 $('psa').onclick=()=>psReg();
-async function psReg(silent){const b=$('psa');try{
+async function psReg(silent,force){const b=$('psa');try{
   if(!('PushManager' in window))throw new Error('np');
   const perm=silent?Notification.permission:await Notification.requestPermission();if(perm!=='granted'){if(!silent)toast('Notifications','Autorise les notifications dans les réglages du téléphone.');return}
   b.disabled=true;b.textContent='Activation…';if(!S.nt.on){S.nt.on=1;save();rNf()}
   const reg=await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready;
   let pub=LS.g('dash:vpub');if(!pub){pub=await sbRpc('dash_push_pub');if(!pub)throw new Error('serveur pas prêt');LS.s('dash:vpub',pub)}
-  let sub=await reg.pushManager.getSubscription();if(sub){const k=sub.options&&sub.options.applicationServerKey;if(!k||b64u(k)!==pub){await sub.unsubscribe();sub=null}}
+  let sub=await reg.pushManager.getSubscription();if(sub&&force){try{await sub.unsubscribe()}catch(x){}sub=null}if(sub){const k=sub.options&&sub.options.applicationServerKey;if(!k||b64u(k)!==pub){await sub.unsubscribe();sub=null}}
   if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:ub64(pub)});
   const c=psCfg();await sbRpc('dash_push_set',{p_id:pid(),p_sub:sub.toJSON(),p_cfg:c});LS.s('dash:psig',JSON.stringify(c));LS.s('dash:pon','1');
   fetch(SB+'/functions/v1/dash-push',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({run:pid()})}).catch(()=>{});
@@ -2853,6 +2853,20 @@ $('nfnb').onchange=e=>{S.nt.nbn=e.target.checked?1:0;save()};$('nfnbt').onchange
 rNb();
 {const _aa=applyAll;applyAll=function(){const r=_aa.apply(this,arguments);try{if(!(document.activeElement&&document.activeElement.id==='nbt'))rNb()}catch(x){}return r}}
 window.addEventListener('focus',()=>{if(nbDay!==today()&&!(document.activeElement&&document.activeElement.id==='nbt')){nbDay=today();rNb()}});
+
+/* ===== Réparation des notifications (abonnement iOS bloqué) ===== */
+async function psLast(){try{const c=await caches.open('dash-meta'),r=await c.match('/lastpush');return r?+(await r.text()):0}catch(e){return 0}}
+function psRb(){const r=$('psr');if(r)r.hidden=!srvOn()}
+$('psr').onclick=async()=>{const b=$('psr');b.disabled=true;b.textContent='Réparation…';
+  await psReg(true,true);LS.s('dash:prenew',Date.now());
+  try{await sbRpc('dash_timer_set',{p_id:pid(),p_end:new Date(Date.now()+15000).toISOString(),p_title:'✅ Notifications réparées',p_body:'Ton iPhone reçoit de nouveau les notifications du Dashboard.'});toast('🔧 Réparé','Ferme l’appli : une notification de test arrive dans 15 secondes.')}catch(e){toast('Réparation','Réessaie dans un instant (connexion internet ?).')}
+  b.disabled=false;b.textContent='🔧 Réparer';psRb()};
+psRb();setInterval(psRb,60000);
+/* réparation automatique : si plus aucune notification reçue depuis 36 h, on renouvelle l’abonnement */
+setTimeout(async()=>{try{if(!srvOn()||!navigator.onLine)return;const now=Date.now();
+  let base=+(LS.g('dash:lpb')||0);if(!base){LS.s('dash:lpb',now);return}
+  const lp=await psLast(),last=Math.max(lp,base,+(LS.g('dash:prenew')||0));
+  if(now-last>36*3600e3){LS.s('dash:prenew',now);await psReg(true,true)}}catch(e){}},6000);
 </script>
 </body>
 </html>
