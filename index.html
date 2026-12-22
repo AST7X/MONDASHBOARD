@@ -106,6 +106,30 @@ html #bnav .nv.on,[data-style] #bnav .nv.on{background:transparent!important}
 @keyframes tpop{0%{transform:translateY(16px) scale(.9);opacity:0}60%{transform:translateY(-3px) scale(1.02);opacity:1}100%{transform:none}}
 input[type=checkbox]{transition:transform .2s cubic-bezier(.3,1.8,.5,1)}input[type=checkbox]:active{transform:scale(.8)}
 @media (prefers-reduced-motion:reduce){#bnpill{transition:none}button:active,.nv:active,[data-go]:active{scale:1}}
+
+/* ===== carte Aujourd’hui, réglages repliés, corrections ===== */
+#wrv .wst em.up{color:#2e7d4f}#wrv .wst em.dn{color:#b4462f}
+.nl{flex-wrap:nowrap!important;line-height:1.35}
+.grid>#dycard{order:-20}.grid>#brcard{order:-19}
+.dyt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+html .dyt button,[data-style] .dyt button{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-width:0;width:100%;height:auto!important;padding:11px 11px 12px!important;border-radius:14px!important;background:var(--panel2)!important;border:1px solid var(--bd)!important;box-shadow:none!important;color:var(--tx)!important;text-transform:none!important;letter-spacing:0!important;font:400 11.5px/1.35 Inter,system-ui,sans-serif!important;text-align:left}
+.dyt b{font-size:19px;font-weight:700;line-height:1.25;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.dyt span,.dyt em{font-style:normal;color:var(--mu);max-width:100%}
+.dyt u{display:block;width:100%;height:4px;border-radius:9px;background:color-mix(in srgb,var(--tx) 12%,transparent);margin-top:auto;overflow:hidden;text-decoration:none}.dyt em{margin-bottom:7px}
+.dyt u i{display:block;height:100%;width:100%;border-radius:9px;background:var(--ac);transform-origin:left;transition:transform .6s cubic-bezier(.2,.8,.2,1)}.dyt u.bad i{background:#c0392b}.dyt u.ok i{background:#2f8f5b}
+.dys{font-size:12.5px;color:var(--mu);margin:14px 0 7px;display:flex;justify-content:space-between}
+.dyh{display:flex;flex-wrap:wrap;gap:8px}
+html .dyh button,[data-style] .dyh button{display:inline-flex;align-items:center;gap:7px;min-height:44px;height:auto!important;padding:8px 14px!important;border-radius:99px!important;border:1.5px solid var(--bd)!important;background:transparent!important;color:var(--tx)!important;box-shadow:none!important;text-transform:none!important;letter-spacing:0!important;font:500 14px Inter,system-ui,sans-serif!important}
+html .dyh button.on,[data-style] .dyh button.on{background:#2f8f5b!important;border-color:#2f8f5b!important;color:#fff!important}
+html .dyh button.no,[data-style] .dyh button.no{opacity:.55;text-decoration:line-through}
+.dyo{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--bd)}.dyo p{flex:1 1 160px;margin:0;font-size:13.5px;min-width:0}.dyo p b{display:block}
+html .dyo button,[data-style] .dyo button{min-height:40px;padding:6px 12px!important;border-radius:99px!important;text-transform:none!important;letter-spacing:0!important;font:600 12.5px Inter,system-ui,sans-serif!important;box-shadow:none!important}
+.czd{border-top:1px solid var(--bd);margin-top:10px}.czd summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;min-height:46px;font-size:14px;font-weight:600}.czd summary::-webkit-details-marker{display:none}
+.czd summary::after{content:"";width:8px;height:8px;border:solid var(--mu);border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 6px 4px;transition:transform .25s}.czd[open] summary::after{transform:rotate(225deg);margin-bottom:-4px}.czd[open]{padding-bottom:12px}
+.czd+#czr{margin-top:14px}.bdmore{width:100%;margin-top:10px}
+@media (max-width:899px){html .pact button,[data-style] .pact button{padding:9px 13px!important;letter-spacing:.05em!important;font-size:11px!important}.pact{gap:6px}#pim{display:none}}
+@media (min-width:900px){.grid>.card{content-visibility:visible}}
+#hab .hn span{font-size:15px;font-weight:600}#hab .htd span{font-size:12.5px}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&family=Amatic+SC:wght@700&family=Playfair+Display:ital,wght@0,800;0,900;1,400&display=swap" rel="stylesheet">
@@ -163,7 +187,7 @@ textarea{min-height:150px;resize:vertical}
 h1,h2,.time,.col h3,.tabs button,.pri{font-family:Sora,Inter,sans-serif}
 h1{font-size:clamp(30px,6vw,52px);font-weight:700;letter-spacing:-.045em;line-height:1.05;background:linear-gradient(120deg,var(--tx) 25%,var(--ac) 70%,#c084fc);-webkit-background-clip:text;background-clip:text;color:transparent}
 .sub{margin-top:6px;text-transform:capitalize;letter-spacing:.02em}
-.grid{perspective:1400px}
+
 .card{position:relative;overflow:hidden;background:color-mix(in srgb,var(--panel) 70%,transparent);-webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%);border-color:color-mix(in srgb,var(--ac) 20%,var(--bd));box-shadow:0 18px 50px -24px rgba(94,106,210,.55);transform-style:preserve-3d;transition:transform .25s ease-out,box-shadow .3s}
 .card:hover{box-shadow:0 26px 60px -22px rgba(124,134,240,.6)}
 .card::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(280px circle at var(--mx,50%) var(--my,0%),color-mix(in srgb,var(--ac) 22%,transparent),transparent 60%);opacity:0;transition:opacity .3s}
@@ -664,8 +688,8 @@ html .ytch button,[data-style] .ytch button{flex:none;display:inline-flex;align-
 .hmain{display:flex;align-items:center;gap:16px}.hring svg{width:96px;height:96px}
 .hnum{display:flex;flex-direction:column}.hnum b{font:700 26px var(--hf,Inter),sans-serif;line-height:1.1}.hnum span{font-size:12px;color:var(--mu);margin-bottom:6px}.hnum .hk{font-size:18px;color:#e5672a}
 .hbars{position:relative;display:flex;align-items:flex-end;gap:6px;height:110px;margin:14px 0 6px}
-.hb{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px}.hb i{width:100%;max-width:28px;border-radius:6px 6px 3px 3px;background:color-mix(in srgb,var(--ac) 35%,transparent);transition:height .5s cubic-bezier(.2,.8,.2,1)}
-.hb.ok i{background:#2f9e6b}.hb.td i{background:var(--ac)}.hb.td.ok i{background:#2f9e6b;box-shadow:0 0 0 2px color-mix(in srgb,#2f9e6b 30%,transparent)}.hb span{font-size:10px;color:var(--mu);height:14px}.hb.td span{color:var(--tx);font-weight:700}
+.hbars .hb{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px}.hbars .hb i{width:100%;max-width:28px;border-radius:6px 6px 3px 3px;background:color-mix(in srgb,var(--ac) 35%,transparent);transition:height .5s cubic-bezier(.2,.8,.2,1)}
+.hbars .hb.ok i{background:#2f9e6b}.hbars .hb.td i{background:var(--ac)}.hb.td.ok i{background:#2f9e6b;box-shadow:0 0 0 2px color-mix(in srgb,#2f9e6b 30%,transparent)}.hbars .hb span{font-size:10px;color:var(--mu);height:14px}.hbars .hb.td span{color:var(--tx);font-weight:700}
 .hbars u{position:absolute;left:0;right:0;border-top:1px dashed color-mix(in srgb,var(--tx) 35%,transparent);pointer-events:none}
 .hst{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--mu)}.hst b{color:var(--tx)}
 .hact{margin-top:10px;flex-wrap:wrap;align-items:center}.hgl{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mu);margin-left:auto}.hgl input{width:90px}
@@ -846,6 +870,7 @@ html #lkf,[data-style] #lkf{background:none!important;border:0!important;color:v
 <div class="phead"><div><div class="pt" id="pt"></div><p id="psub"></p></div><div class="pact"><button id="helpb" aria-label="Guide de l’appli">📖 Guide</button><button id="orgb" aria-pressed="false">✎ Organiser</button><button class="pri" id="pnb">+ Nouveau projet</button><button id="pim">Importer</button></div></div>
 
 <div class="grid">
+ <section class="card full" id="dycard" data-tab="accueil"><h2>Aujourd’hui</h2><div id="dyd"></div></section>
  <section class="card full nb" id="stats" data-tab="accueil"><div class="st" id="stg"></div></section>
  <section class="card full" id="brcard" data-tab="accueil"><h2>Briefing du jour</h2><div id="brief"></div></section>
 
@@ -928,14 +953,14 @@ html #lkf,[data-style] #lkf{background:none!important;border:0!important;color:v
  <section class="card full" id="czcard" data-tab="outils"><h2>Personnalisation</h2>
   <div class="czav"><button class="av" id="av3" aria-label="Changer la photo de profil"></button><div class="row" style="flex-wrap:wrap"><button id="avc">Choisir une photo</button><button id="avx">Retirer</button></div></div>
   <div class="czg"><label>Prénom<input id="czn" placeholder="Ton prénom"></label><label>Titre du site<input id="czt" placeholder="Mon dashboard"></label><label>E-mail Gmail (liens des mails)<input id="cze" type="email" placeholder="toi@gmail.com" autocomplete="email"></label><label>Ville météo<input id="czc" placeholder="Bamako"></label><label>Filtre des mails (recherche Gmail)<input id="czm" placeholder="in:inbox"></label></div>
-  <div class="czg"><label>Horloge 1<select id="czk0"></select></label><label>Horloge 2<select id="czk1"></select></label><label>Horloge 3<select id="czk2"></select></label></div>
-  <label class="czw">Pensées du jour (une par ligne, vide = par défaut)<textarea id="czq"></textarea></label>
+  <details class="czd"><summary>🕐 Horloges et pensées du jour</summary><div class="czg"><label>Horloge 1<select id="czk0"></select></label><label>Horloge 2<select id="czk1"></select></label><label>Horloge 3<select id="czk2"></select></label></div>
+  <label class="czw">Pensées du jour (une par ligne, vide = par défaut)<textarea id="czq"></textarea></label></details>
   <label class="nl"><input type="checkbox" id="czl"> Afficher la page d’entrée au lancement</label>
-  <div class="czh3">Code d’accès</div><div class="pinr"><input id="pinn" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" placeholder="4 à 6 chiffres" aria-label="Nouveau code"><button class="pri" id="pins">Définir</button><button id="pinx">Retirer</button><select id="pinm" aria-label="Quand demander le code"><option value="app">Depuis l’écran d’accueil</option><option value="all">Toujours</option></select></div><div class="hint" id="pinst"></div>
-  <div class="czh3">Écran d’accueil</div><div class="pinr"><button id="inst" style="display:none">Installer l’appli</button></div><div class="hint" id="insth"></div>
-  <div class="czh3">Assistant hors claude.ai</div>
-  <div class="czg"><label>Adresse de la fonction serveur<input id="cza" placeholder="https://….workers.dev"></label><label>Mot de passe (reste sur cet appareil)<input id="czs" type="password" autocomplete="off"></label><label>ID client Google (pour Gmail)<input id="czg" placeholder="….apps.googleusercontent.com" autocomplete="off"></label><label>Clé API Claude (reste sur cet appareil, rien que pour toi)<input id="czk" type="password" autocomplete="off" placeholder="sk-ant-…"></label></div><div class="row" style="margin-top:8px;flex-wrap:wrap"><button class="pri" data-gconn>Connecter Gmail</button><span class="hint" id="gmst" style="margin:0"></span></div><div class="hint">Avec ta clé, l’assistant Claude marche sur ton site hébergé, mais seulement sur les appareils où tu l’as saisie. Elle n’est ni synchronisée ni enregistrée dans le code : un visiteur ne voit pas l’assistant.</div>
-  <div class="czh3">Cartes affichées</div><div id="czh" class="czl"></div>
+  <details class="czd"><summary>🔒 Code d’accès</summary><div class="pinr"><input id="pinn" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" placeholder="4 à 6 chiffres" aria-label="Nouveau code"><button class="pri" id="pins">Définir</button><button id="pinx">Retirer</button><select id="pinm" aria-label="Quand demander le code"><option value="app">Depuis l’écran d’accueil</option><option value="all">Toujours</option></select></div><div class="hint" id="pinst"></div></details>
+  <details class="czd"><summary>📲 Écran d’accueil</summary><div class="pinr"><button id="inst" style="display:none">Installer l’appli</button></div><div class="hint" id="insth"></div></details>
+  <details class="czd"><summary>✦ Assistant Claude et Gmail</summary>
+  <div class="czg"><label>Adresse de la fonction serveur<input id="cza" placeholder="https://….workers.dev"></label><label>Mot de passe (reste sur cet appareil)<input id="czs" type="password" autocomplete="off"></label><label>ID client Google (pour Gmail)<input id="czg" placeholder="….apps.googleusercontent.com" autocomplete="off"></label><label>Clé API Claude (reste sur cet appareil, rien que pour toi)<input id="czk" type="password" autocomplete="off" placeholder="sk-ant-…"></label></div><div class="row" style="margin-top:8px;flex-wrap:wrap"><button class="pri" data-gconn>Connecter Gmail</button><span class="hint" id="gmst" style="margin:0"></span></div><div class="hint">Avec ta clé, l’assistant Claude marche sur ton site hébergé, mais seulement sur les appareils où tu l’as saisie. Elle n’est ni synchronisée ni enregistrée dans le code : un visiteur ne voit pas l’assistant.</div></details>
+  <details class="czd"><summary>🗂 Cartes affichées</summary><div id="czh" class="czl"></div></details>
   <button id="czr">Tout réinitialiser</button><div class="hint">Tout est enregistré automatiquement dans le site et se synchronise entre tes appareils, sauf le mot de passe. Les mails viennent du compte Gmail relié à Claude : l’e-mail sert à ouvrir les bons liens.</div></section>
 
  <section class="card" id="rcard" data-tab="outils"><h2>Apparence</h2><div class="rg"><div id="sw"></div><select id="bg" aria-label="Fond 3D"><option value="0">Formes</option><option value="1">Vagues</option><option value="2">Galaxie</option><option value="3">Grille</option></select><button id="ik">Style</button><button id="fc">◎ Focus</button><button id="theme" aria-label="Changer de thème">◐ Thème</button></div></section>
@@ -1200,7 +1225,7 @@ function rH(){
   let html='';
   if(S.hab.length&&lw.L.length&&(isMon||habWk<0||(()=>{try{return localStorage.getItem('dash:hrep')}catch(e){return null}})()!==lw.mon)){const pc=Math.round(lw.met/lw.L.length*100);
     html+=`<div class="hrep${isMon?' mon':''}"><div class="hrh"><b>${isMon?'📊 Bilan de lundi':'📊 Semaine dernière'}</b><span>${fmtD(lw.mon)} – ${fmtD(dAdd(lw.mon,6))}</span>${!isMon?'<button class="ic" data-hrx aria-label="Masquer">×</button>':''}</div>
-    <div class="hrs"><strong>${lw.met}/${lw.L.length}</strong> habitude${lw.L.length>1?'s':''} respectée${lw.met>1?'s':''} ${pc===100?'🏆':pc>=50?'👍':'💪'}</div>
+    <div class="hrs"><strong>${lw.met}/${lw.L.length}</strong> habitude${lw.L.length>1?'s':''} respectée${lw.L.length>1?'s':''} ${pc===100?'🏆':pc>=50?'👍':'💪'}</div>
     ${lw.L.map(x=>`<div class="hrl ${x.met?'ok':'ko'}"><i>${x.met?'✓':'✗'}</i><span>${esc(x.h.n)}</span><em>${x.ok}/${x.g} j</em></div>`).join('')}
     <div class="hint" style="margin:6px 0 0">${pc===100?'Semaine parfaite, bravo !':pc>=50?'Bonne semaine, continue comme ça.':'Nouvelle semaine, nouveau départ : vise un petit progrès.'}</div></div>`}
   if(S.hab.length)html+=`<div class="hwn"><button class="ic" data-hw="-1" aria-label="Semaine précédente">‹</button><b>${habWk===0?'Cette semaine':habWk===-1?'Semaine dernière':'Semaine du '+fmtD(mon)}</b><button class="ic" data-hw="1" aria-label="Semaine suivante" ${habWk>=0?'disabled':''}>›</button></div>`
@@ -1276,7 +1301,7 @@ document.querySelectorAll('.card').forEach((c,i)=>{
   if(calm||!matchMedia('(pointer:fine)').matches)return;
   const k0=c.classList.contains('full')?1.5:5;
   c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
-    const k=k0*({ink:2.4,alta:2.6}[document.documentElement.dataset.style]||1);c.style.transform=`rotateX(${(.5-y)*k}deg) rotateY(${(x-.5)*k*1.4}deg)`+(document.documentElement.dataset.style==='alta'?' translateZ(26px)':'');c.style.setProperty('--sx',(7+(.5-x)*14)+'px');c.style.setProperty('--sy',(7+(.5-y)*14)+'px');c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%')});
+    const k=k0*({ink:2.4,alta:2.6}[document.documentElement.dataset.style]||1);c.style.transform=`perspective(1400px) rotateX(${(.5-y)*k}deg) rotateY(${(x-.5)*k*1.4}deg)`+(document.documentElement.dataset.style==='alta'&&!c.classList.contains('full')?' translateZ(26px)':'');c.style.setProperty('--sx',(7+(.5-x)*14)+'px');c.style.setProperty('--sy',(7+(.5-y)*14)+'px');c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%')});
   c.addEventListener('pointerleave',()=>{c.style.transform='';c.style.removeProperty('--sx');c.style.removeProperty('--sy')});
 });
 (function(){
@@ -2247,7 +2272,7 @@ $('bkl').onclick=e=>{const b=e.target.closest('[data-bkr]');if(!b)return;if(!con
 setTimeout(bkSnap,8000);setInterval(bkSnap,30*60000);
 
 /* organiser les cartes : ordre, largeur, masquer */
-function applyLay(){S.lay=S.lay||{};S.wide=S.wide||{};const t=document.body.dataset.tab||'accueil';
+function applyLay(){S.lay=S.lay||{};S.wide=S.wide||{};{const l=S.lay.accueil;if(Array.isArray(l)&&!l.includes('dycard'))l.unshift('dycard')}const t=document.body.dataset.tab||'accueil';
   document.querySelectorAll('.grid>.card[id]').forEach(c=>{if(c.dataset.full0===undefined)c.dataset.full0=c.classList.contains('full')?'1':'0';const w=S.wide[c.id];c.classList.toggle('full',w===undefined?c.dataset.full0==='1':!!w)});
   Object.entries(S.lay).forEach(([tab,ids])=>ids.forEach((id,i)=>{const c=$(id);if(c)c.style.order=i-100}));}
 function orgBar(){document.querySelectorAll('.grid>.card[id]').forEach(c=>{if(c.querySelector(':scope>.otb'))return;const d=document.createElement('div');d.className='otb';d.innerHTML='<button data-om="-1" aria-label="Monter">↑</button><button data-om="1" aria-label="Descendre">↓</button><button data-ow aria-label="Largeur">⤢</button><button data-oh aria-label="Masquer ou afficher">👁</button>';c.prepend(d)})}
@@ -2400,6 +2425,7 @@ const HELP={
  bdcard:'Les séries comptent les jours d’affilée (pas, focus, habitudes, sommeil, journal). Les badges se débloquent tout seuls quand tu atteins un cap.',
  wdcard:'Deux widgets pour l’écran d’accueil : le principal (pas, tâches, agenda, budget) et le widget Focus (compte à rebours du Pomodoro et habitudes du jour). Un widget de l’iPhone avec tes pas, tes tâches, ton prochain rendez-vous et ton budget. Il utilise l’app gratuite Scriptable.',
  stats:'Tes chiffres du jour en un coup d’œil : tâches, projets, temps de concentration.',
+ dycard:'L’essentiel sans changer d’onglet : tes pas, l’argent dépensé, ton focus, et tes habitudes à cocher d’un seul appui. Les opérations Orange Money à classer apparaissent ici aussi.',
  brcard:'Le résumé de ta journée : rendez-vous, projets à rendre, tâches et habitudes. Touche une ligne pour y aller directement.',
  aicard:'Demande quelque chose à Claude en français : « ajoute une tâche », « ajoute 5000 de courses », « découpe mon projet en étapes ». Il faut d’abord enregistrer ta clé dans Outils › Personnalisation.',
  lkcard:'Tes sites préférés, à un clic. Écris un nom et une adresse, puis touche +.',
@@ -2622,10 +2648,11 @@ let bInit=false;
 function bChk(){try{const s=bStats();S.bdg=S.bdg||{};const nw=BADGES.filter(b=>!S.bdg[b[0]]&&b[4](s));if(nw.length){nw.forEach(b=>S.bdg[b[0]]=today());save();
   if(bInit||nw.length===1){if(window.celebrate)celebrate();nw.slice(0,3).forEach(b=>toast(b[1]+' Badge débloqué : '+b[2],b[3]))}else toast('🏅 '+nw.length+' badges débloqués','Va voir dans Perso › Badges & séries.')}
   bInit=true;rBdg(s)}catch(e){}}
+let bdAll=false;
 function rBdg(s){const e=$('bdgs');if(!e)return;s=s||bStats();const got=Object.keys(S.bdg||{}).length;
   const ser=[['👟','Pas',s.stepRun,'j à l’objectif'],['⏱','Focus',s.focusRun,'j de suite'],['✅','Habitudes',s.habRun,'j de suite'],['😴','Sommeil',s.slRun,'nuits ok'],['📓','Journal',s.jrRun,'j de suite']];
   e.innerHTML=`<div class="bser">${ser.map(([i,l,n,u])=>`<div class="${n?'on':''}"><i>${n>=3?'🔥':i}</i><b>${n}</b><span>${l}<br>${u}</span></div>`).join('')}</div>
-   <div class="nsec">Badges · ${got}/${BADGES.length}</div><div class="bgrid">${BADGES.map(b=>{const d=(S.bdg||{})[b[0]];return `<div class="bdg${d?' on':''}" title="${esc(b[3])}"><i>${d?b[1]:'🔒'}</i><b>${b[2]}</b><span>${d?'Débloqué le '+fmtD(d):esc(b[3])}</span></div>`}).join('')}</div>`}
+   <div class="nsec">Badges · ${got}/${BADGES.length}</div><div class="bgrid">${(bdAll?BADGES:BADGES.filter(b=>(S.bdg||{})[b[0]]).concat(BADGES.filter(b=>!(S.bdg||{})[b[0]]).slice(0,4))).map(b=>{const d=(S.bdg||{})[b[0]];return `<div class="bdg${d?' on':''}" title="${esc(b[3])}"><i>${d?b[1]:'🔒'}</i><b>${b[2]}</b><span>${d?'Débloqué le '+fmtD(d):esc(b[3])}</span></div>`}).join('')}</div>${got+4<BADGES.length||bdAll?`<button class="bdmore" data-bdall>${bdAll?'Réduire':'Voir les '+BADGES.length+' badges'}</button>`:''}`}
 
 /* ===== Ton année (récap façon « Wrapped ») ===== */
 const yrY=()=>{const n=new Date();return n.getMonth()>=10?n.getFullYear():n.getFullYear()-1};
@@ -2903,6 +2930,24 @@ addEventListener('resize',()=>navPill());
     dx=ddx*(edge?.15:.35);g.classList.remove('snap');g.classList.add('drag');g.style.transform=`translateX(${dx}px)`;g.style.opacity=String(1-Math.min(Math.abs(dx)/500,.25))},{passive:true});
   document.addEventListener('touchend',()=>{if(!on||!dir){on=false;return}on=false;g.classList.remove('drag');g.classList.add('snap');g.style.transform='';g.style.opacity='';setTimeout(()=>g.classList.remove('snap'),400)},{passive:true});
 })();
+
+/* ===== Carte Aujourd’hui ===== */
+function rDy(){const e=$('dyd');if(!e)return;const t0=today(),nf=n=>new Intl.NumberFormat('fr-FR',{maximumFractionDigits:0}).format(n);
+  const h=(hD||[]).find(x=>x.d===t0),st=h&&h.s!=null?+h.s:null,g=+S.hg||10000;
+  const dep=S.bd.filter(x=>x.d===t0&&x.k==='d').reduce((a,x)=>a+x.a,0),lim=+((S.bl||{}).t)||0,mo=bsum(S.bd.filter(x=>x.d.startsWith(t0.slice(0,7))),'d'),rest=lim-mo;
+  const fo=+((S.flog||{})[t0])||0,fg=100,bar=(v,c='')=>`<u class="${c}"><i style="transform:scaleX(${Math.max(0,Math.min(1,v))})"></i></u>`;
+  const H=S.hab,ok=H.filter(x=>HOK(x,t0)).length,ask=S.bd.filter(x=>x.ask);
+  e.innerHTML=`<div class="dyt"><button data-go="sante"><span>Pas</span><b>${st==null?'—':nf(st)}</b><em>${st==null?'pas encore reçus':st>=g?'objectif atteint':'sur '+nf(g)}</em>${bar((st||0)/g,st>=g?'ok':'')}</button>
+   <button data-go="analyse"><span>Dépensé</span><b title="${esc(fmtM(dep))}">${nf(dep)}</b><em>${lim?(rest>=0?'reste '+nf(rest)+' ce mois':'budget dépassé de '+nf(-rest)):esc(S.cur||'€')+' aujourd’hui'}</em>${lim?bar(mo/lim,rest<0?'bad':''):bar(0)}</button>
+   <button data-go="focus"><span>Focus</span><b>${fmtMin(fo)}</b><em>${fo?'aujourd’hui':'pas commencé'}</em>${bar(fo/fg,fo>=fg?'ok':'')}</button></div>
+   ${H.length?`<div class="dys"><span>Habitudes</span><span>${ok}/${H.length}</span></div><div class="dyh">${H.map(x=>`<button data-dyh="${x.id}" class="${HOK(x,t0)?'on':HNO(x,t0)?'no':''}" aria-pressed="${HOK(x,t0)}">${HOK(x,t0)?'✓':'○'} ${esc(x.n)}</button>`).join('')}</div>`:''}
+   ${ask.length?`<div class="dys"><span>Orange Money : à classer</span><span>${ask.length}</span></div>${ask.slice(0,3).map(x=>`<div class="dyo"><p><b>${esc(fmtM(x.a))}</b>${esc(String(x.t).replace(/^📱 /,''))}</p><button data-dyo="${x.id}" data-k="d">Dépense</button><button data-dyo="${x.id}" data-k="i">Investissement</button></div>`).join('')}`:''}`}
+$('dyd').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,t0=today();
+  if(d.dyh){const h=S.hab.find(x=>x.id===d.dyh);if(!h)return;if(HOK(h,t0))delete h.d[t0];else{h.d[t0]=1;if(S.hab.every(x=>HOK(x,t0)))toast('✅ Habitudes du jour','Tout est coché, bravo !')}save();rH();rDy()}
+  else if(d.dyo){const x=S.bd.find(y=>y.id===d.dyo);if(!x)return;x.k=d.k;delete x.ask;if(x.k==='i')x.c='';save();rB();toast(x.k==='i'?'↗ Investissement':'− Dépense',String(x.t).replace(/^📱 /,'')+' · '+fmtM(x.a));if(window.rOM)rOM();rDy()}});
+{const _d=rDash;rDash=function(){const r=_d.apply(this,arguments);try{rDy()}catch(x){}return r};const _h=rHealth;rHealth=function(){const r=_h.apply(this,arguments);try{rDy()}catch(x){}return r}}
+rDy();try{applyLay()}catch(e){}
+$('bdgs').addEventListener('click',e=>{if(e.target.closest('[data-bdall]')){bdAll=!bdAll;rBdg()}});
 </script>
 </body>
 </html>
