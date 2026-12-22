@@ -37,6 +37,19 @@ function readFeed(url: string) {
 const dayDiff = (a: string, b: string) => Math.round((Date.parse(b + "T12:00:00Z") - Date.parse(a + "T12:00:00Z")) / 864e5);
 const list = (a: string[], n = 3) => a.slice(0, n).join(", ") + (a.length > n ? "…" : "");
 
+// Envoi suivi : chaque notification est notée, l'iPhone confirme ensuite l'affichage (dash_push_ack).
+// Renvoie "ok", "gone" (abonnement mort) ou "ko" (refus ou panne : à retenter).
+async function push(id: string, sub: any, n: any, ttl: number): Promise<string> {
+  const no = await rpc("dash_srv_out", { p_id: id, p_msg: n }).catch((e) => { console.log("journal", String(e)); return null; });
+  let code = 0;
+  for (let i = 0; i < 2; i++) {
+    try { const r = await webpush.sendNotification(sub, JSON.stringify({ ...n, n: no }), { TTL: ttl, urgency: "high" }); code = r.statusCode; break; }
+    catch (e: any) { code = e.statusCode || 0; console.log("envoi refusé", code, String(e.body || e.message).slice(0, 200)); if (code >= 400 && code < 500) break; }
+  }
+  if (no) await rpc("dash_srv_out_res", { p_n: no, p_http: code }).catch(() => {});
+  return code >= 200 && code < 300 ? "ok" : [404, 410].includes(code) ? "gone" : "ko";
+}
+
 async function handle(row: any, manual: boolean) {
   const cfg = row.cfg || {}, st = { seen: {}, sent: {}, recent: [], ...(row.state || {}) } as any;
   const tz = cfg.tz || "Europe/Paris";
@@ -146,8 +159,8 @@ async function handle(row: any, manual: boolean) {
   // 3. Envoi
   let sent = 0, gone = false;
   for (const n of out) {
-    try { await webpush.sendNotification(row.sub, JSON.stringify(n), { TTL: 86400, urgency: "high" }); sent++; }
-    catch (e: any) { console.log("envoi refusé", e.statusCode || e.message); if ([404, 410].includes(e.statusCode)) { gone = true; break; } }
+    const r = await push(row.id, row.sub, n, 86400);
+    if (r === "ok") sent++; else if (r === "gone") { gone = true; break; }
   }
   if (gone) await rpc("dash_srv_drop", { p_id: row.id });
   await rpc("dash_srv_state", { p_id: row.id, p_state: st });
@@ -213,8 +226,8 @@ Deno.serve(async (req) => {
       for (const r of rows) {
         const n = omNotif(body.sms.b, r.cfg.cur);
         if (!n) continue;
-        try { await webpush.sendNotification(r.sub, JSON.stringify({ ...n, tag: "om-" + Date.now(), url: SITE + "#analyse" }), { TTL: 3600, urgency: "high" }); sent++; }
-        catch (e: any) { console.log("om refusé", e.statusCode || e.message); if ([404, 410].includes(e.statusCode)) await rpc("dash_srv_drop", { p_id: r.id }); }
+        const x = await push(r.id, r.sub, { ...n, tag: "om-" + Date.now(), url: SITE + "#analyse" }, 43200);
+        if (x === "ok") sent++; else if (x === "gone") await rpc("dash_srv_drop", { p_id: r.id });
       }
       return j({ ok: true, om: sent });
     }
@@ -222,8 +235,8 @@ Deno.serve(async (req) => {
       const due = await rpc("dash_srv_timers");
       let sent = 0;
       for (const t of due || []) {
-        try { await webpush.sendNotification(t.sub, JSON.stringify({ title: t.title, body: t.body, tag: "pomo", url: SITE + "#focus" }), { TTL: 600, urgency: "high" }); sent++; }
-        catch (e: any) { console.log("minuteur refusé", e.statusCode || e.message); if ([404, 410].includes(e.statusCode)) await rpc("dash_srv_drop", { p_id: t.id }); }
+        const x = await push(t.id, t.sub, { title: t.title, body: t.body, tag: "pomo", url: SITE + "#focus" }, 600);
+        if (x === "ok") sent++; else if (x === "gone") await rpc("dash_srv_drop", { p_id: t.id });
       }
       return j({ ok: true, timers: sent });
     }

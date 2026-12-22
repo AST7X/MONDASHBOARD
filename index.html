@@ -130,6 +130,7 @@ html .dyo button,[data-style] .dyo button{min-height:40px;padding:6px 12px!impor
 @media (max-width:899px){html .pact button,[data-style] .pact button{padding:9px 13px!important;letter-spacing:.05em!important;font-size:11px!important}.pact{gap:6px}#pim{display:none}}
 @media (min-width:900px){.grid>.card{content-visibility:visible}}
 #hab .hn span{font-size:15px;font-weight:600}#hab .htd span{font-size:12.5px}
+.psl{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--bd);font-size:13px}.psl:last-child{border:0}.psl span{min-width:0}.psl em{display:block;font-style:normal;font-size:11.5px;color:var(--mu)}.psl b{font-size:12px;white-space:nowrap;color:#2e7d4f}.psl.bad b{color:#b4462f}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&family=Amatic+SC:wght@700&family=Playfair+Display:ital,wght@0,800;0,900;1,400&display=swap" rel="stylesheet">
@@ -966,7 +967,7 @@ html #lkf,[data-style] #lkf{background:none!important;border:0!important;color:v
  <section class="card" id="rcard" data-tab="outils"><h2>Apparence</h2><div class="rg"><div id="sw"></div><select id="bg" aria-label="Fond 3D"><option value="0">Formes</option><option value="1">Vagues</option><option value="2">Galaxie</option><option value="3">Grille</option></select><button id="ik">Style</button><button id="fc">◎ Focus</button><button id="theme" aria-label="Changer de thème">◐ Thème</button></div></section>
 
  <section class="card" id="nfcard" data-tab="outils"><h2>Notifications</h2><div class="ntr"><button class="pri" id="nfon">Activer</button><button id="nftest">Tester</button></div><label class="nl"><input type="checkbox" id="nfp"> Fin du Pomodoro</label><label class="nl"><input type="checkbox" id="nfh"> Habitudes à cocher <input type="time" id="nfht"></label><label class="nl"><input type="checkbox" id="nfm"> Programme du jour <input type="time" id="nfmt"></label><label class="nl"><input type="checkbox" id="nfd"> Rappels de projets (avant l’échéance)</label><label class="nl"><input type="checkbox" id="nfmd"> Nouvelles publications de mes médias</label><label class="nl"><input type="checkbox" id="nfmm"> Résumé des médias le matin</label><label class="nl"><input type="checkbox" id="nfsp"> Pas du jour (le soir) <input type="time" id="nfspt"></label><label class="nl"><input type="checkbox" id="nfhr"> Bilan santé du lundi</label><label class="nl"><input type="checkbox" id="nfsb"> Abonnements : la veille du prélèvement</label><label class="nl"><input type="checkbox" id="nfom"> Orange Money : à chaque achat, transfert ou dépôt</label><label class="nl"><input type="checkbox" id="nfnb"> Notes du soir : rappel pour écrire <input type="time" id="nfnbt"></label><label class="nl"><input type="checkbox" id="nfnbr"> … et me rappeler ce que j’ai écrit la veille</label><label class="nl"><input type="checkbox" id="nfsl"> Rappel « Comment as-tu dormi ? » (matin)</label><label class="nl"><input type="checkbox" id="nfwk"> Bilan du dimanche (18 h)</label>
-<div class="czh3" style="margin-top:12px">Même appli fermée (comme Snapchat)</div><div class="row"><button class="pri" id="psa">Activer sur cet appareil</button><button id="pst2" hidden>Tester appli fermée</button><button id="psr" hidden>🔧 Réparer</button><button id="psx" hidden>Désactiver</button></div><div class="hint" id="psst"></div><div class="hint" id="nfst"></div></section>
+<div class="czh3" style="margin-top:12px">Même appli fermée (comme Snapchat)</div><div class="row"><button class="pri" id="psa">Activer sur cet appareil</button><button id="pst2" hidden>Tester appli fermée</button><button id="psr" hidden>🔧 Réparer</button><button id="psx" hidden>Désactiver</button></div><div class="hint" id="psst"></div><div id="pslog"></div><div class="hint" id="nfst"></div></section>
 
  <section class="card" id="dcard" data-tab="perso"><h2>Sauvegarde &amp; synchro</h2><div class="row"><button id="ex">Exporter</button><button id="im">Importer</button></div><input type="file" id="imf" accept=".json,application/json" hidden><div class="hint" id="syn">☁ Synchronisation…</div><div class="hint" id="dm"></div><div class="czh3">Sauvegardes automatiques</div><div id="bkl"></div><div id="sync"></div></section>
 
@@ -2901,18 +2902,32 @@ rNb();
 window.addEventListener('focus',()=>{if(nbDay!==today()&&!(document.activeElement&&document.activeElement.id==='nbt')){nbDay=today();rNb()}});
 
 /* ===== Réparation des notifications (abonnement iOS bloqué) ===== */
-async function psLast(){try{const c=await caches.open('dash-meta'),r=await c.match('/lastpush');return r?+(await r.text()):0}catch(e){return 0}}
 function psRb(){const r=$('psr');if(r)r.hidden=!srvOn()}
 $('psr').onclick=async()=>{const b=$('psr');b.disabled=true;b.textContent='Réparation…';
   await psReg(true,true);LS.s('dash:prenew',Date.now());
   try{await sbRpc('dash_timer_set',{p_id:pid(),p_end:new Date(Date.now()+15000).toISOString(),p_title:'✅ Notifications réparées',p_body:'Ton iPhone reçoit de nouveau les notifications du Dashboard.'});toast('🔧 Réparé','Ferme l’appli : une notification de test arrive dans 15 secondes.')}catch(e){toast('Réparation','Réessaie dans un instant (connexion internet ?).')}
   b.disabled=false;b.textContent='🔧 Réparer';psRb()};
 psRb();setInterval(psRb,60000);
-/* réparation automatique : si plus aucune notification reçue depuis 36 h, on renouvelle l’abonnement */
-setTimeout(async()=>{try{if(!srvOn()||!navigator.onLine)return;const now=Date.now();
-  let base=+(LS.g('dash:lpb')||0);if(!base){LS.s('dash:lpb',now);return}
-  const lp=await psLast(),last=Math.max(lp,base,+(LS.g('dash:prenew')||0));
-  if(now-last>36*3600e3){LS.s('dash:prenew',now);await psReg(true,true)}}catch(e){}},6000);
+/* suivi : l'iPhone confirme chaque notification affichée ; s'il en manque une, on renouvelle l'abonnement */
+let psCk=0,psLg=null;
+function rPsl(){const e=$('pslog');if(!e)return;if(!srvOn()||!psLg||!psLg.log.length){e.innerHTML='';return}
+  const h=t=>new Date(t).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}),dj=t=>iso(new Date(t))===today()?'':fmtD(iso(new Date(t)))+' ';
+  e.innerHTML='<div class="nsec">Dernières notifications envoyées</div>'+psLg.log.slice(0,6).map(x=>{const age=Date.now()-Date.parse(x.t),bad=!x.shown&&(age>12e4||!(x.http>=200&&x.http<300));
+    return `<div class="psl${bad?' bad':''}"><span>${esc(x.title||'')}<em>${dj(x.t)}${h(x.t)}</em></span><b>${x.shown?'✓ affichée':bad?'✗ perdue':'… en route'}</b></div>`}).join('')}
+async function psSwOk(){const reg=await navigator.serviceWorker.ready;try{await reg.update()}catch(e){}
+  for(let i=0;i<20&&(reg.installing||reg.waiting);i++)await new Promise(r=>setTimeout(r,500));return reg}
+async function psCheck(){if(LS.g('dash:pon')!=='1'||!navigator.onLine||Date.now()-psCk<12e4)return;psCk=Date.now();
+  if(!srvOn()){const d=today();if(LS.g('dash:pblk')!==d){LS.s('dash:pblk',d);toast('🔕 Notifications bloquées','Réglages iPhone › Notifications › Dashboard : active « Autoriser les notifications ».')}return}
+  try{const c=await caches.open('dash-meta');await c.put('/pid',new Response(pid()));await c.put('/vpub',new Response(LS.g('dash:vpub')||''))}catch(e){}
+  try{psLg=await sbRpc('dash_push_log',{p_id:pid()});if(!psLg||!psLg.log)return;rPsl();
+    const since=+(LS.g('dash:ackt')||0),seen=JSON.parse(LS.g('dash:plost')||'[]'),last=+(LS.g('dash:prenew')||0);
+    const lost=psLg.log.filter(x=>!x.shown&&since&&Date.parse(x.t)>since&&Date.now()-Date.parse(x.t)>18e4&&!seen.includes(x.n));
+    lost.filter(x=>!/^(🔔 Notifications actives|✅ Notifications réparées)/.test(x.title||'')).reverse().forEach(x=>{S.nh.unshift({id:uid(),t:x.title,b:x.body||'',i:'🔔',ts:Date.parse(x.t),r:0})});
+    if(lost.length){S.nh=S.nh.slice(0,50);LS.s('dash:plost',JSON.stringify(lost.map(x=>x.n).concat(seen).slice(0,60)));save();rNh()}
+    if(!since||!psLg.ok||(lost.length&&Date.now()-last>36e5)){await psSwOk();LS.s('dash:prenew',Date.now());LS.s('dash:ackt',Date.now());await psReg(true,true);
+      setTimeout(()=>{psCk=0;psCheck()},25000)}
+  }catch(e){}}
+setTimeout(psCheck,6000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(psCheck,1500)});
 
 /* ===== pastille de la barre du bas + onglets qui suivent le doigt ===== */
 function navPill(){const n=$('bnav'),p=$('bnpill');if(!n||!p)return;const b=n.querySelector('.nv.on');if(!b||!b.offsetWidth){p.classList.remove('on');return}
