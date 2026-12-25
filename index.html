@@ -63,7 +63,7 @@ html .svnew,[data-style] .svnew{width:100%;margin-top:6px;border-style:dashed!im
 .sba{text-align:right}.sba b{display:block;font-size:13.5px}.sba span{font-size:10.5px;color:var(--mu)}html .sbx,[data-style] .sbx{padding:0 8px!important;min-height:0!important;background:none!important;border:0!important;box-shadow:none!important;font-size:18px!important;color:var(--mu)!important}
 .wfp.run{background:linear-gradient(135deg,#2a0d05,#d4541f)}.wfl{width:44%;flex:none;display:flex;flex-direction:column;gap:2px}.wfl small{font-size:9.5px;font-weight:700;color:#E9E2FF}.wfl b{font-size:28px;font-family:ui-rounded,system-ui;line-height:1.1}.wfl span{font-size:11px;color:#E9E2FF}
 
-.omtop{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.omtop>div{padding:12px;border-radius:14px;background:linear-gradient(135deg,#1a1a1a,#3a2a1a);color:#fff;border:1px solid var(--bd)}.omtop>div:first-child{background:linear-gradient(135deg,#ff7900,#d35400)}
+.omtop{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.omtop>div{padding:12px;border-radius:14px;background:linear-gradient(135deg,#1a1a1a,#3a2a1a);color:#fff;border:1px solid var(--bd)}.omall{grid-column:1/-1}.omall b{font-size:26px}.omtop>div.omv{background:linear-gradient(135deg,#ff7900,#d35400)}
 .omtop span{display:block;font-size:11px;font-weight:600;opacity:.85}.omtop b{display:block;font-size:22px;margin:2px 0}.omtop em{font-style:normal;font-size:10.5px;opacity:.8}
 .omr{display:grid;grid-template-columns:26px minmax(0,1fr) auto 130px;gap:4px 10px;align-items:center;padding:8px 2px;border-bottom:1px solid var(--bd)}.omt{min-width:0}.omt b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.omt span{font-size:11px;color:var(--mu)}
 .oma{font-weight:700;font-size:13px;white-space:nowrap;text-align:right}.oma.g{color:#2f9e6b}html .omr select,[data-style] .omr select{width:100%!important;min-width:0!important;font-size:12px!important;padding:4px 6px!important;min-height:0!important;height:30px!important}
@@ -2156,7 +2156,7 @@ function psCfg(){const n=S.nt||{},t0=today(),ev={};for(let i=0;i<14;i++){const k
     proj:COLS.flatMap(([k])=>k==='done'?[]:S.proj[k]).filter(p=>p.due&&p.rm!=='n').map(p=>({t:String(p.t).slice(0,80),due:p.due,rm:p.rm===undefined||p.rm===''?1:+p.rm})).slice(0,60),
     hbt:S.hab.filter(h=>h.d[t0]===undefined).map(h=>String(h.n).slice(0,40)),hbn:S.hab.length,
     hbw:(()=>{const r=habReport(dAdd(monOf(new Date()),-7));return {w:r.mon,met:r.met,n:r.L.length,l:r.L.map(x=>({n:String(x.h.n).slice(0,40),ok:x.ok,g:x.g}))}})(),
-    ev,td:S.todos.filter(t=>!t.x&&(!t.r||!t.nx||t.nx<=t0)).length,stp:n.stp===0||!S.hk?0:1,stt:n.stt||'20:30',hk:S.hk||'',hg:+S.hg||10000,hrp:n.hrp===0?0:1,sbn:n.sbn===0?0:1,omn:n.omn===0?0:1,omr:Object.fromEntries(Object.keys(S.omr||{}).filter(omRule).map(k=>[omHash(k),S.omr[k].k])),bl:(()=>{const m=t0.slice(0,7),lim=+(S.bl||{}).t||0,f=k=>LS.g('dash:ba:'+m+':'+k+'-'+lim);return {on:n.bal===0?0:1,m,lim,d:lim?bsum(S.bd.filter(x=>x.d.startsWith(m)),'d'):0,t:S.omlt||'',lv:f('t100')?100:f('t80')?80:0}})(),nbn:n.nbn===0?0:1,nbt:n.nbt||'21:30',nbd:(S.nb&&S.nb[t0]&&String(S.nb[t0].t||'').trim())?t0:'',nbx:n.nbr===0?null:(()=>{const k=Object.keys(S.nb||{}).filter(k=>k<t0&&String(S.nb[k].t||'').trim()).sort().pop();return k?{d:k,t:String(S.nb[k].t).replace(/\s+/g,' ').trim().slice(0,160)}:null})(),cur:S.cur||'€',subs:(S.sub||[]).map(x=>({t:String(x.t).slice(0,40),a:x.a,d:x.day,c:x.cy,m:x.mo})),sln:n.sln===0||!Object.keys(S.sl||{}).length?0:1,sld:Object.keys(S.sl||{}).sort().pop()||'',slw:(()=>{const m=dAdd(monOf(new Date()),-7),v=[...Array(7)].map((_,i)=>(S.sl||{})[dAdd(m,i)]).filter(Boolean);return {w:m,n:v.length,a:v.length?Math.round(v.reduce((a,x)=>a+x.h,0)/v.length*100)/100:0}})()}}
+    ev,td:S.todos.filter(t=>!t.x&&(!t.r||!t.nx||t.nx<=t0)).length,stp:n.stp===0||!S.hk?0:1,stt:n.stt||'20:30',hk:S.hk||'',hg:+S.hg||10000,hrp:n.hrp===0?0:1,sbn:n.sbn===0?0:1,omn:n.omn===0?0:1,omr:Object.fromEntries(Object.keys(S.omr||{}).filter(omRule).map(k=>[omHash(k),S.omr[k].k])),bl:(()=>{const m=t0.slice(0,7),lim=+(S.bl||{}).t||0,f=k=>LS.g('dash:ba:'+m+':'+k+'-'+lim);return {on:n.bal===0?0:1,m,lim,d:lim?bsum(S.bd.filter(x=>x.d.startsWith(m)),'d'):0,t:S.omlt||'',cb:S.oms&&S.oms.card!=null?S.oms.card:null,lv:f('t100')?100:f('t80')?80:0}})(),nbn:n.nbn===0?0:1,nbt:n.nbt||'21:30',nbd:(S.nb&&S.nb[t0]&&String(S.nb[t0].t||'').trim())?t0:'',nbx:n.nbr===0?null:(()=>{const k=Object.keys(S.nb||{}).filter(k=>k<t0&&String(S.nb[k].t||'').trim()).sort().pop();return k?{d:k,t:String(S.nb[k].t).replace(/\s+/g,' ').trim().slice(0,160)}:null})(),cur:S.cur||'€',subs:(S.sub||[]).map(x=>({t:String(x.t).slice(0,40),a:x.a,d:x.day,c:x.cy,m:x.mo})),sln:n.sln===0||!Object.keys(S.sl||{}).length?0:1,sld:Object.keys(S.sl||{}).sort().pop()||'',slw:(()=>{const m=dAdd(monOf(new Date()),-7),v=[...Array(7)].map((_,i)=>(S.sl||{})[dAdd(m,i)]).filter(Boolean);return {w:m,n:v.length,a:v.length?Math.round(v.reduce((a,x)=>a+x.h,0)/v.length*100)/100:0}})()}}
 let psT=0;function psQueue(){if(!srvOn())return;clearTimeout(psT);psT=setTimeout(psSend,2500)}
 async function psSend(){if(!srvOn()||!navigator.onLine)return;const c=psCfg(),sig=JSON.stringify(c);if(sig===LS.g('dash:psig'))return;try{await sbRpc('dash_push_set',{p_id:pid(),p_sub:null,p_cfg:c});LS.s('dash:psig',sig)}catch(e){}}
 function rPs(){const on=srvOn();$('psa').textContent=on?'Réactiver':'Activer sur cet appareil';$('psx').hidden=!on;$('pst2').hidden=!on;
@@ -2435,7 +2435,7 @@ $('gls').addEventListener('keydown',e=>{if(e.key!=='Enter')return;const t=e.targ
 rG();
 /* ===== Aide : « ? » sur chaque carte, guide, visite guidée ===== */
 const HELP={
- omcard:'Tes opérations Orange Money (paiements, transferts, dépôts) arrivent toutes seules grâce aux SMS de OFM MALI, lus par un raccourci iPhone. Elles s’ajoutent à ton budget, et tu vois ton solde.',
+ omcard:'Tes opérations Orange Money (paiements, transferts, dépôts) arrivent toutes seules grâce aux SMS de OFM MALI, lus par un raccourci iPhone. Elles s’ajoutent à ton budget, et tu vois ton solde. Recharger ta carte Mastercard déplace ton argent : seuls les frais comptent comme dépense, puis chaque achat payé avec la carte.',
  svcard:'Choisis un objectif (un PC, un voyage…) et un montant. Ajoute de l’argent quand tu en mets de côté : la barre avance, et si tu donnes une date, le Dashboard te dit combien mettre de côté chaque mois.',
  sbcard:'Note tes abonnements (Netflix, forfait, salle…). Tu vois combien ils te coûtent par mois et par an, tu es prévenu la veille de chaque prélèvement, et ils peuvent s’ajouter tout seuls à tes dépenses.',
  slcard:'Note chaque matin combien d’heures tu as dormi (boutons − / ＋) et comment tu te sens. Les barres montrent tes 7 dernières nuits ; la ligne pointillée est ton objectif.',
@@ -2823,6 +2823,8 @@ rWid();
 const OMA='(\\d[\\d\\s.,]*\\d|\\d)\\s*(?:FCFA|XOF|F\\b)';
 function omNum(s){s=String(s||'').replace(/\s/g,'');if(/^\d{1,3}(,\d{3})+(\.\d+)?$/.test(s))s=s.replace(/,/g,'');else if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');else s=s.replace(',','.');return parseFloat(s)||0}
 function omHash(s){let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h.toString(36)}
+/* prix réel d'un achat par carte : baisse du solde de la carte, sinon conversion (1 € = 655,957 FCFA) */
+function omCard(o,prev){const cv=o.cu==='EUR'?o.am*655.957:/^(XOF|FCFA|CFA)$/.test(o.cu)?o.am:0,df=prev!=null&&o.card!=null?prev-o.card:0;return Math.round(df>0&&(!cv||Math.abs(df-cv)<=cv*.25)?df:cv)}
 function omParse(body,ts){const b=String(body||'').replace(/\s+/g,' ').trim(),R=(re)=>b.match(new RegExp(re,'i'));if(!/FCFA|XOF/i.test(b))return null;
   const o={raw:b,fee:0};let m;
   const idm=b.match(/ID\s*:?\s*([A-Z]{2}\d{6}\.\d{4}\.[A-Z0-9]+)/i)||b.match(/ID\s*:?\s*([A-Z0-9.]{5,})/i);o.tx=idm?idm[1].replace(/\.$/,''):'';
@@ -2831,17 +2833,18 @@ function omParse(body,ts){const b=String(body||'').replace(/\s+/g,' ').trim(),R=
   const sm=R('nouveau solde\\s*:?\\s*'+OMA);
   if(/annul/i.test(b)&&/succ|effectu/i.test(b)&&!/en cours/i.test(b)){const rm=b.match(/transaction\s+([A-Z]{2}\d{6}\.\d{4}\.[A-Z0-9]+)/i);if(!rm)return null;o.k='cancel';o.ref='t'+rm[1].replace(/\W/g,'');m=R('de '+OMA);o.a=m?omNum(m[1]):0;if(sm)o.sol=omNum(sm[1]);}
   else if(/carte/i.test(b)&&/recharg/i.test(b)){o.k='card';m=R('montant[^:]*:?\\s*'+OMA);o.a=m?omNum(m[1]):0;if(sm)o.card=omNum(sm[1]);}
+  else if((m=b.match(/votre paiement de ([\d.,\s]*\d)\s*([A-Z]{3,4}) chez (.+?) a [ée]t[ée] effectu/i))){const c=R('nouveau solde est de\\s*'+OMA);Object.assign(o,{k:'d',ty:'card',am:omNum(m[1]),cu:m[2].toUpperCase(),who:m[3].trim(),t:m[3].trim()+(/^(XOF|FCFA)$/i.test(m[2])?'':' ('+m[1].trim().replace('.',',')+' '+m[2].toUpperCase()+')')});if(c)o.card=omNum(c[1])}
   else{if(sm)o.sol=omNum(sm[1]);
     if((m=R('transfert de '+OMA+' vers (?:le )?(\\+?\\d[\\d ]*\\d)')))Object.assign(o,{k:'d',a:omNum(m[1]),who:m[2].replace(/\s/g,''),t:'Transfert envoyé',ty:'tr'});
-    else if((m=R('paiement de '+OMA+' (?:chez|a|à) (.+?) effectu')))Object.assign(o,{k:'d',a:omNum(m[1]),who:m[2].trim(),t:/mastercard/i.test(m[2])?'Carte Mastercard':'Paiement '+m[2].trim(),ty:'pay'});
+    else if((m=R('paiement de '+OMA+' (?:chez|a|à) (.+?) effectu')))Object.assign(o,{k:'d',a:omNum(m[1]),who:m[2].trim(),t:'Paiement '+m[2].trim(),ty:'pay'},/mastercard/i.test(m[2])?{mv:omNum(m[1]),t:'Frais carte Mastercard'}:{});
     else if((m=R('d[ée]p[ôo]t de '+OMA+' effectu[ée]* par (\\+?\\d[\\d ]*\\d|[^.]+)')))Object.assign(o,{k:'g',a:omNum(m[1]),who:m[2].replace(/\s/g,''),t:'Dépôt reçu',ty:'dep'});
     else if((m=R('(?:re[çc]u|recevez|reception)[^0-9]{0,40}'+OMA+'(?:\\s*(?:de|du|par) (?:la |le )?(\\+?\\d[\\d ]*\\d|[A-Z][^.]{1,30}))?')))Object.assign(o,{k:'g',a:omNum(m[1]),who:(m[2]||'').replace(/\s/g,''),t:'Argent reçu',ty:'rec'});
     else if((m=R('retrait de '+OMA)))Object.assign(o,{k:'d',a:omNum(m[1]),t:'Retrait',ty:'ret'});
-    else if((m=R('(?:achat|paiement|facture|forfait|pass|recharge) de '+OMA)))Object.assign(o,{k:'d',a:omNum(m[1]),t:b.split(' de ')[0].slice(0,30),ty:'oth'});
+    else if((m=R('(?:achat|paiement|facture|forfait|pass|recharge) de '+OMA)))Object.assign(o,{k:'d',a:omNum(m[1]),t:(x=>x.charAt(0).toUpperCase()+x.slice(1))(b.split(' de ')[0].replace(/^votre /i,'').slice(0,30)),ty:'oth'});
     else if(!o.sol)return null;}
   o.key=o.tx?'t'+o.tx.replace(/\W/g,''):'h'+omHash(b);return o}
 const omMask=w=>/^\+?\d{6,}$/.test(w||'')?'…'+String(w).slice(-3):(w||'');
-/* classement automatique : 2 fois le même choix pour le même numéro ou marchand → je ne demande plus (la carte Mastercard ne dit pas chez qui, donc jamais) */
+/* classement automatique : 2 fois le même choix pour le même numéro ou marchand → je ne demande plus (recharger la carte Mastercard n'est jamais demandé : ce n'est pas une dépense) */
 const omLrn=w=>!!w&&!/mastercard/i.test(w),omRule=w=>{const r=omLrn(w)&&(S.omr||{})[w];return r&&r.n>=2?r.k:''};
 function omClass(x,k){x.k=k;delete x.ask;if(k==='i')x.c='';else if(!x.c)x.c=(S.omc||{})[x.om]||'autre';let more=0,nw=0;
   if(omLrn(x.om)){S.omr=S.omr||{};const r=S.omr[x.om];S.omr[x.om]=r&&r.k===k?{k,n:r.n+1}:{k,n:1};nw=S.omr[x.om].n===2;
@@ -2850,30 +2853,41 @@ function omClass(x,k){x.k=k;delete x.ask;if(k==='i')x.c='';else if(!x.c)x.c=(S.o
   const n=k==='i'?'Investissement':'Dépense',w=omMask(x.om);
   if(nw)toast('🤖 C’est retenu',w+' : toujours classé en '+n.toLowerCase()+' maintenant.'+(more?' '+more+' autre'+(more>1?'s':'')+' classée'+(more>1?'s':'')+' aussi.':''));
   else toast((k==='i'?'↗ ':'− ')+n,String(x.t).replace(/^📱 /,'')+' · '+fmtM(x.a))}
-function omCat(o){S.omc=S.omc||{};if(o.who&&S.omc[o.who])return S.omc[o.who];return o.k==='g'?'autre':o.ty==='pay'?'shopping':'autre'}
-function omIngest(list){S.omx=S.omx||{};S.oms=S.oms||{};let n=0,last=null;const cx=[];
+function omCat(o){S.omc=S.omc||{};if(o.who&&S.omc[o.who])return S.omc[o.who];return o.k==='g'?'autre':o.mv?'autre':o.ty==='pay'||o.ty==='card'?'shopping':'autre'}
+/* Recharger la carte Mastercard, c'est déplacer son argent : seuls les frais sont une dépense. Les vrais achats arrivent ensuite, quand la carte paie. */
+function omIngest(list){S.omx=S.omx||{};S.oms=S.oms||{};let n=0,last=null,fx=0,cb=null,tr=[];const cx=[],O=S.oms;
+  const mvT=o=>'📱 Frais carte ('+nfm(o.mv)+' déplacés)';
   list.forEach(x=>{const o=omParse(x.b,x.t);if(!o)return;const stamp=o.d+' '+(o.tm||'00:00');
-    if(o.sol!=null&&(!S.oms.t||stamp>=S.oms.t)){S.oms.v=o.sol;S.oms.t=stamp}
-    if(o.card!=null&&(!S.oms.ct||stamp>=S.oms.ct)){S.oms.card=o.card;S.oms.ct=stamp}
-    if(o.k==='cancel'){if(S.omx[o.key])return;S.omx[o.key]=o.d;const was=S.bd.find(y=>y.id==='om_'+o.ref);S.omx[o.ref]=S.omx[o.ref]||o.d;if(was){S.bd=S.bd.filter(y=>y!==was);n++;cx.push(was)}return}
-    if((o.k!=='d'&&o.k!=='g')||!o.a||S.omx[o.key])return;
-    const id='om_'+o.key;S.omx[o.key]=o.d;if(S.bd.some(y=>y.id===id))return;
+    if(o.ty==='card')o.a=omCard(o,cb!=null?cb:O.card!=null&&O.ct<=stamp?O.card:null);
+    if(o.card!=null){cb=o.card;if(o.k==='card')tr=tr.filter(y=>y.a!==o.a);if(!O.ct||stamp>=O.ct){O.card=o.card;O.ct=stamp}}
+    if(o.mv)tr.push({a:o.mv,t:Date.parse(x.t)||Date.now(),k:o.key});
+    if(o.k==='cancel')tr=tr.filter(y=>y.k!==o.ref);
+    if(o.sol!=null&&(!O.t||stamp>=O.t)){O.v=o.sol;O.t=stamp}
+    const mvs=v=>{if(o.sol==null&&O.v!=null&&stamp>=(O.t||'')){O.v=Math.max(0,O.v+v);O.t=stamp}};
+    if(o.k==='cancel'){if(S.omx[o.key])return;S.omx[o.key]=o.d;const was=S.bd.find(y=>y.id==='om_'+o.ref);S.omx[o.ref]=S.omx[o.ref]||o.d;mvs(o.a+(was&&was.mv?was.a:0));if(was){S.bd=S.bd.filter(y=>y!==was);n++;cx.push(was)}return}
+    if((o.k!=='d'&&o.k!=='g')||!o.a)return;const id='om_'+o.key,ex=S.bd.find(y=>y.id===id);
+    if(o.mv&&ex&&ex.mv==null){fx++;if(!o.fee)S.bd=S.bd.filter(y=>y!==ex);else{Object.assign(ex,{mv:o.mv,a:o.fee,k:'d',c:'autre',t:mvT(o)});delete ex.ask;delete ex.au}}
+    if(S.omx[o.key])return;S.omx[o.key]=o.d;if(ex)return;
+    if(o.ty!=='card')mvs(o.k==='g'?o.a:-(o.a+o.fee));
+    if(o.mv){n++;last={k:'mv',a:o.mv,fee:o.fee};if(o.fee)S.bd.push({id,d:o.d,k:'d',a:o.fee,t:mvT(o),b:'',c:'autre',om:o.who,omt:o.tm||'',mv:o.mv});return}
     S.bd.push({id,d:o.d,k:o.k,a:o.a+(o.k==='d'?o.fee:0),t:'📱 '+o.t+(o.ty==='tr'||o.ty==='dep'||o.ty==='rec'?(o.who?' '+(o.ty==='tr'?'vers':'de')+' '+omMask(o.who):''):'')+(o.fee?' (frais '+nfm(o.fee)+')':''),b:'',c:omCat(o),om:o.who||'',omt:o.tm||'',ask:o.k==='d'?1:0});{const y=S.bd[S.bd.length-1],r=y.ask&&omRule(y.om);if(r){y.k=r;y.au=1;delete y.ask;if(r==='i')y.c=''}}n++;last=o});
+  const lim=Date.now()-864e5;O.tr=tr.filter(y=>y.t>lim).reduce((a,y)=>a+y.a,0);
   const ks=Object.keys(S.omx);if(ks.length>800)ks.sort((a,b)=>S.omx[a]<S.omx[b]?-1:1).slice(0,ks.length-800).forEach(k=>delete S.omx[k]);
-  return {n,last,cx}}
+  return {n,last,cx,fx}}
 let omBusy=false,omSet=false,omPaste=false;
-async function omSync(quiet){if(!S.hk||omBusy)return;omBusy=true;try{const r=await sbRpc('dash_sms_get',{p_id:S.hk});if(Array.isArray(r)){const {n,last,cx}=omIngest(r);if(r.length)S.omlt=r[r.length-1].t;LS.s('dash:omt',Date.now());
+async function omSync(quiet){if(!S.hk||omBusy)return;omBusy=true;try{const r=await sbRpc('dash_sms_get',{p_id:S.hk});if(Array.isArray(r)){const {n,last,cx,fx}=omIngest(r);if(r.length)S.omlt=r[r.length-1].t;LS.s('dash:omt',Date.now());
   if(S.oms&&S.oms.v!=null&&!S.bd.some(y=>y.id==='om_init')&&!S.omInit){S.omInit=1;S.bd.push({id:'om_init',d:today(),k:'g',a:S.oms.v,t:'📱 Argent sur Orange Money (départ)',b:'',c:'autre'});save();if(window.rB)rB();toast('📱 Solde ajouté aux gains',fmtM(S.oms.v)+' déjà sur ton compte Orange Money.')}
   {const ak=S.bd.filter(y=>y.ask).length;if(n&&ak&&!quiet)setTimeout(()=>toast('🤔 Dépense ou investissement ?',ak+' opération'+(ak>1?'s':'')+' Orange Money à classer dans Argent.'),600)}
   if(cx.length)toast('↩️ Opération annulée',cx.map(x=>x.t.replace(/^📱 /,'')+' · '+fmtM(x.a)).join(', ')+' : retirée du budget.');
-  if(n){save();omBy=true;try{if(window.rB)rB()}finally{omBy=false}if(!quiet&&n>cx.length)toast('📱 Orange Money',n-cx.length===1&&last?(last.k==='d'?'−':'+')+fmtM(last.a)+' · '+last.t:(n-cx.length)+' opérations ajoutées au budget.')}else if(Object.keys(S.oms||{}).length)save()}}catch(e){}omBusy=false;rOM()}
-function omRules(){const w=Object.keys(S.omr||{}).filter(omRule);return `<details class="omau"><summary>🤖 Classement automatique${w.length?' ('+w.length+')':''}</summary>${w.map(k=>`<div class="omru"><span>${esc(omMask(k))} <b>→ ${S.omr[k].k==='i'?'Investissement':'Dépense'}</b></span><button data-omf="${esc(k)}">Me redemander</button></div>`).join('')}<div class="hint">Quand tu fais 2 fois de suite le même choix pour un numéro ou un marchand, je classe les suivantes tout seul. Les achats par carte Mastercard sont toujours demandés : le SMS ne dit pas chez qui tu as payé.</div></details>`}
+  if(fx)toast('💳 Budget corrigé','L’argent mis sur ta carte ne compte plus comme une dépense, seulement les frais.');
+  if(n||fx){save();omBy=true;try{if(window.rB)rB()}finally{omBy=false}if(!quiet&&n>cx.length)toast('📱 Orange Money',n-cx.length===1&&last?(last.k==='mv'?fmtM(last.a)+' déplacés vers ta carte · frais '+fmtM(last.fee):(last.k==='d'?'−':'+')+fmtM(last.a)+' · '+last.t):(n-cx.length)+' opérations ajoutées au budget.')}else if(Object.keys(S.oms||{}).length)save()}}catch(e){}omBusy=false;rOM()}
+function omRules(){const w=Object.keys(S.omr||{}).filter(omRule);return `<details class="omau"><summary>🤖 Classement automatique${w.length?' ('+w.length+')':''}</summary>${w.map(k=>`<div class="omru"><span>${esc(omMask(k))} <b>→ ${S.omr[k].k==='i'?'Investissement':'Dépense'}</b></span><button data-omf="${esc(k)}">Me redemander</button></div>`).join('')}<div class="hint">Quand tu fais 2 fois de suite le même choix pour un numéro ou un marchand, je classe les suivantes tout seul. Mettre de l’argent sur ta carte Mastercard ne compte pas comme une dépense : seuls les frais comptent, puis chaque achat payé avec la carte.</div></details>`}
 function rOM(){const e=$('omd');if(!e)return;const sv=S.oms||{},ops=S.bd.filter(x=>String(x.id).startsWith('om_')).sort((a,b)=>(b.d+(b.omt||''))<(a.d+(a.omt||''))?-1:1),ym=today().slice(0,7),mo=ops.filter(x=>String(x.d).startsWith(ym)),lt=+LS.g('dash:omt')||0;
   const catSel=x=>{const L=x.k==='g'?GCAT:BCAT;return `<select data-omc="${x.id}" aria-label="Catégorie">${L.map(c=>`<option value="${c[0]}"${c[0]===x.c?' selected':''}>${c[1]} ${c[2]}</option>`).join('')}</select>`};
   const ask=ops.filter(x=>x.ask);const askH=ask.length?`<div class="omask"><b>🤔 Dépense ou investissement ?</b>${ask.map(x=>`<div class="omq"><div class="omt"><b>${esc(x.t.replace(/^📱 /,''))}</b><span>${fmtD(x.d)}${x.omt?' · '+x.omt:''} · ${fmtM(x.a)}</span></div><div class="omqb"><button data-omk="d" data-omq="${x.id}">− Dépense</button><button data-omk="i" data-omq="${x.id}">↗ Investissement</button></div></div>`).join('')}</div>`:'';
-  e.innerHTML=askH+(sv.v!=null||ops.length?`<div class="omtop"><div><span>Solde Orange Money</span><b>${sv.v!=null?fmtM(sv.v):'—'}</b><em>${sv.t?'au '+fmtD(sv.t.slice(0,10))+' à '+sv.t.slice(11):'Pas encore reçu'}</em></div>${sv.card!=null?`<div><span>💳 Carte Mastercard</span><b>${fmtM(sv.card)}</b><em>dernière recharge le ${fmtD(sv.ct.slice(0,10))}</em></div>`:''}</div>
+  e.innerHTML=askH+(sv.v!=null||ops.length?`<div class="omtop">${sv.card!=null&&sv.v!=null?`<div class="omall"><span>Ton argent disponible</span><b>${fmtM(sv.v+sv.card+(sv.tr||0))}</b><em>Orange Money + carte${sv.tr?' · dont '+fmtM(sv.tr)+' en route vers la carte':''}</em></div>`:''}<div class="omv"><span>Orange Money</span><b>${sv.v!=null?fmtM(sv.v):'—'}</b><em>${sv.t?'au '+fmtD(sv.t.slice(0,10))+' à '+sv.t.slice(11):'Pas encore reçu'}</em></div>${sv.card!=null?`<div><span>💳 Carte Mastercard</span><b>${fmtM(sv.card)}</b><em>au ${fmtD(sv.ct.slice(0,10))} à ${sv.ct.slice(11)}</em></div>`:''}</div>
     <div class="hst" style="margin:8px 0"><span>Ce mois : sorties <b>${fmtM(mo.filter(x=>x.k==='d').reduce((a,x)=>a+x.a,0))}</b></span><span>entrées <b>${fmtM(mo.filter(x=>x.k==='g').reduce((a,x)=>a+x.a,0))}</b></span></div>
-    ${ops.slice(0,8).map(x=>`<div class="omr"><span class="bk ${x.k}">${x.k==='g'?'+':x.k==='i'?'↗':'−'}</span><div class="omt"><b>${esc(x.t.replace(/^📱 /,''))}</b><span>${fmtD(x.d)}${x.omt?' · '+x.omt:''}${x.au?' · 🤖 auto':''}</span>${x.k!=='g'&&!x.ask&&x.om?`<button class="omch" data-oma="${x.id}">Passer en ${x.k==='i'?'dépense':'investissement'}</button>`:''}</div><div class="oma ${x.k}">${x.k==='g'?'+':'−'}${fmtM(x.a)}</div>${x.k==='i'?'<span class="omiv">Investissement</span>':catSel(x)}</div>`).join('')}
+    ${ops.slice(0,8).map(x=>`<div class="omr"><span class="bk ${x.k}">${x.k==='g'?'+':x.k==='i'?'↗':'−'}</span><div class="omt"><b>${esc(x.t.replace(/^📱 /,''))}</b><span>${fmtD(x.d)}${x.omt?' · '+x.omt:''}${x.au?' · 🤖 auto':''}</span>${x.k!=='g'&&!x.ask&&x.om&&!x.mv?`<button class="omch" data-oma="${x.id}">Passer en ${x.k==='i'?'dépense':'investissement'}</button>`:''}</div><div class="oma ${x.k}">${x.k==='g'?'+':'−'}${fmtM(x.a)}</div>${x.k==='i'?'<span class="omiv">Investissement</span>':catSel(x)}</div>`).join('')}
     <div class="hint">${lt?'Vérifié '+ago(lt)+' · ':''}Les opérations sont ajoutées toutes seules à ton budget. Change la catégorie ici si besoin : pour un même numéro, je m’en souviendrai.</div>${omRules()}`
    :'<div class="empty">Tes paiements, transferts et dépôts Orange Money arrivent ici tout seuls, grâce aux SMS de OFM MALI. Touche « Configurer » : c’est à faire une seule fois.</div>')
   +`<div class="row hact"><button class="pri" data-omr>↻ Actualiser</button><button data-omcfg>${omSet?'Masquer':'⚙ Configurer'}</button><button data-omp>📋 Coller des SMS</button></div>`
@@ -2900,7 +2914,7 @@ $('omd').addEventListener('click',async e=>{const b=e.target.closest('button');i
 $('omd').addEventListener('change',e=>{const s=e.target.closest('[data-omc]');if(!s)return;const x=S.bd.find(y=>y.id===s.dataset.omc);if(!x)return;x.c=s.value;if(x.om){S.omc=S.omc||{};S.omc[x.om]=s.value;S.bd.forEach(y=>{if(y.om===x.om&&y.k===x.k&&String(y.id).startsWith('om_'))y.c=s.value})}save();if(window.rB)rB();rOM()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)omSync()});setInterval(()=>{if(!document.hidden)omSync(true)},5*60000);
 rOM();setTimeout(()=>omSync(),2500);
-const _wd1=wData;wData=function(){const d=_wd1();d.om=S.oms&&S.oms.v!=null?S.oms.v:null;return d};
+const _wd1=wData;wData=function(){const d=_wd1();d.om=S.oms&&S.oms.v!=null?S.oms.v+(S.oms.card||0)+(S.oms.tr||0):null;return d};
 
 /* Budget plus compact : formulaire replié */
 (function(){const BF=$('bform');if(!BF)return;BF.classList.add('bfc');BF.insertAdjacentHTML('beforebegin','<button id="bopen" class="bopen">＋ Ajouter une opération</button>');

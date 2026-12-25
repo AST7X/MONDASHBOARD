@@ -185,34 +185,44 @@ async function ytChannel(id: string) {
 // SMS Orange Money reçu (déclencheur SQL) : notification immédiate.
 function omNum(x: string) { let s = String(x || "").replace(/\s/g, ""); if (/^\d{1,3}(,\d{3})+(\.\d+)?$/.test(s)) s = s.replace(/,/g, ""); else if (/^\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, ""); else s = s.replace(",", "."); return parseFloat(s) || 0; }
 function omHash(s: string) { let h = 5381; for (let i = 0; i < s.length; i++) h = (h * 33 ^ s.charCodeAt(i)) >>> 0; return h.toString(36); }
-// Sorties d'argent et annulations lues dans un SMS (mêmes règles que omParse dans l'appli).
-function omOp(body: string) {
+// Prix réel d'un achat par carte : baisse du solde de la carte, sinon conversion (1 € = 655,957 FCFA).
+function omCard(o: any, prev: number | null) {
+  const cv = o.cu === "EUR" ? o.am * 655.957 : /^(XOF|FCFA|CFA)$/.test(o.cu) ? o.am : 0, df = prev != null && o.card != null ? prev - o.card : 0;
+  return Math.round(df > 0 && (!cv || Math.abs(df - cv) <= cv * .25) ? df : cv);
+}
+// Lit un SMS (mêmes règles que omParse dans l'appli) : d = sortie, x = annulation, r = carte rechargée, c = achat par carte.
+// Recharger la carte Mastercard déplace l'argent : seuls les frais sont une dépense.
+function omOp(body: string): any {
   const b = String(body || "").replace(/\s+/g, " ").trim(), A = "(\\d[\\d\\s.,]*\\d|\\d)\\s*(?:FCFA|XOF)";
   const R = (re: string) => b.match(new RegExp(re, "i")), T = "([A-Z]{2}\\d{6}\\.\\d{4}\\.[A-Z0-9]+)";
   if (!/FCFA|XOF/i.test(b) || /en cours/i.test(b)) return null;
   const id = (R("ID\\s*:?\\s*" + T) || [])[1] || "h" + omHash(b);
   let m;
   if (/annul/i.test(b) && /succ|effectu/i.test(b)) { const r = R("transaction\\s+" + T); m = R("de " + A); return r && m ? { k: "x", id, ref: r[1], a: omNum(m[1]), who: "" } : null; }
-  if (/carte/i.test(b) && /recharg/i.test(b)) return null;
-  const f = R("frais\\s*:?\\s*" + A), fee = f ? omNum(f[1]) : 0, out = (a: string, who = "") => ({ k: "d", id, ref: "", a: omNum(a) + fee, who });
+  if (/carte/i.test(b) && /recharg/i.test(b)) { m = R("nouveau solde\\s*:?\\s*" + A); return m ? { k: "r", id, card: omNum(m[1]), who: "" } : null; }
+  if ((m = b.match(/votre paiement de ([\d.,\s]*\d)\s*([A-Z]{3,4}) chez (.+?) a [ée]t[ée] effectu/i))) { const c = R("nouveau solde est de\\s*" + A); return { k: "c", id, am: omNum(m[1]), px: m[1].trim().replace(".", ","), cu: m[2].toUpperCase(), who: m[3].trim(), card: c ? omNum(c[1]) : null }; }
+  const f = R("frais\\s*:?\\s*" + A), fee = f ? omNum(f[1]) : 0, out = (a: string, who = "") => ({ k: "d", id, a: omNum(a) + fee, who });
   if ((m = R("transfert de " + A + " vers (?:le )?(\\+?\\d[\\d ]*\\d)"))) return out(m[1], m[2].replace(/\s/g, ""));
-  if ((m = R("paiement de " + A + " (?:chez|a|à) (.+?) effectu"))) return out(m[1], m[2].trim());
+  if ((m = R("paiement de " + A + " (?:chez|a|à) (.+?) effectu"))) return /mastercard/i.test(m[2]) ? { k: "d", id, a: fee, mv: omNum(m[1]), who: "" } : out(m[1], m[2].trim());
   if (R("d[ée]p[ôo]t de " + A) || R("(?:re[çc]u|recevez|reception)[^0-9]{0,40}" + A)) return null;
   if ((m = R("(?:retrait|achat|paiement|facture|forfait|pass|recharge) de " + A))) return out(m[1]);
   return null;
 }
 const omKnown = (cfg: any, who: string) => (who && cfg.omr && cfg.omr[omHash(who)]) || "";
-// Dépenses du mois = total connu de l'appli + SMS arrivés depuis qu'elle l'a calculé.
+// Dépenses du mois = total connu de l'appli + SMS arrivés depuis qu'elle l'a calculé. px : prix réel de chaque achat par carte.
 function budSpent(cfg: any, day: string, sms: string[]) {
-  const bl = cfg.bl || {}, same = bl.m === day.slice(0, 7), ops = new Map<string, any>();
-  let d = same ? +bl.d || 0 : 0;
+  const bl = cfg.bl || {}, same = bl.m === day.slice(0, 7), ops = new Map<string, any>(), px: Record<string, number> = {};
+  let d = same ? +bl.d || 0 : 0, cb: number | null = bl.cb ?? null;
   for (const b of sms) {
     const o = omOp(b); if (!o || ops.has(o.id)) continue;
-    if (o.k === "x") { const r = ops.get(o.ref); if (r) r.a = 0; else if (same && o.ref.slice(2, 6) === day.slice(2, 4) + day.slice(5, 7)) d -= o.a; ops.set(o.id, { a: 0 }); }
+    if (o.k === "c") { o.a = px[o.id] = omCard(o, cb); }
+    if (o.card != null) cb = o.card;
+    if (o.k === "r") ops.set(o.id, { a: 0 });
+    else if (o.k === "x") { const r = ops.get(o.ref); if (r) r.a = 0; else if (same && /^PP/.test(o.ref) && o.ref.slice(2, 6) === day.slice(2, 4) + day.slice(5, 7)) d -= o.a; ops.set(o.id, { a: 0 }); }
     else ops.set(o.id, { a: omKnown(cfg, o.who) === "i" ? 0 : o.a });
   }
   for (const o of ops.values()) d += o.a;
-  return Math.max(0, d);
+  return { spent: Math.max(0, d), px };
 }
 function budAlert(cfg: any, st: any, day: string, spent: number) {
   const bl = cfg.bl || {}, lim = +bl.lim || 0, m = day.slice(0, 7); if (!lim || bl.on === 0) return null;
@@ -226,7 +236,7 @@ function budAlert(cfg: any, st: any, day: string, spent: number) {
     ? { title: "⚠️ Budget du mois dépassé", body: `${f(spent)} dépensés sur ${f(lim)}, soit ${f(spent - lim)} de trop.` }
     : { title: `💸 ${Math.floor(spent / lim * 100)} % du budget utilisé`, body: `${f(spent)} dépensés sur ${f(lim)}. Il te reste ${f(lim - spent)}${j}.` }) };
 }
-function omNotif(body: string, cur: string, known = "") {
+function omNotif(body: string, cur: string, known = "", op: any = null, price = 0) {
   const Q = known ? `Classé en ${known === "i" ? "investissement" : "dépense"}, comme d’habitude.` : "Dépense ou investissement ? Touche pour classer.";
   const b = String(body || "").replace(/\s+/g, " ").trim(), A = "(\\d[\\d\\s.,]*\\d|\\d)\\s*(?:FCFA|XOF)";
   const R = (re: string) => b.match(new RegExp(re, "i"));
@@ -234,14 +244,16 @@ function omNotif(body: string, cur: string, known = "") {
   if (!/FCFA|XOF/i.test(b) || /en cours/i.test(b)) return null;
   const sm = R("nouveau solde\\s*:?\\s*" + A), sol = sm ? " · solde " + f(omNum(sm[1])) : "";
   const fm = R("frais\\s*:?\\s*" + A), fee = fm ? omNum(fm[1]) : 0, fs = fee ? ` (frais ${f(fee)})` : "";
+  if (op && op.k === "c") { const p = `${op.px} ${op.cu}`, r = op.card != null ? ` · reste ${f(op.card)} sur ta carte` : ""; return { title: `💳 ${price ? f(price) : p} chez ${op.who}`, body: `Payé par carte${price && p !== `${op.px} XOF` ? ` (${p})` : ""}${r}. ${Q}` }; }
+  if (op && op.mv) return { title: `💳 ${f(op.mv)} vers ta carte`, body: `Cet argent reste à toi. ${op.a ? `Seuls les frais (${f(op.a)}) comptent dans tes dépenses.` : "Rien n’est compté dans tes dépenses."}` };
   let m;
   if (/annul/i.test(b) && /succ|effectu/i.test(b)) { m = R("de " + A); return { title: "↩️ Opération annulée", body: (m ? f(omNum(m[1])) + " remboursés" : "Ton argent est revenu") + sol + ". Retirée de ton budget." }; }
   if (/carte/i.test(b) && /recharg/i.test(b)) return null;
-  if ((m = R("paiement de " + A + " (?:chez|a|à) (.+?) effectu"))) return { title: `💳 Achat de ${f(omNum(m[1]) + fee)}`, body: `${/mastercard/i.test(m[2]) ? "Carte Mastercard" : m[2].trim()}${fs}${sol}. ${Q}` };
+  if ((m = R("paiement de " + A + " (?:chez|a|à) (.+?) effectu"))) return { title: `💳 Achat de ${f(omNum(m[1]) + fee)}`, body: `${m[2].trim()}${fs}${sol}. ${Q}` };
   if ((m = R("transfert de " + A + " vers (?:le )?(\\+?\\d[\\d ]*\\d)"))) return { title: `📤 Transfert de ${f(omNum(m[1]) + fee)}`, body: `Vers …${m[2].replace(/\s/g, "").slice(-3)}${fs}${sol}. ${Q}` };
   if ((m = R("retrait de " + A))) return { title: `🏧 Retrait de ${f(omNum(m[1]) + fee)}`, body: `${sol.replace(/^ · /, "")}. ${Q}` };
   if ((m = R("d[ée]p[ôo]t de " + A)) || (m = R("(?:re[çc]u|recevez)[^0-9]{0,40}" + A))) return { title: `💰 +${f(omNum(m[1]))} reçus`, body: `Ajouté à tes gains${sol}.` };
-  if ((m = R("(?:achat|paiement|facture|forfait|pass|recharge) de " + A))) return { title: `💳 Achat de ${f(omNum(m[1]) + fee)}`, body: `${fs.trim()}${sol}. ${Q}`.replace(/^\. /, "") };
+  if ((m = R("(?:achat|paiement|facture|forfait|pass|recharge) de " + A))) return { title: `💳 Achat de ${f(omNum(m[1]) + fee)}`, body: `${fs.trim()}${sol}. ${Q}`.replace(/^( · |\. )/, "") };
   return null;
 }
 
@@ -268,14 +280,17 @@ Deno.serve(async (req) => {
       let sent = 0;
       for (const r of rows) {
         try {
-          const op = omOp(body.sms.b), msgs: any[] = [];
-          const n = r.cfg.omn === 0 ? null : omNotif(body.sms.b, r.cfg.cur, op ? omKnown(r.cfg, op.who) : "");
+          const op = omOp(body.sms.b), msgs: any[] = [], bl = r.cfg.bl || {}, st = r.state || {};
+          const day = new Intl.DateTimeFormat("en-CA", { timeZone: r.cfg.tz || "Africa/Bamako", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+          let bs = { spent: 0, px: {} as Record<string, number> };
+          if (op && (op.k === "c" || (op.k === "d" && +bl.lim))) {
+            const from = bl.m === day.slice(0, 7) && bl.t ? bl.t : day.slice(0, 7) + "-01T00:00:00Z";
+            bs = budSpent(r.cfg, day, await rpc("dash_srv_sms", { p_id: r.cfg.hk, p_from: from }));
+          }
+          const n = r.cfg.omn === 0 ? null : omNotif(body.sms.b, r.cfg.cur, op ? omKnown(r.cfg, op.who) : "", op, op ? bs.px[op.id] || 0 : 0);
           if (n) msgs.push({ ...n, tag: "om-" + Date.now(), url: SITE + "#analyse" });
-          const bl = r.cfg.bl, st = r.state || {};
-          if (op && op.k === "d" && bl && +bl.lim) {
-            const day = new Intl.DateTimeFormat("en-CA", { timeZone: r.cfg.tz || "Africa/Bamako", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
-            const same = bl.m === day.slice(0, 7), from = same && bl.t ? bl.t : day.slice(0, 7) + "-01T00:00:00Z";
-            const al = budAlert(r.cfg, st, day, budSpent(r.cfg, day, await rpc("dash_srv_sms", { p_id: r.cfg.hk, p_from: from })));
+          if (op && (op.k === "d" || op.k === "c")) {
+            const al = budAlert(r.cfg, st, day, bs.spent);
             if (al) { await rpc("dash_srv_state", { p_id: r.id, p_state: st }); msgs.push(al); }
           }
           for (const x of msgs) { const y = await push(r.id, r.sub, x, 43200); if (y === "ok") sent++; else if (y === "gone") { await rpc("dash_srv_drop", { p_id: r.id }); break; } }
