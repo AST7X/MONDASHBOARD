@@ -193,6 +193,9 @@ function omCard(o: any, prev: number | null) {
 // Lit un SMS (mêmes règles que omParse dans l'appli) : d = sortie, x = annulation, r = carte rechargée, c = achat par carte.
 // Recharger la carte Mastercard déplace l'argent : seuls les frais sont une dépense.
 function omOp(body: string): any {
+  // Wave, saisi dans le raccourci iPhone : WAVE|type|montant|date
+  const w = String(body || "").match(/^WAVE\|(d|i|g|s|om|to)\|(\d+)\|/);
+  if (w) return { k: w[1] === "d" ? "d" : "w", wv: w[1], id: "h" + omHash(body), a: w[1] === "d" ? +w[2] : 0, am: +w[2], who: "" };
   const b = String(body || "").replace(/\s+/g, " ").trim(), A = "(\\d[\\d\\s.,]*\\d|\\d)\\s*(?:FCFA|XOF)";
   const R = (re: string) => b.match(new RegExp(re, "i")), T = "([A-Z]{2}\\d{6}\\.\\d{4}\\.[A-Z0-9]+)";
   if (!/FCFA|XOF/i.test(b) || /en cours/i.test(b)) return null;
@@ -218,8 +221,10 @@ function budSpent(cfg: any, day: string, sms: string[]) {
     if (o.k === "c") { o.a = px[o.id] = omCard(o, cb); }
     if (o.card != null) cb = o.card;
     if (o.k === "r") ops.set(o.id, { a: 0 });
+    // argent passé d'Orange Money à Wave : la sortie Orange Money n'était pas une dépense
+    else if (o.wv === "om") { const r = [...ops.values()].reverse().find((x) => !x.wv && x.a >= o.am && x.a <= o.am * 1.03 + 1); if (r) r.a -= o.am; else if (same) d -= o.am; ops.set(o.id, { a: 0, wv: 1 }); }
     else if (o.k === "x") { const r = ops.get(o.ref); if (r) r.a = 0; else if (same && /^PP/.test(o.ref) && o.ref.slice(2, 6) === day.slice(2, 4) + day.slice(5, 7)) d -= o.a; ops.set(o.id, { a: 0 }); }
-    else ops.set(o.id, { a: omKnown(cfg, o.who) === "i" ? 0 : o.a });
+    else ops.set(o.id, { wv: o.wv, a: omKnown(cfg, o.who) === "i" ? 0 : o.a });
   }
   for (const o of ops.values()) d += o.a;
   return { spent: Math.max(0, d), px };
@@ -241,6 +246,7 @@ function omNotif(body: string, cur: string, known = "", op: any = null, price = 
   const b = String(body || "").replace(/\s+/g, " ").trim(), A = "(\\d[\\d\\s.,]*\\d|\\d)\\s*(?:FCFA|XOF)";
   const R = (re: string) => b.match(new RegExp(re, "i"));
   const f = (n: number) => Math.round(n).toLocaleString("fr-FR") + " " + (cur || "FCFA");
+  if (op && op.wv) { const t = ({ d: ["Dépense", "Comptée dans ton budget."], i: ["Investissement", "Ajouté à tes investissements."], g: ["Reçu", "Ajouté à tes gains."], s: ["Solde", "Ton solde Wave est à jour."], om: ["Depuis Orange Money", "Cet argent reste à toi : il ne compte pas comme une dépense."], to: ["Vers Orange Money", "Cet argent reste à toi."] } as any)[op.wv]; return { title: `🌊 Wave · ${t[0]} : ${f(op.am)}`, body: t[1] }; }
   if (!/FCFA|XOF/i.test(b) || /en cours/i.test(b)) return null;
   const sm = R("nouveau solde\\s*:?\\s*" + A), sol = sm ? " · solde " + f(omNum(sm[1])) : "";
   const fm = R("frais\\s*:?\\s*" + A), fee = fm ? omNum(fm[1]) : 0, fs = fee ? ` (frais ${f(fee)})` : "";
