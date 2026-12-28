@@ -155,6 +155,7 @@ html .hqm,[data-style] .hqm,html .hqe button,[data-style] .hqe button{background
 .omwt{margin-top:8px;padding:12px;border-radius:14px;border:1.5px dashed var(--bd)}.omwt.late{border-color:#ff7900;background:color-mix(in srgb,#ff7900 8%,var(--panel))}.omwt b{font-size:13px}.omwt strong{display:block;font-size:22px;margin:2px 0}.omwt p{font-size:12px;color:var(--mu);margin:4px 0 8px}.omwt p:last-child{margin-bottom:0}.omwt code{user-select:all;-webkit-user-select:all;overflow-wrap:anywhere}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&family=Amatic+SC:wght@700&family=Playfair+Display:ital,wght@0,800;0,900;1,400&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#fbfbfc;--panel:#fff;--panel2:#f4f5f7;--bd:#e6e7ea;--tx:#1b1c20;--mu:#6b6f76;--ac:#5e6ad2;--ac2:#eceefb;--ok:#2f9e6b;color-scheme:light}
@@ -301,7 +302,7 @@ button:active{transform:perspective(320px) translateY(2px) rotateX(-5deg) scale(
 [data-style=ink] .m.u{background:#111;color:#f7ecee}
 [data-style=ink] .bar{height:10px;border:2px solid #111;border-radius:6px;background:#fff}[data-style=ink] .bar i{background:#111}
 .aih{display:flex;gap:12px;align-items:center;margin-bottom:12px}.aih h2{margin:0 0 2px}
-.spark{flex:none;width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font-size:22px;color:#fff;background:linear-gradient(135deg,var(--ac),#9b6bf0);animation:pulse 2.8s ease-in-out infinite}
+.spark{flex:none;width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font-size:22px;color:#fff;background:linear-gradient(135deg,var(--ac),#9b6bf0);animation:pulse 2.8s ease-in-out 3}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ac) 45%,transparent)}50%{box-shadow:0 0 0 12px transparent}}
 .card.ai{border-color:var(--ac)}
 :root:not([data-style]) .card.ai{background:linear-gradient(135deg,var(--ac2),transparent 65%),color-mix(in srgb,var(--panel) 80%,transparent);box-shadow:0 0 0 2px color-mix(in srgb,var(--ac) 30%,transparent),0 28px 60px -24px var(--ac)}
@@ -336,8 +337,8 @@ button:active{transform:perspective(320px) translateY(2px) rotateX(-5deg) scale(
 [data-style=alta] .m.u{background:#1a1a17;color:#e9e7e1}[data-style=alta] .m.a{background:#efede8}
 [data-style=alta] .card.ai{border-color:#1a1a17;box-shadow:0 0 0 1px #1a1a17,0 32px 60px -30px rgba(40,30,15,.65)}
 [data-style=alta] .spark{background:#1a1a17;color:#e9e7e1}
-@keyframes wob{0%,100%{transform:perspective(700px) rotateY(-14deg) rotateX(4deg)}50%{transform:perspective(700px) rotateY(14deg) rotateX(-4deg)}}
-@media (pointer:coarse){[data-style=ink] h1{animation:wob 6s ease-in-out infinite}}
+@keyframes wob{0%,100%{transform:perspective(700px) rotateY(0) rotateX(0)}30%{transform:perspective(700px) rotateY(-14deg) rotateX(4deg)}70%{transform:perspective(700px) rotateY(14deg) rotateX(-4deg)}}
+@media (pointer:coarse){[data-style=ink] h1{animation:wob 6s ease-in-out 1}}
 @media (max-width:640px){
  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
  .card{padding:10px;font-size:13px}
@@ -407,7 +408,7 @@ html .hc.td,[data-style] .hc.td{outline:2px solid var(--ac);outline-offset:1px}
 [data-style=alta] .card.ai{box-shadow:0 0 0 1px #1a1a17,0 6px 0 #1a1a17,0 34px 60px -30px rgba(40,30,15,.65)}
 [data-style=alta] .pri{box-shadow:0 4px 0 #4a2f1a,0 14px 22px -12px rgba(26,26,23,.7)}
 [data-style=alta] .pri:active{box-shadow:0 1px 0 #4a2f1a;transform:translateY(3px)}
-@media (pointer:coarse){[data-style=alta] h1{animation:wob 7s ease-in-out infinite}}
+@media (pointer:coarse){[data-style=alta] h1{animation:wob 7s ease-in-out 1}}
 
 .mic{display:none}.dt .mic{display:inline-flex;align-items:center;justify-content:center}
 .card .mic{padding:6px 10px;min-width:0;letter-spacing:0;font-size:13px}
@@ -999,7 +1000,6 @@ html #lkf,[data-style] #lkf{background:none!important;border:0!important;color:v
 <button id="aifab" aria-label="Ouvrir l’assistant Claude">✦</button><div id="pshb"></div><div id="psh" role="dialog" aria-modal="true" aria-label="Projet"></div><div class="ptr" id="ptr" aria-hidden="true">↻</div>
 <div id="toasts" aria-live="polite"></div>
 <div id="dq" aria-live="polite"></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 const KEY='dash:v1';
 let S={links:[],todos:[],notes:'',city:'',pomo:0,proj:{todo:[],doing:[],done:[]}};
@@ -1320,7 +1320,8 @@ document.querySelectorAll('.card').forEach((c,i)=>{
     const k=k0*({ink:2.4,alta:2.6}[document.documentElement.dataset.style]||1);c.style.transform=`perspective(1400px) rotateX(${(.5-y)*k}deg) rotateY(${(x-.5)*k*1.4}deg)`+(document.documentElement.dataset.style==='alta'&&!c.classList.contains('full')?' translateZ(26px)':'');c.style.setProperty('--sx',(7+(.5-x)*14)+'px');c.style.setProperty('--sy',(7+(.5-y)*14)+'px');c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%')});
   c.addEventListener('pointerleave',()=>{c.style.transform='';c.style.removeProperty('--sx');c.style.removeProperty('--sy')});
 });
-(function(){
+/* décor 3D : chargé une fois la page affichée, pour ne jamais retarder l'ouverture */
+function bg3d(){
   if(!window.THREE||calm)return;
   const root=document.documentElement,cs=()=>new THREE.Color(getComputedStyle(root).getPropertyValue('--ac').trim()||'#5e6ad2');
   const R=new THREE.WebGLRenderer({canvas:$('gl'),alpha:true,antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,matchMedia('(pointer:coarse)').matches?1.25:2));
@@ -1348,9 +1349,12 @@ document.querySelectorAll('.card').forEach((c,i)=>{
   addEventListener('scroll',()=>{sy=scrollY/innerHeight},{passive:true});
   const fit=()=>{R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()};fit();addEventListener('resize',fit);
   new MutationObserver(()=>{const c=cs();m1.color=c;m2.color=c;pm.color=c;grid.material.color=c}).observe(root,{attributes:true,attributeFilter:['data-theme','style','data-style']});
-  const ck=new THREE.Clock();
-  (function loop(){
-    requestAnimationFrame(loop);if(document.hidden||root.dataset.style==='ink')return;
+  const ck=new THREE.Clock(),FT=1000/30;let raf=0,lt=0;
+  /* 30 images par seconde suffisent pour ce décor lent ; tout s'arrête quand l'appli est cachée */
+  document.addEventListener('visibilitychange',()=>{cancelAnimationFrame(raf);raf=0;if(!document.hidden)raf=requestAnimationFrame(loop)});
+  raf=requestAnimationFrame(loop);
+  function loop(now){
+    raf=requestAnimationFrame(loop);if(document.hidden||root.dataset.style==='ink'||now-lt<FT-4)return;lt=now;
     const t=ck.getElapsedTime();
     ico.rotation.set(t*.12,t*.17,0);knot.rotation.set(t*.2,t*.1,0);pts.rotation.y=t*.02;
     knot.position.y=2.2+Math.sin(t*.6)*.4;ico.position.y=-.5+Math.cos(t*.5)*.4-sy*2;
@@ -1358,8 +1362,10 @@ document.querySelectorAll('.card').forEach((c,i)=>{
     if(wave.visible){const a=wg.attributes.position.array;for(let i=0;i<W;i++)for(let j=0;j<W;j++)a[(i*W+j)*3+1]=Math.sin(j*.5+t*1.2)*.5+Math.cos(i*.45+t*.9)*.5;wg.attributes.position.needsUpdate=true}
     gal.rotation.z=t*.06;grid.position.z=(t*.8)%2;
     R.render(sc,cam);
-  })();
-})();
+  }
+}
+if(!calm){const go=()=>setTimeout(()=>{const x=document.createElement('script');x.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';x.onload=()=>{try{bg3d()}catch(e){}};document.head.appendChild(x)},700);
+  if(document.readyState==='complete')go();else addEventListener('load',go,{once:true})}
 
 /* look */
 const ACC={Indigo:'#5e6ad2',Violet:'#9b6bf0',Bleu:'#3b82f6',Vert:'#2f9e6b',Rose:'#e5508a',Orange:'#f08a3c'};
@@ -1376,7 +1382,7 @@ rQ();
 function rC(){
   $('clk').innerHTML=((S.pf&&S.pf.clk)||['Bamako','Paris','Dallas']).filter(Boolean).map(n=>{const f=CITIES.find(c=>c[0]===n);if(!f)return '';const z=f[1];return `<div class="ck"><span>${n}</span><b>${new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',timeZone:z})}</b></div>`}).join('');
 }
-rC();setInterval(rC,20000);
+rC();setInterval(()=>{if(!document.hidden)rC()},20000);
 
 /* encre */
 const STY=['linear','ink','alta','forest'],LBL={linear:'Linear',ink:'Encre',alta:'Alta Loma',forest:'Forêt'};
@@ -2019,7 +2025,15 @@ $('aifab').onclick=()=>{showTab('accueil');const c=$('aicard');c.classList.remov
 document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'&&aiOK()){e.preventDefault();$('aifab').click()}});
 rAv();setTimeout(rAv,1500);
 /* appli écran d’accueil + code d’accès */
-if('serviceWorker' in navigator&&(location.protocol==='https:'||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)))navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator&&(location.protocol==='https:'||/^(localhost|127\.0\.0\.1)$/.test(location.hostname))){
+  const had=!!navigator.serviceWorker.controller;let used=false,done=false;
+  ['pointerdown','keydown'].forEach(t=>addEventListener(t,()=>{used=true},{once:true,capture:true}));
+  navigator.serviceWorker.register('sw.js').then(r=>{document.addEventListener('visibilitychange',()=>{if(!document.hidden&&r)r.update().catch(()=>{})})}).catch(()=>{});
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||done)return;done=true;
+    let last=0;try{last=+sessionStorage.getItem('dash:upd')||0}catch(e){}
+    if(!used&&!document.hidden&&performance.now()<15000&&Date.now()-last>60000&&!$('land')&&!tick){try{sessionStorage.setItem('dash:upd',Date.now())}catch(e){}location.reload()}
+    else toast('✨ Nouvelle version prête','Ferme l’appli et rouvre-la pour l’avoir.')});
+}
 const SA=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 const LS={g:k=>{try{return localStorage.getItem(k)}catch(e){return null}},s:(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
 async function hpin(p){const salt=LS.g('dash:pins')||'';const d=new TextEncoder().encode(salt+'|'+p);if(window.crypto&&crypto.subtle){const h=await crypto.subtle.digest('SHA-256',d);return [...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,'0')).join('')}let h=5381;for(const c of d)h=((h<<5)+h+c)|0;return 'f'+h}

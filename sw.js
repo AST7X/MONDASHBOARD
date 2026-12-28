@@ -1,17 +1,20 @@
-/* Appli hors connexion : la page vient du réseau si possible (3 s max), sinon du cache.
+/* Ouverture immédiate : la page vient du cache, et le réseau la met à jour derrière (appliqué à l'ouverture, voir index.html).
    Polices et bibliothèques externes : gardées en cache après le premier chargement. */
-const C='dash-v38',X='dash-ext-v1',FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./favicon-64.png'];
+const C='dash-v39',X='dash-ext-v1',FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./favicon-64.png'];
 const EXT=/^https:\/\/(fonts\.googleapis\.com|fonts\.gstatic\.com|cdnjs\.cloudflare\.com|cdn\.jsdelivr\.net|accounts\.google\.com\/gsi\/client)/;
-self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
+self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>(x.startsWith('dash-v')&&x!==C)||(x.startsWith('dash-ext')&&x!==X)).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
   const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);
   if(r.headers.has('range')||/\.mp4$/.test(u.pathname))return; // vidéos : laissées au navigateur (iPhone exige les requêtes partielles)
   if(u.origin===location.origin){
-    const net=fetch(r).then(res=>{if(res.ok){const cp=res.clone();caches.open(C).then(c=>c.put(r,cp))}return res});
-    const cached=()=>caches.match(r,{ignoreSearch:true}).then(m=>m||caches.match('./index.html'));
-    e.respondWith(new Promise(ok=>{let done=false;const t=setTimeout(()=>cached().then(m=>{if(m&&!done){done=true;ok(m)}}),3000);
-      net.then(res=>{clearTimeout(t);if(!done){done=true;ok(res)}}).catch(()=>{clearTimeout(t);cached().then(m=>{if(!done){done=true;ok(m||Response.error())}})})}));
+    const page=r.mode==='navigate',home=/\/(index\.html)?$/.test(u.pathname);
+    e.respondWith((async()=>{
+      const c=await caches.open(C),hit=await c.match(page&&home?'./index.html':r,{ignoreSearch:true});
+      if(hit){if(page&&home)e.waitUntil(fetch('./index.html',{cache:'no-cache'}).then(n=>n.ok?c.put('./index.html',n):0).catch(()=>{}));return hit}
+      try{const res=await fetch(r);if(res.ok&&!page)c.put(r,res.clone()).catch(()=>{});return res}
+      catch(x){return page?(await c.match('./index.html'))||Response.error():Response.error()}
+    })());
     return;
   }
   if(EXT.test(r.url))e.respondWith(caches.open(X).then(c=>c.match(r).then(m=>m||fetch(r).then(res=>{if(res.ok||res.type==='opaque')c.put(r,res.clone());return res}))));
